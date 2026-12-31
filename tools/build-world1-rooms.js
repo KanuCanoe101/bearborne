@@ -10,73 +10,21 @@
 // world's rainbow gem behind a sister power barrier.
 //
 // Run: bun tools/build-world1-rooms.js
-// (Do not run tools/build-world1-levels.js afterwards: that is the old flat
-// World 1 builder and overwrites these files.)
-import { writeFileSync, mkdirSync } from 'node:fs';
 import {
-  room, rect, plat, ladderUp, ladderTop, hole, RX, RY, RF, LEGEND, ROOM_CFG, validateRoomLevel
+  room, rect, plat, ladderUp, ladderTop, hole, RX, RY, RF,
+  foe, pickup, gemPickup, checkpoint, doorBarrier, vaultEdits, LANDING_26_LEFT_CHAIN,
+  byId, makeRoomLevel, bossRoomDef, writeRoomLevels
 } from './room-kit.js';
 
 const G = 224; // ground floor feet y (world)
 
-// ---------- enemy / hazard / pickup / gadget helpers ----------
+// ---------- world 1 hazard helpers ----------
 
-function foe(id, type, variant, x, feetY, extra = {}) {
-  const def = { id, type, x, feetY, ...extra };
-  if (variant === 'hard') def.variant = 'hard';
-  return def;
-}
 const vent = (x, feetY = G, phase = 0) => ({ type: 'steam-vent', x, w: 16, feetY, phase });
 const ashPool = (x, y = 216, w = 48) => ({ type: 'sinking-ash', x, y, w, h: 8 });
 const lavaPool = (x, y = 216, w = 32) => ({ type: 'lava', x, y, w, h: 8 });
 const rock = (x, topY = 80, floorY = G) => ({ type: 'falling-rock', x, span: 16, topY, floorY });
 const haze = (x, y, w, h) => ({ type: 'heat-haze', x, y, w, h });
-const pickup = (id, kind, x, feetY, extra = {}) => ({ id, kind, x, feetY, respawnSeconds: 5, ...extra });
-const gemPickup = (id, gemId, x, feetY) => ({ id, kind: 'gem', gemId, x, feetY, respawnSeconds: 0 });
-const checkpoint = (id, x, feetY) => ({ id, x, feetY, respawnX: x });
-
-// Power barrier in the doorway edge of the room that leads to the secret
-// room: side is the edge of the entrance room (where the barrier stands).
-function doorBarrier(id, type, entrance, side) {
-  if (side === 'left') return { id, type, x: RX(entrance, 0), y: RY(entrance, 160), w: 16, h: 64 };
-  return { id, type, x: RX(entrance, 29), y: RY(entrance, 160), w: 16, h: 64 };
-}
-
-// Secret gem room: one-tile dais between two short pillars.
-const vaultEdits = () => [rect(13, 12, 13, 17), rect(12, 10, 13, 10), rect(12, 18, 13, 18)];
-
-// Ladder landing (right side, col 26) with a step-down platform chain to the
-// left doorway. The chain reaches local row 11/12; the floor below is open.
-const LANDING_26_LEFT_CHAIN = [
-  plat(11, 20, 23), plat(12, 16, 18), plat(11, 11, 13), plat(12, 7, 9), plat(11, 2, 4)
-];
-
-function makeLevel(def) {
-  const lv = {
-    id: def.id,
-    name: def.name,
-    backdrop: def.backdrop,
-    tileSize: 16,
-    roomSize: { cols: 30, rows: 17 },
-    startRoom: def.startRoom ?? 'r0',
-    spawn: def.spawn ?? { x: 44, y: 188, facing: 1 },
-    movingPlatforms: [],
-    enemies: def.enemies ?? [],
-    hazards: def.hazards ?? [],
-    gadgets: def.gadgets ?? [],
-    barriers: def.barriers ?? [],
-    pickups: def.pickups ?? [],
-    checkpoints: def.checkpoints ?? [],
-    gates: []
-  };
-  if (def.exit) lv.exit = def.exit;
-  if (def.bossRoom) lv.bossRoom = def.bossRoom;
-  lv.palette = def.palette;
-  lv.legend = LEGEND;
-  lv.rooms = def.rooms;
-  return lv;
-}
-const byId = (rooms) => Object.fromEntries(rooms.map((r) => [r.id, r]));
 
 // ---------- palettes (only theme keys; merged over the default palette) ----------
 
@@ -152,7 +100,7 @@ const L1_ROOMS = [
   ]),
   room('r5', 'Ladder Shaft', 5, 0, { left: 'r4', right: 'r6', up: 'u5' }, [ladderUp(20)]),
   room('r6', 'Dune Hollow', 6, 0, { left: 'r5' }, [plat(11, 8, 11), plat(9, 14, 17)]),
-  room('u1', 'Gem Alcove', 1, 1, { right: 'u2' }, [...vaultEdits()]),
+  room('u1', 'Gem Alcove', 1, 1, { right: 'u2' }, vaultEdits()),
   room('u2', 'Dune Ridge', 2, 1, { left: 'u1', right: 'u3', down: 'r2' }, [
     ladderTop(26), ...LANDING_26_LEFT_CHAIN
   ]),
@@ -164,14 +112,14 @@ const L1_ROOMS = [
 ];
 const L1R = byId(L1_ROOMS);
 
-const L1 = makeLevel({
+const L1 = makeRoomLevel({
   id: 'w1-1', name: 'Sunbaked Dunes', backdrop: 'dunes', palette: DUNES_PALETTE, rooms: L1_ROOMS,
   enemies: [
-    foe('hop-1', 'sand-hopper', 'normal', RX(L1R.r6, 6), G, { rangeMinX: RX(L1R.r6, 3), rangeMaxX: RX(L1R.r6, 26) }),
-    foe('crawl-1', 'dune-crawler', 'normal', RX(L1R.r1, 11), G, { rangeMinX: RX(L1R.r1, 4), rangeMaxX: RX(L1R.r1, 25) }),
-    foe('beetle-1', 'sun-beetle', 'normal', RX(L1R.r2, 14) + 8, G, { pathMinX: RX(L1R.r2, 12), pathMaxX: RX(L1R.r2, 24) }),
-    foe('cactus-1', 'cactoid-turret', 'normal', RX(L1R.r4, 17) + 2, RY(L1R.r4, 176)),
-    foe('sentry-1', 'sandstone-sentry', 'normal', RX(L1R.u4, 22) + 2, RF(L1R.u4))
+    foe('hop-1', 'sand-hopper', RX(L1R.r6, 6), G, { rangeMinX: RX(L1R.r6, 3), rangeMaxX: RX(L1R.r6, 26) }),
+    foe('crawl-1', 'dune-crawler', RX(L1R.r1, 11), G, { rangeMinX: RX(L1R.r1, 4), rangeMaxX: RX(L1R.r1, 25) }),
+    foe('beetle-1', 'sun-beetle', RX(L1R.r2, 14) + 8, G, { pathMinX: RX(L1R.r2, 12), pathMaxX: RX(L1R.r2, 24) }),
+    foe('cactus-1', 'cactoid-turret', RX(L1R.r4, 17) + 2, RY(L1R.r4, 176)),
+    foe('sentry-1', 'sandstone-sentry', RX(L1R.u4, 22) + 2, RF(L1R.u4))
   ],
   hazards: [],
   gadgets: [],
@@ -213,7 +161,7 @@ const L2_ROOMS = [
   ]),
   room('r6', 'Canyon Floor', 6, 0, { right: 'r7', up: 'u6' }, [ladderUp(8)]),
   room('r7', 'Canyon Exit', 7, 0, { left: 'r6' }),
-  room('u2', 'Canyon Secret', 2, 1, { right: 'u3' }, [...vaultEdits()]),
+  room('u2', 'Canyon Secret', 2, 1, { right: 'u3' }, vaultEdits()),
   room('u3', 'Cliff Rise', 3, 1, { left: 'u2', right: 'u4', down: 'r3' }, [
     ladderTop(26), ...LANDING_26_LEFT_CHAIN
   ]),
@@ -228,19 +176,19 @@ const L2_ROOMS = [
 ];
 const L2R = byId(L2_ROOMS);
 
-const L2 = makeLevel({
+const L2 = makeRoomLevel({
   id: 'w1-2', name: 'Red Rock Canyon', backdrop: 'canyon', palette: CANYON_PALETTE, rooms: L2_ROOMS,
   enemies: [
-    foe('canyon-hop', 'sand-hopper', 'normal', RX(L2R.r1, 11), G, { rangeMinX: RX(L2R.r1, 6), rangeMaxX: RX(L2R.r1, 26) }),
-    foe('canyon-beetle', 'sun-beetle', 'normal', RX(L2R.r1, 3), G, { pathMinX: RX(L2R.r1, 1), pathMaxX: RX(L2R.r1, 7) }),
-    foe('canyon-crawler', 'dune-crawler', 'normal', RX(L2R.r2, 8), G, { rangeMinX: RX(L2R.r2, 2), rangeMaxX: RX(L2R.r2, 22) }),
-    foe('canyon-tarpot', 'tar-pot', 'normal', RX(L2R.r4, 16), G),
-    foe('canyon-vulture', 'vulture-drone', 'normal', RX(L2R.u4, 14), RY(L2R.u4, 118), { pathW: 56 }),
-    foe('canyon-cactus', 'cactoid-turret', 'normal', RX(L2R.u5, 8) + 2, RY(L2R.u5, 176)),
-    foe('canyon-wisp', 'mirage-wisp', 'normal', RX(L2R.u5, 14), RY(L2R.u5, 112)),
-    foe('canyon-devil', 'dust-devil', 'normal', RX(L2R.u6, 22), RY(L2R.u6, 112)),
-    foe('canyon-moth', 'cinder-moth', 'normal', RX(L2R.u6, 14), RY(L2R.u6, 104)),
-    foe('canyon-sentry', 'sandstone-sentry', 'normal', RX(L2R.r6, 20) + 2, G)
+    foe('canyon-hop', 'sand-hopper', RX(L2R.r1, 11), G, { rangeMinX: RX(L2R.r1, 6), rangeMaxX: RX(L2R.r1, 26) }),
+    foe('canyon-beetle', 'sun-beetle', RX(L2R.r1, 3), G, { pathMinX: RX(L2R.r1, 1), pathMaxX: RX(L2R.r1, 7) }),
+    foe('canyon-crawler', 'dune-crawler', RX(L2R.r2, 8), G, { rangeMinX: RX(L2R.r2, 2), rangeMaxX: RX(L2R.r2, 22) }),
+    foe('canyon-tarpot', 'tar-pot', RX(L2R.r4, 16), G),
+    foe('canyon-vulture', 'vulture-drone', RX(L2R.u4, 14), RY(L2R.u4, 118), { pathW: 56 }),
+    foe('canyon-cactus', 'cactoid-turret', RX(L2R.u5, 8) + 2, RY(L2R.u5, 176)),
+    foe('canyon-wisp', 'mirage-wisp', RX(L2R.u5, 14), RY(L2R.u5, 112)),
+    foe('canyon-devil', 'dust-devil', RX(L2R.u6, 22), RY(L2R.u6, 112)),
+    foe('canyon-moth', 'cinder-moth', RX(L2R.u6, 14), RY(L2R.u6, 104)),
+    foe('canyon-sentry', 'sandstone-sentry', RX(L2R.r6, 20) + 2, G)
   ],
   hazards: [
     haze(RX(L2R.r2, 2), 150, 176, 70),
@@ -296,24 +244,24 @@ const L3_ROOMS = [
   room('u5', 'Ash Ridge Top', 5, 1, { left: 'u4', right: 'u6', down: 'r5' }, [
     ladderTop(22), plat(11, 10, 13), rect(11, 14, 13, 19)
   ]),
-  room('u6', 'Ash Vault', 6, 1, { left: 'u5' }, [...vaultEdits()]),
+  room('u6', 'Ash Vault', 6, 1, { left: 'u5' }, vaultEdits()),
   room('u7', 'Ash Summit', 7, 1, { down: 'r7' }, [ladderTop(26)])
 ];
 const L3R = byId(L3_ROOMS);
 
-const L3 = makeLevel({
+const L3 = makeRoomLevel({
   id: 'w1-3', name: 'Ashfall Ridge', backdrop: 'ashfall', palette: ASHFALL_PALETTE, rooms: L3_ROOMS,
   enemies: [
-    foe('ash-hop', 'sand-hopper', 'hard', RX(L3R.r1, 12), G, { rangeMinX: RX(L3R.r1, 7), rangeMaxX: RX(L3R.r1, 27) }),
-    foe('ash-beetle', 'sun-beetle', 'hard', RX(L3R.r1, 3), G, { pathMinX: RX(L3R.r1, 1), pathMaxX: RX(L3R.r1, 6) }),
-    foe('ash-vulture', 'vulture-drone', 'hard', RX(L3R.r3, 16), 118, { pathW: 64 }),
-    foe('ash-devil', 'dust-devil', 'hard', RX(L3R.r4, 10), 112),
-    foe('ash-crawler', 'dune-crawler', 'normal', RX(L3R.r2, 11), G, { rangeMinX: RX(L3R.r2, 2), rangeMaxX: RX(L3R.r2, 27) }),
-    foe('ash-tarpot', 'tar-pot', 'normal', RX(L3R.r5, 3), G),
-    foe('ash-wisp', 'mirage-wisp', 'normal', RX(L3R.r8, 15), 112),
-    foe('ash-cactus', 'cactoid-turret', 'hard', RX(L3R.u5, 16) + 2, RY(L3R.u5, 176)),
-    foe('ash-moth', 'cinder-moth', 'hard', RX(L3R.u4, 14), RY(L3R.u4, 104)),
-    foe('ash-sentry', 'sandstone-sentry', 'normal', RX(L3R.r7, 12) + 2, G)
+    foe('ash-hop', 'sand-hopper', RX(L3R.r1, 12), G, { variant: 'hard', rangeMinX: RX(L3R.r1, 7), rangeMaxX: RX(L3R.r1, 27) }),
+    foe('ash-beetle', 'sun-beetle', RX(L3R.r1, 3), G, { variant: 'hard', pathMinX: RX(L3R.r1, 1), pathMaxX: RX(L3R.r1, 6) }),
+    foe('ash-vulture', 'vulture-drone', RX(L3R.r3, 16), 118, { variant: 'hard', pathW: 64 }),
+    foe('ash-devil', 'dust-devil', RX(L3R.r4, 10), 112, { variant: 'hard' }),
+    foe('ash-crawler', 'dune-crawler', RX(L3R.r2, 11), G, { rangeMinX: RX(L3R.r2, 2), rangeMaxX: RX(L3R.r2, 27) }),
+    foe('ash-tarpot', 'tar-pot', RX(L3R.r5, 3), G),
+    foe('ash-wisp', 'mirage-wisp', RX(L3R.r8, 15), 112),
+    foe('ash-cactus', 'cactoid-turret', RX(L3R.u5, 16) + 2, RY(L3R.u5, 176), { variant: 'hard' }),
+    foe('ash-moth', 'cinder-moth', RX(L3R.u4, 14), RY(L3R.u4, 104), { variant: 'hard' }),
+    foe('ash-sentry', 'sandstone-sentry', RX(L3R.r7, 12) + 2, G)
   ],
   hazards: [
     vent(RX(L3R.r1, 8), G, 0.12), vent(RX(L3R.r1, 20), G, 0.58),
@@ -375,23 +323,23 @@ const L4_ROOMS = [
   ]),
   room('u5', 'Smoke Tunnel', 5, 1, { left: 'u4', right: 'u6' }, [plat(11, 5, 9)]),
   room('u6', 'High Ascent', 6, 1, { left: 'u5', right: 'u7', down: 'r6' }, [hole(20, 22), plat(11, 3, 6)]),
-  room('u7', 'Last Ascent', 7, 1, { left: 'u6' }, [...vaultEdits()])
+  room('u7', 'Last Ascent', 7, 1, { left: 'u6' }, vaultEdits())
 ];
 const L4R = byId(L4_ROOMS);
 
-const L4 = makeLevel({
+const L4 = makeRoomLevel({
   id: 'w1-4', name: 'Volcano Core', backdrop: 'volcano', palette: VOLCANO_PALETTE, rooms: L4_ROOMS,
   enemies: [
-    foe('vol-hop', 'sand-hopper', 'hard', RX(L4R.r1, 2), G, { rangeMinX: 500, rangeMaxX: 608 }),
-    foe('vol-crawler', 'dune-crawler', 'hard', RX(L4R.r2, 17), G, { rangeMinX: 1184, rangeMaxX: 1408 }),
-    foe('vol-beetle', 'sun-beetle', 'hard', RX(L4R.r3, 2) + 8, G, { pathMinX: 1462, pathMaxX: 1540 }),
-    foe('vol-tarpot', 'tar-pot', 'hard', RX(L4R.r4, 2), G),
-    foe('vol-cactus', 'cactoid-turret', 'hard', RX(L4R.r5, 21) + 2, G),
-    foe('vol-vulture', 'vulture-drone', 'hard', RX(L4R.r5, 12), 118, { pathW: 64 }),
-    foe('vol-wisp', 'mirage-wisp', 'hard', RX(L4R.r6, 12), 112),
-    foe('vol-devil', 'dust-devil', 'hard', RX(L4R.u4, 14), RY(L4R.u4, 112)),
-    foe('vol-moth', 'cinder-moth', 'hard', RX(L4R.u3, 18), RY(L4R.u3, 104)),
-    foe('vol-sentry', 'sandstone-sentry', 'hard', RX(L4R.r6, 14) + 2, G)
+    foe('vol-hop', 'sand-hopper', RX(L4R.r1, 2), G, { variant: 'hard', rangeMinX: RX(L4R.r1, 1) + 4, rangeMaxX: RX(L4R.r1, 8) }),
+    foe('vol-crawler', 'dune-crawler', RX(L4R.r2, 17), G, { variant: 'hard', rangeMinX: RX(L4R.r2, 14), rangeMaxX: RX(L4R.r2, 28) }),
+    foe('vol-beetle', 'sun-beetle', RX(L4R.r3, 2) + 8, G, { variant: 'hard', pathMinX: RX(L4R.r3, 1) + 6, pathMaxX: RX(L4R.r3, 6) + 4 }),
+    foe('vol-tarpot', 'tar-pot', RX(L4R.r4, 2), G, { variant: 'hard' }),
+    foe('vol-cactus', 'cactoid-turret', RX(L4R.r5, 21) + 2, G, { variant: 'hard' }),
+    foe('vol-vulture', 'vulture-drone', RX(L4R.r5, 12), 118, { variant: 'hard', pathW: 64 }),
+    foe('vol-wisp', 'mirage-wisp', RX(L4R.r6, 12), 112, { variant: 'hard' }),
+    foe('vol-devil', 'dust-devil', RX(L4R.u4, 14), RY(L4R.u4, 112), { variant: 'hard' }),
+    foe('vol-moth', 'cinder-moth', RX(L4R.u3, 18), RY(L4R.u3, 104), { variant: 'hard' }),
+    foe('vol-sentry', 'sandstone-sentry', RX(L4R.r6, 14) + 2, G, { variant: 'hard' })
   ],
   hazards: [
     lavaPool(RX(L4R.r1, 9)), rock(RX(L4R.r1, 11)),
@@ -402,7 +350,7 @@ const L4 = makeLevel({
   ],
   gadgets: [
     { id: 'charged-a', type: 'charged-metal-platform', x: RX(L4R.r2, 2) + 8, y: 176, w: 48, h: 8 },
-    { id: 'charged-b', type: 'charged-metal-platform', x: 1064, y: 144, w: 48, h: 8 },
+    { id: 'charged-b', type: 'charged-metal-platform', x: RX(L4R.r2, 6) + 8, y: 144, w: 48, h: 8 },
     { id: 'gen-volcano', type: 'generator', x: RX(L4R.u5, 22), feetY: RF(L4R.u5), gates: [] },
     { id: 'dark-volcano', type: 'dark-area', x: RX(L4R.u5, 1), y: RY(L4R.u5, 112), w: 208, h: 112, requires: ['gen-volcano'] },
     { id: 'term-volcano', type: 'spark-terminal', x: RX(L4R.r3, 26), feetY: G, gates: ['gate-volcano'] },
@@ -415,8 +363,8 @@ const L4 = makeLevel({
     pickup('energy-2', 'weapon', RX(L4R.r5, 4) + 3, G),
     pickup('health-dark-volcano', 'health', RX(L4R.u5, 2) + 8, RF(L4R.u5)),
     pickup('health-1', 'health', RX(L4R.u3, 4) + 3, RY(L4R.u3, 176)),
-    pickup('boss-energy-a', 'weapon', 3928, G, { respawnSeconds: 2 }),
-    pickup('boss-energy-b', 'weapon', 4240, G, { respawnSeconds: 2 }),
+    pickup('boss-energy-a', 'weapon', RX(L4R.r8, 5) + 8, G, { respawnSeconds: 2 }),
+    pickup('boss-energy-b', 'weapon', RX(L4R.r8, 25), G, { respawnSeconds: 2 }),
     gemPickup('gem-9', 'w1', RX(L4R.u7, 14) + 4, RY(L4R.u7, 208))
   ],
   checkpoints: [
@@ -424,16 +372,8 @@ const L4 = makeLevel({
     checkpoint('cp-4-b', RX(L4R.u4, 5), RF(L4R.u4)),
     checkpoint('cp-4-c', RX(L4R.r6, 26) + 4, G)
   ],
-  exit: { id: 'exit-w1-4', x: 3816, y: 176, w: 24, h: 48 },
-  bossRoom: {
-    bossId: 'scorch-sphinx',
-    bossHomeX: 4088,
-    camera: { x: 3840, name: 'Boss Chamber' },
-    arena: { left: 3872, right: 4304, floorY: 224, entryX: 3888 },
-    door: { x: 3840, y: 16, w: 16, h: 208 },
-    entryDoor: { x: 3728, y: 176, w: 16, h: 48, triggerPadX: 8, triggerPadY: 4 },
-    return: { x: 3712, y: 188 }
-  }
+  exit: { id: 'exit-w1-4', x: RX(L4R.r7, 28) + 8, y: 176, w: 24, h: 48 },
+  bossRoom: bossRoomDef(L4R.r8, L4R.r7, { bossId: 'scorch-sphinx' })
 });
 
 // ---------- validate and write ----------
@@ -447,23 +387,12 @@ const FILE_NAMES = {
 };
 const GROUND_TYPES = ['sand-hopper', 'sun-beetle', 'dune-crawler', 'tar-pot', 'cactoid-turret', 'sandstone-sentry'];
 
-export { L1, L2, L3, L4 };
+export { L1, L2, L3, L4, GROUND_TYPES };
 
 if (import.meta.main) {
-  mkdirSync(new URL('../data/world1/', import.meta.url), { recursive: true });
-  let ok = true;
-  for (const lv of LEVELS) {
-    const { problems, stats } = validateRoomLevel(lv, { groundTypes: GROUND_TYPES });
-    if (problems.length) {
-      ok = false;
-      console.error(`INVALID ${lv.id} (${lv.name}):`);
-      for (const p of problems) console.error(`  - ${p}`);
-      continue;
-    }
-    const file = new URL(`../data/world1/${FILE_NAMES[lv.id]}`, import.meta.url);
-    writeFileSync(file, JSON.stringify(lv, null, 2) + '\n');
-    console.log(`${lv.id} ${lv.name}: ${stats.rooms} rooms (${stats.columns}x${stats.screenRows}), ${stats.width}x${stats.height}px, ${stats.reachable} reachable spots, ${stats.enemies} enemies, ${stats.hazards} hazards, ${stats.gadgets} gadgets, ${stats.pickups} pickups, ${stats.barriers} barriers, ${stats.checkpoints} checkpoints -> ${FILE_NAMES[lv.id]}`);
-    console.log(`  main path: ${stats.mainPath}`);
-  }
-  if (!ok) process.exit(1);
+  writeRoomLevels(LEVELS, {
+    dir: new URL('../data/world1/', import.meta.url),
+    files: FILE_NAMES,
+    groundTypes: GROUND_TYPES
+  });
 }

@@ -301,13 +301,6 @@
     "platformBody": "#56505e",
     "platformDark": "#322e3a"
   },
-  "legend": {
-    "#": "solid ground",
-    "=": "one-way platform (jump up through, S + Space to drop)",
-    "L": "ladder",
-    "^": "spikes (25% max health damage per hit)",
-    ".": "empty"
-  },
   "rooms": [
     {
       "id": "r0",

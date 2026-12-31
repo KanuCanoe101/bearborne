@@ -5,94 +5,26 @@
 // remember the room they sit in.
 //
 // The themes, enemies, hazards, secrets, gadgets, sister power barriers and
-// the Glacier Mammoth boss room of the old World 2 are kept (see
-// tools/build-world2-levels.js for the old flat builder). Every level has a
+// the Glacier Mammoth boss room of the old World 2 are kept. Every level has a
 // main route to its exit room, another route that skips part of the main
 // path, dead-end rooms with pickups or enemies, and one secret room with the
 // world's rainbow gem behind a power barrier.
 //
 // Run: bun tools/build-world2-rooms.js
-// (Do not run tools/build-world2-levels.js afterwards: that is the old flat
-// World 2 builder and overwrites these files.)
-import { writeFileSync, mkdirSync } from 'node:fs';
 import {
-  room, rect, plat, ladderUp, ladderTop, hole, RX, RY, RF, LEGEND, validateRoomLevel
+  room, rect, plat, ladderUp, ladderTop, hole, RX, RY, RF,
+  foe, pickup, gemPickup, checkpoint, doorBarrier, vaultEdits, LANDING_26_LEFT_CHAIN,
+  byId, makeRoomLevel, bossRoomDef, writeRoomLevels
 } from './room-kit.js';
 
 const G = 224; // ground floor feet y (world)
 
-// ---------- enemy / hazard / pickup / gadget helpers ----------
+// ---------- world 2 hazard helpers ----------
 
-function foe(id, type, variant, x, feetY, extra = {}) {
-  const def = { id, type, x, feetY, ...extra };
-  if (variant === 'hard') def.variant = 'hard';
-  return def;
-}
 const iceFloor = (r, c, w = 48) => ({ type: 'ice-floor', x: RX(r, c), y: RY(r, 216), w, h: 8 });
 const deepSnow = (r, c, w = 48) => ({ type: 'deep-snow', x: RX(r, c), y: RY(r, 216), w, h: 8 });
 const windGust = (r, c, w, extra = {}) => ({ type: 'wind-gust', x: RX(r, c), w, y: RY(r, 96), h: 128, dir: 1, ...extra });
 const fallIcicle = (r, c) => ({ type: 'falling-icicle', x: RX(r, c), span: 16, topY: RY(r, 16), floorY: RF(r) });
-const pickup = (id, kind, x, feetY, extra = {}) => ({ id, kind, x, feetY, respawnSeconds: 5, ...extra });
-const gemPickup = (id, gemId, x, feetY) => ({ id, kind: 'gem', gemId, x, feetY, respawnSeconds: 0 });
-const checkpoint = (id, x, feetY) => ({ id, x, feetY, respawnX: x });
-
-// Power barrier in the doorway edge of the room that leads to the secret
-// room: side is the edge of the entrance room (where the barrier stands).
-function doorBarrier(id, type, entrance, side) {
-  if (side === 'left') return { id, type, x: RX(entrance, 0), y: RY(entrance, 160), w: 16, h: 64 };
-  return { id, type, x: RX(entrance, 29), y: RY(entrance, 160), w: 16, h: 64 };
-}
-
-// Secret gem room: one-tile dais between two short pillars.
-const vaultEdits = () => [rect(13, 12, 13, 17), rect(12, 10, 13, 10), rect(12, 18, 13, 18)];
-
-// Ladder landing (right side, col 26) with a step-down platform chain to the
-// left doorway. The chain reaches local row 11/12; the floor below is open.
-const LANDING_26_LEFT_CHAIN = [
-  plat(11, 20, 23), plat(12, 16, 18), plat(11, 11, 13), plat(12, 7, 9), plat(11, 2, 4)
-];
-
-function makeLevel(def) {
-  const lv = {
-    id: def.id,
-    name: def.name,
-    backdrop: def.backdrop,
-    tileSize: 16,
-    roomSize: { cols: 30, rows: 17 },
-    startRoom: def.startRoom ?? 'r0',
-    spawn: def.spawn ?? { x: 44, y: 188, facing: 1 },
-    movingPlatforms: [],
-    enemies: def.enemies ?? [],
-    hazards: def.hazards ?? [],
-    gadgets: def.gadgets ?? [],
-    barriers: def.barriers ?? [],
-    pickups: def.pickups ?? [],
-    checkpoints: def.checkpoints ?? [],
-    gates: []
-  };
-  if (def.exit) lv.exit = def.exit;
-  if (def.bossRoom) lv.bossRoom = def.bossRoom;
-  lv.palette = def.palette;
-  lv.legend = LEGEND;
-  lv.rooms = def.rooms;
-  return lv;
-}
-const byId = (rooms) => Object.fromEntries(rooms.map((r) => [r.id, r]));
-
-// Boss room block shared by Glacier Heart (World 2 level 4): the boss chamber
-// is the rightmost room on the ground row, its left wall is the boss door.
-function bossRoomDef(chamber, overlook, extra = {}) {
-  return {
-    bossId: extra.bossId,
-    bossHomeX: RX(chamber, 0) + 248,
-    camera: { x: RX(chamber, 0), name: 'Boss Chamber' },
-    arena: { left: RX(chamber, 2), right: RX(chamber, 29), floorY: 224, entryX: RX(chamber, 3) },
-    door: { x: RX(chamber, 0), y: 16, w: 16, h: 208 },
-    entryDoor: { x: RX(overlook, 23), y: 176, w: 16, h: 48, triggerPadX: 8, triggerPadY: 4 },
-    return: { x: RX(overlook, 22), y: 188 },
-    theme: extra.theme
-  };
-}
 
 // ---------- palettes (only theme keys; merged over the default palette) ----------
 
@@ -173,21 +105,21 @@ const L1_ROOMS = [
   room('r5', 'Frozen Lake', 5, 0, { left: 'r4', right: 'r6' }),
   room('r6', 'Cold Deep', 6, 0, { left: 'r5', right: 'r7', up: 'u6' }, [ladderUp(26)]),
   room('r7', 'Pines Exit', 7, 0, { left: 'r6' }, [plat(11, 6, 9)]),
-  room('u3', 'Frost Vault', 3, 1, { right: 'u4' }, [...vaultEdits()]),
+  room('u3', 'Frost Vault', 3, 1, { right: 'u4' }, vaultEdits()),
   room('u4', 'Frost Rise', 4, 1, { left: 'u3', right: 'u5', down: 'r4' }, [ladderTop(26), ...LANDING_26_LEFT_CHAIN]),
   room('u5', 'Owl Ridge', 5, 1, { left: 'u4', right: 'u6' }, [plat(12, 2, 4), plat(10, 7, 10)]),
   room('u6', 'Twin Drifts', 6, 1, { left: 'u5', down: 'r6' }, [ladderTop(26), plat(11, 5, 9), plat(12, 11, 13)])
 ];
 const L1R = byId(L1_ROOMS);
 
-const L1 = makeLevel({
+const L1 = makeRoomLevel({
   id: 'w2-1', name: 'Frosted Pines', backdrop: 'pines', palette: PINES_PALETTE, rooms: L1_ROOMS,
   enemies: [
-    foe('pine-roller', 'snow-roller', 'normal', RX(L1R.r1, 9), G),
-    foe('pine-penguin', 'penguin-sledder', 'normal', RX(L1R.r2, 11), G, { pathMinX: RX(L1R.r2, 4), pathMaxX: RX(L1R.r2, 14) }),
-    foe('pine-dropper', 'icicle-dropper', 'normal', RX(L1R.r3, 9) + 4, 86),
-    foe('pine-owl', 'snow-owl', 'normal', RX(L1R.u5, 9), RY(L1R.u5, 112)),
-    foe('pine-snowman', 'snowman-turret', 'normal', RX(L1R.r6, 14), G)
+    foe('pine-roller', 'snow-roller', RX(L1R.r1, 9), G),
+    foe('pine-penguin', 'penguin-sledder', RX(L1R.r2, 11), G, { pathMinX: RX(L1R.r2, 4), pathMaxX: RX(L1R.r2, 14) }),
+    foe('pine-dropper', 'icicle-dropper', RX(L1R.r3, 9) + 4, 86),
+    foe('pine-owl', 'snow-owl', RX(L1R.u5, 9), RY(L1R.u5, 112)),
+    foe('pine-snowman', 'snowman-turret', RX(L1R.r6, 14), G)
   ],
   hazards: [
     iceFloor(L1R.r1, 5, 96),
@@ -235,26 +167,26 @@ const L2_ROOMS = [
   room('r6', 'Sentinel Hall', 6, 0, { left: 'r5', right: 'r7' }, [rect(12, 1, 13, 2), plat(11, 6, 9), plat(9, 10, 13)]),
   room('r7', 'Cavern Foot', 7, 0, { left: 'r6', right: 'r8', up: 'u7' }, [ladderUp(3), plat(11, 6, 9)]),
   room('r8', 'Dark Hollow', 8, 0, { left: 'r7' }),
-  room('u4', 'Cavern Vault', 4, 1, { right: 'u5' }, [...vaultEdits()]),
+  room('u4', 'Cavern Vault', 4, 1, { right: 'u5' }, vaultEdits()),
   room('u5', 'High Ice Bridge', 5, 1, { left: 'u4', right: 'u6', down: 'r5' }, [ladderTop(12), plat(10, 9, 13), plat(10, 2, 7)]),
   room('u6', 'Sentinel Gallery', 6, 1, { left: 'u5', right: 'u7' }, [plat(11, 5, 8)]),
   room('u7', 'Ice Shrine', 7, 1, { left: 'u6', down: 'r7' }, [ladderTop(3)])
 ];
 const L2R = byId(L2_ROOMS);
 
-const L2 = makeLevel({
+const L2 = makeRoomLevel({
   id: 'w2-2', name: 'Ice Caverns', backdrop: 'cavern', palette: CAVERN_PALETTE, rooms: L2_ROOMS,
   enemies: [
-    foe('cavern-crab', 'ice-crab', 'normal', RX(L2R.r1, 11), G, { pathMinX: RX(L2R.r1, 6), pathMaxX: RX(L2R.r1, 14) }),
-    foe('cavern-penguin', 'penguin-sledder', 'normal', RX(L2R.r2, 3), G, { pathMinX: RX(L2R.r2, 1), pathMaxX: RX(L2R.r2, 6) }),
-    foe('cavern-roller', 'snow-roller', 'normal', RX(L2R.r3, 11), G),
-    foe('cavern-snowman', 'snowman-turret', 'normal', RX(L2R.r4, 2), G),
-    foe('cavern-owl', 'snow-owl', 'normal', RX(L2R.u5, 8), RY(L2R.u5, 118)),
-    foe('cavern-sentinel', 'frozen-sentinel', 'normal', RX(L2R.r6, 1) + 2, 192),
-    foe('cavern-dropper', 'icicle-dropper', 'normal', RX(L2R.u6, 9) + 1, RY(L2R.u6, 86)),
-    foe('cavern-wisp', 'chill-wisp', 'normal', RX(L2R.u7, 15), RY(L2R.u7, 112)),
-    foe('cavern-bat', 'frozen-bat', 'normal', RX(L2R.u6, 20), RY(L2R.u6, 118)),
-    foe('cavern-hail', 'hail-cloud', 'normal', RX(L2R.r4, 16), 104)
+    foe('cavern-crab', 'ice-crab', RX(L2R.r1, 11), G, { pathMinX: RX(L2R.r1, 6), pathMaxX: RX(L2R.r1, 14) }),
+    foe('cavern-penguin', 'penguin-sledder', RX(L2R.r2, 3), G, { pathMinX: RX(L2R.r2, 1), pathMaxX: RX(L2R.r2, 6) }),
+    foe('cavern-roller', 'snow-roller', RX(L2R.r3, 11), G),
+    foe('cavern-snowman', 'snowman-turret', RX(L2R.r4, 2), G),
+    foe('cavern-owl', 'snow-owl', RX(L2R.u5, 8), RY(L2R.u5, 118)),
+    foe('cavern-sentinel', 'frozen-sentinel', RX(L2R.r6, 1) + 2, 192),
+    foe('cavern-dropper', 'icicle-dropper', RX(L2R.u6, 9) + 1, RY(L2R.u6, 86)),
+    foe('cavern-wisp', 'chill-wisp', RX(L2R.u7, 15), RY(L2R.u7, 112)),
+    foe('cavern-bat', 'frozen-bat', RX(L2R.u6, 20), RY(L2R.u6, 118)),
+    foe('cavern-hail', 'hail-cloud', RX(L2R.r4, 16), 104)
   ],
   hazards: [
     iceFloor(L2R.r2, 5, 96),
@@ -308,7 +240,7 @@ const L3_ROOMS = [
   room('r6', 'High Shelf', 6, 0, { left: 'r5', right: 'r7' }, [plat(11, 2, 5), plat(9, 8, 10), rect(12, 12, 13, 13)]),
   room('r7', 'Snow Run', 7, 0, { left: 'r6', right: 'r8' }, [plat(11, 4, 8), plat(12, 10, 12)]),
   room('r8', 'Pass Summit Foot', 8, 0, { left: 'r7', up: 'u8' }, [ladderUp(3), plat(11, 6, 9)]),
-  room('u4', 'Blizzard Vault', 4, 1, { right: 'u5' }, [...vaultEdits()]),
+  room('u4', 'Blizzard Vault', 4, 1, { right: 'u5' }, vaultEdits()),
   room('u5', 'Pass Ridge', 5, 1, { left: 'u4', right: 'u6', down: 'r5' }, [ladderTop(12), plat(11, 2, 5)]),
   room('u6', 'High Shelf', 6, 1, { left: 'u5', right: 'u7' }, [plat(12, 2, 4), plat(10, 6, 9)]),
   room('u7', 'Dark Hollow', 7, 1, { left: 'u6', right: 'u8' }),
@@ -316,19 +248,19 @@ const L3_ROOMS = [
 ];
 const L3R = byId(L3_ROOMS);
 
-const L3 = makeLevel({
+const L3 = makeRoomLevel({
   id: 'w2-3', name: 'Blizzard Pass', backdrop: 'blizzard', palette: BLIZZARD_PALETTE, rooms: L3_ROOMS,
   enemies: [
-    foe('pass-penguin', 'penguin-sledder', 'hard', RX(L3R.r1, 10), G, { pathMinX: RX(L3R.r1, 6), pathMaxX: RX(L3R.r1, 14) }),
-    foe('pass-roller', 'snow-roller', 'hard', RX(L3R.r2, 3), G),
-    foe('pass-owl', 'snow-owl', 'hard', RX(L3R.r3, 16), 112),
-    foe('pass-crab', 'ice-crab', 'hard', RX(L3R.r4, 6), G, { pathMinX: RX(L3R.r4, 5), pathMaxX: RX(L3R.r4, 8) }),
-    foe('pass-wisp', 'chill-wisp', 'normal', RX(L3R.r4, 12), 112),
-    foe('pass-sentinel', 'frozen-sentinel', 'normal', RX(L3R.r5, 8) + 2, G),
-    foe('pass-hail', 'hail-cloud', 'hard', RX(L3R.r6, 16), 104),
-    foe('pass-dropper', 'icicle-dropper', 'normal', RX(L3R.r6, 12) + 4, 86),
-    foe('pass-bat', 'frozen-bat', 'hard', RX(L3R.u7, 16), RY(L3R.u7, 118)),
-    foe('pass-snowman', 'snowman-turret', 'normal', RX(L3R.r7, 14), G)
+    foe('pass-penguin', 'penguin-sledder', RX(L3R.r1, 10), G, { variant: 'hard', pathMinX: RX(L3R.r1, 6), pathMaxX: RX(L3R.r1, 14) }),
+    foe('pass-roller', 'snow-roller', RX(L3R.r2, 3), G, { variant: 'hard' }),
+    foe('pass-owl', 'snow-owl', RX(L3R.r3, 16), 112, { variant: 'hard' }),
+    foe('pass-crab', 'ice-crab', RX(L3R.r4, 6), G, { variant: 'hard', pathMinX: RX(L3R.r4, 5), pathMaxX: RX(L3R.r4, 8) }),
+    foe('pass-wisp', 'chill-wisp', RX(L3R.r4, 12), 112),
+    foe('pass-sentinel', 'frozen-sentinel', RX(L3R.r5, 8) + 2, G),
+    foe('pass-hail', 'hail-cloud', RX(L3R.r6, 16), 104, { variant: 'hard' }),
+    foe('pass-dropper', 'icicle-dropper', RX(L3R.r6, 12) + 4, 86),
+    foe('pass-bat', 'frozen-bat', RX(L3R.u7, 16), RY(L3R.u7, 118), { variant: 'hard' }),
+    foe('pass-snowman', 'snowman-turret', RX(L3R.r7, 14), G)
   ],
   hazards: [
     deepSnow(L3R.r1, 2, 48),
@@ -392,23 +324,23 @@ const L4_ROOMS = [
   room('u5', 'Frozen Terrace', 5, 1, { left: 'u4', right: 'u6' }, [plat(11, 5, 8)]),
   room('u6', 'Frost Tunnel', 6, 1, { left: 'u5', right: 'u7' }),
   room('u7', 'Frozen Gap', 7, 1, { left: 'u6', right: 'u8', down: 'r7' }, [hole(20, 22), plat(11, 3, 6)]),
-  room('u8', 'Last Ascent', 8, 1, { left: 'u7' }, [...vaultEdits()])
+  room('u8', 'Last Ascent', 8, 1, { left: 'u7' }, vaultEdits())
 ];
 const L4R = byId(L4_ROOMS);
 
-const L4 = makeLevel({
+const L4 = makeRoomLevel({
   id: 'w2-4', name: 'Glacier Heart', backdrop: 'glacier', palette: GLACIER_PALETTE, rooms: L4_ROOMS,
   enemies: [
-    foe('glacier-penguin', 'penguin-sledder', 'hard', RX(L4R.r1, 3), G, { pathMinX: RX(L4R.r1, 1) + 4, pathMaxX: RX(L4R.r1, 8) }),
-    foe('glacier-crab', 'ice-crab', 'hard', RX(L4R.r2, 3), G, { pathMinX: RX(L4R.r2, 1), pathMaxX: RX(L4R.r2, 8) }),
-    foe('glacier-roller', 'snow-roller', 'hard', RX(L4R.r3, 2), G),
-    foe('glacier-snowman', 'snowman-turret', 'hard', RX(L4R.r5, 8), G),
-    foe('glacier-sentinel', 'frozen-sentinel', 'hard', RX(L4R.r6, 10) + 2, G),
-    foe('glacier-wisp', 'chill-wisp', 'hard', RX(L4R.r6, 14), 112),
-    foe('glacier-bat', 'frozen-bat', 'hard', RX(L4R.r7, 16), 118),
-    foe('glacier-owl', 'snow-owl', 'hard', RX(L4R.u5, 9), RY(L4R.u5, 112)),
-    foe('glacier-dropper', 'icicle-dropper', 'hard', RX(L4R.u6, 9) + 4, RY(L4R.u6, 86)),
-    foe('glacier-hail', 'hail-cloud', 'hard', RX(L4R.r5, 18), 104)
+    foe('glacier-penguin', 'penguin-sledder', RX(L4R.r1, 3), G, { variant: 'hard', pathMinX: RX(L4R.r1, 1) + 4, pathMaxX: RX(L4R.r1, 8) }),
+    foe('glacier-crab', 'ice-crab', RX(L4R.r2, 3), G, { variant: 'hard', pathMinX: RX(L4R.r2, 1), pathMaxX: RX(L4R.r2, 8) }),
+    foe('glacier-roller', 'snow-roller', RX(L4R.r3, 2), G, { variant: 'hard' }),
+    foe('glacier-snowman', 'snowman-turret', RX(L4R.r5, 8), G, { variant: 'hard' }),
+    foe('glacier-sentinel', 'frozen-sentinel', RX(L4R.r6, 10) + 2, G, { variant: 'hard' }),
+    foe('glacier-wisp', 'chill-wisp', RX(L4R.r6, 14), 112, { variant: 'hard' }),
+    foe('glacier-bat', 'frozen-bat', RX(L4R.r7, 16), 118, { variant: 'hard' }),
+    foe('glacier-owl', 'snow-owl', RX(L4R.u5, 9), RY(L4R.u5, 112), { variant: 'hard' }),
+    foe('glacier-dropper', 'icicle-dropper', RX(L4R.u6, 9) + 4, RY(L4R.u6, 86), { variant: 'hard' }),
+    foe('glacier-hail', 'hail-cloud', RX(L4R.r5, 18), 104, { variant: 'hard' })
   ],
   hazards: [
     fallIcicle(L4R.r0, 11),
@@ -461,23 +393,12 @@ const FILE_NAMES = {
 };
 const GROUND_TYPES = ['snow-roller', 'penguin-sledder', 'ice-crab', 'snowman-turret', 'frozen-sentinel'];
 
-export { L1, L2, L3, L4, LEGEND, GROUND_TYPES };
+export { L1, L2, L3, L4, GROUND_TYPES };
 
 if (import.meta.main) {
-  mkdirSync(new URL('../data/world2/', import.meta.url), { recursive: true });
-  let ok = true;
-  for (const lv of LEVELS) {
-    const { problems, stats } = validateRoomLevel(lv, { groundTypes: GROUND_TYPES });
-    if (problems.length) {
-      ok = false;
-      console.error(`INVALID ${lv.id} (${lv.name}):`);
-      for (const p of problems) console.error(`  - ${p}`);
-      continue;
-    }
-    const file = new URL(`../data/world2/${FILE_NAMES[lv.id]}`, import.meta.url);
-    writeFileSync(file, JSON.stringify(lv, null, 2) + '\n');
-    console.log(`${lv.id} ${lv.name}: ${stats.rooms} rooms (${stats.columns}x${stats.screenRows}), ${stats.width}x${stats.height}px, ${stats.reachable} reachable spots, ${stats.enemies} enemies, ${stats.hazards} hazards, ${stats.gadgets} gadgets, ${stats.pickups} pickups, ${stats.barriers} barriers, ${stats.checkpoints} checkpoints -> ${FILE_NAMES[lv.id]}`);
-    console.log(`  main path: ${stats.mainPath}`);
-  }
-  if (!ok) process.exit(1);
+  writeRoomLevels(LEVELS, {
+    dir: new URL('../data/world2/', import.meta.url),
+    files: FILE_NAMES,
+    groundTypes: GROUND_TYPES
+  });
 }

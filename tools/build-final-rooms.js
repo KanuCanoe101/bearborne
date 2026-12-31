@@ -13,11 +13,9 @@
 // phases, weak to Spark Shot).
 //
 // Run: bun tools/build-final-rooms.js
-// (Do not run tools/build-final-level.js afterwards: that is the old flat
-// final level builder and overwrites this file.)
-import { writeFileSync, mkdirSync } from 'node:fs';
 import {
-  room, rect, plat, ladderUp, ladderTop, hole, RX, RY, LEGEND, validateRoomLevel
+  room, rect, plat, ladderUp, ladderTop, hole, RX,
+  pickup, checkpoint, byId, makeRoomLevel, bossRoomDef, writeRoomLevels
 } from './room-kit.js';
 
 const G = 224; // ground floor feet y (world)
@@ -70,58 +68,31 @@ const ROOMS = [
   room('u2', 'Rift Walk', 2, 1, { left: 'u1', right: 'u3' }, [plat(11, 5, 8), plat(9, 11, 14)]),
   room('u3', 'Rift Overhang', 3, 1, { left: 'u2', down: 'r3' }, [plat(12, 2, 4), hole(8, 10)])
 ];
-const R = Object.fromEntries(ROOMS.map((r) => [r.id, r]));
+const R = byId(ROOMS);
 
-const level = {
+const level = makeRoomLevel({
   id: 'w4-final',
   name: 'Heart of the Rift',
   backdrop: 'rift',
-  tileSize: 16,
-  roomSize: { cols: 30, rows: 17 },
-  startRoom: 'r0',
-  spawn: { x: 44, y: 188, facing: 1 },
-  movingPlatforms: [],
-  enemies: [],
-  hazards: [],
-  gadgets: [],
-  barriers: [],
-  pickups: [
-    { id: 'energy-1', kind: 'weapon', x: RX(R.r0, 5) + 8, feetY: G, respawnSeconds: 4 },
-    { id: 'boss-energy-a', kind: 'weapon', x: RX(R.r6, 5) + 8, feetY: G, respawnSeconds: 2 },
-    { id: 'boss-energy-b', kind: 'weapon', x: RX(R.r6, 25), feetY: G, respawnSeconds: 2 }
-  ],
-  checkpoints: [
-    { id: 'cp-final', x: RX(R.r0, 6) + 4, feetY: G, respawnX: RX(R.r0, 6) + 4 }
-  ],
-  gates: [],
-  exit: { id: 'exit-final', x: RX(R.r5, 28) + 8, y: 176, w: 24, h: 48 },
-  bossRoom: {
-    bossId: 'final-boss',
-    theme: 'rift',
-    bossHomeX: RX(R.r6, 0) + 248,
-    camera: { x: RX(R.r6, 0), name: 'Rift Chamber' },
-    arena: { left: RX(R.r6, 2), right: RX(R.r6, 29), floorY: G, entryX: RX(R.r6, 3) },
-    door: { x: RX(R.r6, 0), y: 16, w: 16, h: 208 },
-    entryDoor: { x: RX(R.r5, 23), y: 176, w: 16, h: 48, triggerPadX: 8, triggerPadY: 4 },
-    return: { x: RX(R.r5, 22), y: 188 }
-  },
   palette: RIFT_PALETTE,
-  legend: LEGEND,
-  rooms: ROOMS
-};
+  rooms: ROOMS,
+  pickups: [
+    pickup('energy-1', 'weapon', RX(R.r0, 5) + 8, G, { respawnSeconds: 4 }),
+    pickup('boss-energy-a', 'weapon', RX(R.r6, 5) + 8, G, { respawnSeconds: 2 }),
+    pickup('boss-energy-b', 'weapon', RX(R.r6, 25), G, { respawnSeconds: 2 })
+  ],
+  checkpoints: [checkpoint('cp-final', RX(R.r0, 6) + 4, G)],
+  exit: { id: 'exit-final', x: RX(R.r5, 28) + 8, y: 176, w: 24, h: 48 },
+  bossRoom: bossRoomDef(R.r6, R.r5, { bossId: 'final-boss', theme: 'rift', name: 'Rift Chamber' })
+});
 
 export { level };
 
 if (import.meta.main) {
-  const { problems, stats } = validateRoomLevel(level, { groundTypes: [] });
-  if (problems.length) {
-    console.error(`INVALID ${level.id} (${level.name}):`);
-    for (const p of problems) console.error(`  - ${p}`);
-    process.exit(1);
-  }
-  mkdirSync(new URL('../data/final/', import.meta.url), { recursive: true });
-  writeFileSync(new URL('../data/final/level_final.json', import.meta.url), JSON.stringify(level, null, 2) + '\n');
-  console.log(`${level.id} ${level.name}: ${stats.rooms} rooms (${stats.columns}x${stats.screenRows}), ${stats.width}x${stats.height}px, ${stats.reachable} reachable spots, ${stats.enemies} enemies, ${stats.hazards} hazards, ${stats.gadgets} gadgets, ${stats.pickups} pickups, ${stats.barriers} barriers, ${stats.checkpoints} checkpoints -> level_final.json`);
-  console.log(`  main path: ${stats.mainPath}`);
-  console.log(`  exit: ${level.exit.id} at ${level.exit.x},${level.exit.y}; boss door: ${level.bossRoom.entryDoor.x},${level.bossRoom.entryDoor.y}; chamber: ${level.bossRoom.camera.x}; arena: ${level.bossRoom.arena.left}-${level.bossRoom.arena.right}; boss home: ${level.bossRoom.bossHomeX}; return: ${level.bossRoom.return.x},${level.bossRoom.return.y}`);
+  writeRoomLevels([level], {
+    dir: new URL('../data/final/', import.meta.url),
+    files: { 'w4-final': 'level_final.json' }
+  });
+  const b = level.bossRoom;
+  console.log(`  exit: ${level.exit.id} at ${level.exit.x},${level.exit.y}; boss door: ${b.entryDoor.x},${b.entryDoor.y}; chamber: ${b.camera.x}; arena: ${b.arena.left}-${b.arena.right}; boss home: ${b.bossHomeX}; return: ${b.return.x},${b.return.y}`);
 }

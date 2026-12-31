@@ -12,66 +12,20 @@
 // behind a power barrier.
 //
 // Run: bun tools/build-world3-rooms.js
-// (Do not run tools/build-world3-levels.js afterwards: that is the old flat
-// World 3 builder and overwrites these files.)
-import { writeFileSync, mkdirSync } from 'node:fs';
 import {
-  room, rect, plat, ladderUp, ladderTop, hole, RX, RY, RF, LEGEND, validateRoomLevel
+  room, rect, plat, ladderUp, ladderTop, hole, RX, RY, RF,
+  foe, pickup, gemPickup, checkpoint, doorBarrier, vaultEdits,
+  byId, makeRoomLevel, bossRoomDef, writeRoomLevels
 } from './room-kit.js';
 
 const G = 224; // ground floor feet y (world)
 
-// ---------- enemy / hazard / pickup / gadget helpers ----------
+// ---------- world 3 hazard helpers ----------
 
-function foe(id, type, variant, x, feetY, extra = {}) {
-  const def = { id, type, x, feetY, ...extra };
-  if (variant === 'hard') def.variant = 'hard';
-  return def;
-}
 const belt = (r, c, w, dir = 1, extra = {}) => ({ type: 'conveyor-belt', x: RX(r, c), y: RY(r, 216), w, h: 8, dir, ...extra });
 const steamBurst = (r, c) => ({ type: 'steam-burst', x: RX(r, c), w: 16, feetY: RF(r) });
 const pipeLeak = (r, c, dir = 1, localY = 196) => ({ type: 'pipe-leak', x: RX(r, c), y: RY(r, localY), dir });
 const sludgePool = (r, c, w = 48) => ({ type: 'sludge-pool', x: RX(r, c), y: RY(r, 216), w, h: 8 });
-const pickup = (id, kind, x, feetY, extra = {}) => ({ id, kind, x, feetY, respawnSeconds: 5, ...extra });
-const gemPickup = (id, gemId, x, feetY) => ({ id, kind: 'gem', gemId, x, feetY, respawnSeconds: 0 });
-const checkpoint = (id, x, feetY) => ({ id, x, feetY, respawnX: x });
-
-// Power barrier in the doorway edge of the room that leads to the secret
-// room: side is the edge of the entrance room (where the barrier stands).
-function doorBarrier(id, type, entrance, side) {
-  if (side === 'left') return { id, type, x: RX(entrance, 0), y: RY(entrance, 160), w: 16, h: 64 };
-  return { id, type, x: RX(entrance, 29), y: RY(entrance, 160), w: 16, h: 64 };
-}
-
-// Secret vault / nook room: one-tile dais between two short pillars.
-const vaultEdits = () => [rect(13, 12, 13, 17), rect(12, 10, 13, 10), rect(12, 18, 13, 18)];
-
-function makeLevel(def) {
-  const lv = {
-    id: def.id,
-    name: def.name,
-    backdrop: def.backdrop,
-    tileSize: 16,
-    roomSize: { cols: 30, rows: 17 },
-    startRoom: def.startRoom ?? 'r0',
-    spawn: def.spawn ?? { x: 44, y: 188, facing: 1 },
-    movingPlatforms: [],
-    enemies: def.enemies ?? [],
-    hazards: def.hazards ?? [],
-    gadgets: def.gadgets ?? [],
-    barriers: def.barriers ?? [],
-    pickups: def.pickups ?? [],
-    checkpoints: def.checkpoints ?? [],
-    gates: []
-  };
-  if (def.exit) lv.exit = def.exit;
-  if (def.bossRoom) lv.bossRoom = def.bossRoom;
-  lv.palette = def.palette;
-  lv.legend = LEGEND;
-  lv.rooms = def.rooms;
-  return lv;
-}
-const byId = (rooms) => Object.fromEntries(rooms.map((r) => [r.id, r]));
 
 // ---------- palettes (only theme keys; merged over the default palette) ----------
 
@@ -160,26 +114,26 @@ const L1_ROOMS = [
   room('r4', 'Street Pit', 4, 0, { left: 'r3', right: 'r5' }),
   room('r5', 'Pigeon Gap', 5, 0, { left: 'r4', right: 'r6' }),
   room('r6', 'Drum Street', 6, 0, { left: 'r5', up: 'u6' }, [ladderUp(26)]),
-  room('u1', 'Street Vault', 1, 1, { right: 'u2' }, [...vaultEdits()]),
+  room('u1', 'Street Vault', 1, 1, { right: 'u2' }, vaultEdits()),
   room('u2', 'Rooftop Start', 2, 1, { left: 'u1', right: 'u3', down: 'r2' }, [ladderTop(26)]),
   room('u3', 'Neon Rooftops', 3, 1, { left: 'u2', right: 'u4' }, [
     plat(11, 5, 8), plat(9, 12, 15), plat(11, 18, 21)
   ]),
   room('u4', 'Rooftop Gap', 4, 1, { left: 'u3', down: 'r4' }, [hole(12, 14)]),
-  room('u5', 'Sludge Nook', 5, 1, { right: 'u6' }, [...vaultEdits()]),
+  room('u5', 'Sludge Nook', 5, 1, { right: 'u6' }, vaultEdits()),
   room('u6', 'Second Climb', 6, 1, { left: 'u5', right: 'u7', down: 'r6' }, [ladderTop(26)]),
   room('u7', 'City Exit', 7, 1, { left: 'u6' })
 ];
 const L1R = byId(L1_ROOMS);
 
-const L1 = makeLevel({
+const L1 = makeRoomLevel({
   id: 'w3-1', name: 'City Streets', backdrop: 'city', palette: CITY_PALETTE, rooms: L1_ROOMS,
   enemies: [
-    foe('city-trash', 'trash-can-bot', 'normal', RX(L1R.r1, 11), G),
-    foe('city-rat', 'sewer-rat', 'normal', RX(L1R.r2, 9), G, { pathMinX: RX(L1R.r2, 4), pathMaxX: RX(L1R.r2, 20) }),
-    foe('city-light', 'traffic-light-turret', 'normal', RX(L1R.r3, 20), G),
-    foe('city-pigeon', 'scrap-pigeon', 'normal', RX(L1R.r5, 10), RY(L1R.r5, 112), { pathW: 56 }),
-    foe('city-drum', 'roller-drum', 'normal', RX(L1R.r6, 8), G, { pathMinX: RX(L1R.r6, 2), pathMaxX: RX(L1R.r6, 22) })
+    foe('city-trash', 'trash-can-bot', RX(L1R.r1, 11), G),
+    foe('city-rat', 'sewer-rat', RX(L1R.r2, 9), G, { pathMinX: RX(L1R.r2, 4), pathMaxX: RX(L1R.r2, 20) }),
+    foe('city-light', 'traffic-light-turret', RX(L1R.r3, 20), G),
+    foe('city-pigeon', 'scrap-pigeon', RX(L1R.r5, 10), RY(L1R.r5, 112), { pathW: 56 }),
+    foe('city-drum', 'roller-drum', RX(L1R.r6, 8), G, { pathMinX: RX(L1R.r6, 2), pathMaxX: RX(L1R.r6, 22) })
   ],
   hazards: [
     steamBurst(L1R.r2, 6), steamBurst(L1R.r3, 6), steamBurst(L1R.r6, 14)
@@ -232,25 +186,25 @@ const L2_ROOMS = [
   room('u5', 'Catwalk Start', 5, 1, { left: 'u4', right: 'u6', down: 'r5' }, [ladderTop(26)]),
   room('u6', 'Dark Nook', 6, 1, { left: 'u5', right: 'u7' }),
   room('u7', 'Catwalk Drop', 7, 1, { left: 'u6', right: 'u8', down: 'r7' }, [hole(12, 14)]),
-  room('u8', 'Vault Row', 8, 1, { left: 'u7' }, [...vaultEdits()]),
+  room('u8', 'Vault Row', 8, 1, { left: 'u7' }, vaultEdits()),
   room('u9', 'Factory Exit', 9, 1, { down: 'r9', right: 'u10' }, [ladderTop(26)]),
-  room('u10', 'Sludge Nook', 10, 1, { left: 'u9' }, [...vaultEdits()])
+  room('u10', 'Sludge Nook', 10, 1, { left: 'u9' }, vaultEdits())
 ];
 const L2R = byId(L2_ROOMS);
 
-const L2 = makeLevel({
+const L2 = makeRoomLevel({
   id: 'w3-2', name: 'Factory', backdrop: 'factory', palette: FACTORY_PALETTE, rooms: L2_ROOMS,
   enemies: [
-    foe('factory-trash', 'trash-can-bot', 'normal', RX(L2R.r1, 11), G),
-    foe('factory-snake', 'pipe-snake', 'normal', RX(L2R.r2, 3), G, { pathMinX: RX(L2R.r2, 1), pathMaxX: RX(L2R.r2, 24) }),
-    foe('factory-drum', 'roller-drum', 'normal', RX(L2R.r3, 10), G, { pathMinX: RX(L2R.r3, 2), pathMaxX: RX(L2R.r3, 24) }),
-    foe('factory-light', 'traffic-light-turret', 'normal', RX(L2R.r4, 12), G),
-    foe('factory-neon', 'neon-sign', 'normal', RX(L2R.r4, 4), RY(L2R.r4, 112)),
-    foe('factory-pigeon', 'scrap-pigeon', 'normal', RX(L2R.r4, 8), RY(L2R.r4, 112), { pathW: 56 }),
-    foe('factory-valve', 'steam-valve', 'normal', RX(L2R.r5, 10), G),
-    foe('factory-blob', 'sludge-blob', 'normal', RX(L2R.r6, 10), RY(L2R.r6, 116)),
-    foe('factory-drone', 'patrol-drone', 'normal', RX(L2R.r7, 10), RY(L2R.r7, 112), { pathW: 48 }),
-    foe('factory-rat', 'sewer-rat', 'normal', RX(L2R.r8, 6), G, { pathMinX: RX(L2R.r8, 5), pathMaxX: RX(L2R.r8, 22) })
+    foe('factory-trash', 'trash-can-bot', RX(L2R.r1, 11), G),
+    foe('factory-snake', 'pipe-snake', RX(L2R.r2, 3), G, { pathMinX: RX(L2R.r2, 1), pathMaxX: RX(L2R.r2, 24) }),
+    foe('factory-drum', 'roller-drum', RX(L2R.r3, 10), G, { pathMinX: RX(L2R.r3, 2), pathMaxX: RX(L2R.r3, 24) }),
+    foe('factory-light', 'traffic-light-turret', RX(L2R.r4, 12), G),
+    foe('factory-neon', 'neon-sign', RX(L2R.r4, 4), RY(L2R.r4, 112)),
+    foe('factory-pigeon', 'scrap-pigeon', RX(L2R.r4, 8), RY(L2R.r4, 112), { pathW: 56 }),
+    foe('factory-valve', 'steam-valve', RX(L2R.r5, 10), G),
+    foe('factory-blob', 'sludge-blob', RX(L2R.r6, 10), RY(L2R.r6, 116)),
+    foe('factory-drone', 'patrol-drone', RX(L2R.r7, 10), RY(L2R.r7, 112), { pathW: 48 }),
+    foe('factory-rat', 'sewer-rat', RX(L2R.r8, 6), G, { pathMinX: RX(L2R.r8, 5), pathMaxX: RX(L2R.r8, 22) })
   ],
   hazards: [
     belt(L2R.r1, 7, 64, 1),
@@ -310,30 +264,30 @@ const L3_ROOMS = [
   room('r7', 'Dark Nook Foot', 7, 0, { left: 'r6', right: 'r8' }),
   room('r8', 'Sludge Landing', 8, 0, { left: 'r7', right: 'r9' }),
   room('r9', 'Ladder Shaft', 9, 0, { left: 'r8', up: 'u9' }, [ladderUp(26)]),
-  room('u3', 'Hard Vault', 3, 1, { right: 'u4' }, [...vaultEdits()]),
+  room('u3', 'Hard Vault', 3, 1, { right: 'u4' }, vaultEdits()),
   room('u4', 'Tank Top', 4, 1, { left: 'u3', right: 'u5', down: 'r4' }, [ladderTop(26)]),
   room('u5', 'Catwalk', 5, 1, { left: 'u4', right: 'u6' }, [plat(11, 5, 8), plat(12, 12, 15)]),
   room('u6', 'Dark Nook', 6, 1, { left: 'u5', right: 'u7' }),
   room('u7', 'Catwalk Drop', 7, 1, { left: 'u6', right: 'u8', down: 'r7' }, [hole(12, 14)]),
-  room('u8', 'Sludge Nook', 8, 1, { left: 'u7' }, [...vaultEdits()]),
+  room('u8', 'Sludge Nook', 8, 1, { left: 'u7' }, vaultEdits()),
   room('u9', 'Summit Climb', 9, 1, { down: 'r9', right: 'u10' }, [ladderTop(26)]),
   room('u10', 'Plant Summit', 10, 1, { left: 'u9' })
 ];
 const L3R = byId(L3_ROOMS);
 
-const L3 = makeLevel({
+const L3 = makeRoomLevel({
   id: 'w3-3', name: 'Chemical Plant', backdrop: 'chemplant', palette: CHEMPLANT_PALETTE, rooms: L3_ROOMS,
   enemies: [
-    foe('plant-trash', 'trash-can-bot', 'normal', RX(L3R.r1, 11), G),
-    foe('plant-snake', 'pipe-snake', 'hard', RX(L3R.r2, 3), G, { pathMinX: RX(L3R.r2, 1), pathMaxX: RX(L3R.r2, 24) }),
-    foe('plant-drum', 'roller-drum', 'hard', RX(L3R.r3, 6), G, { pathMinX: RX(L3R.r3, 2), pathMaxX: RX(L3R.r3, 24) }),
-    foe('plant-valve', 'steam-valve', 'hard', RX(L3R.r4, 5), G),
-    foe('plant-light', 'traffic-light-turret', 'normal', RX(L3R.r4, 11), G),
-    foe('plant-neon', 'neon-sign', 'normal', RX(L3R.r5, 4), RY(L3R.r5, 112)),
-    foe('plant-blob', 'sludge-blob', 'hard', RX(L3R.r6, 10), RY(L3R.r6, 116)),
-    foe('plant-pigeon', 'scrap-pigeon', 'normal', RX(L3R.r7, 10), RY(L3R.r7, 112), { pathW: 48 }),
-    foe('plant-drone', 'patrol-drone', 'hard', RX(L3R.r8, 12), RY(L3R.r8, 112), { pathW: 48 }),
-    foe('plant-rat', 'sewer-rat', 'hard', RX(L3R.r9, 8), G, { pathMinX: RX(L3R.r9, 6), pathMaxX: RX(L3R.r9, 20) })
+    foe('plant-trash', 'trash-can-bot', RX(L3R.r1, 11), G),
+    foe('plant-snake', 'pipe-snake', RX(L3R.r2, 3), G, { variant: 'hard', pathMinX: RX(L3R.r2, 1), pathMaxX: RX(L3R.r2, 24) }),
+    foe('plant-drum', 'roller-drum', RX(L3R.r3, 6), G, { variant: 'hard', pathMinX: RX(L3R.r3, 2), pathMaxX: RX(L3R.r3, 24) }),
+    foe('plant-valve', 'steam-valve', RX(L3R.r4, 5), G, { variant: 'hard' }),
+    foe('plant-light', 'traffic-light-turret', RX(L3R.r4, 11), G),
+    foe('plant-neon', 'neon-sign', RX(L3R.r5, 4), RY(L3R.r5, 112)),
+    foe('plant-blob', 'sludge-blob', RX(L3R.r6, 10), RY(L3R.r6, 116), { variant: 'hard' }),
+    foe('plant-pigeon', 'scrap-pigeon', RX(L3R.r7, 10), RY(L3R.r7, 112), { pathW: 48 }),
+    foe('plant-drone', 'patrol-drone', RX(L3R.r8, 12), RY(L3R.r8, 112), { variant: 'hard', pathW: 48 }),
+    foe('plant-rat', 'sewer-rat', RX(L3R.r9, 8), G, { variant: 'hard', pathMinX: RX(L3R.r9, 6), pathMaxX: RX(L3R.r9, 20) })
   ],
   hazards: [
     sludgePool(L3R.r1, 4, 48),
@@ -406,23 +360,23 @@ const L4_ROOMS = [
   room('u5', 'Toxic Overlook', 5, 1, { down: 'r5', right: 'u6' }, [ladderTop(26)]),
   room('u6', 'Toxic Ridge', 6, 1, { left: 'u5', right: 'u7' }, [plat(11, 5, 8), plat(9, 12, 15), plat(11, 18, 21)]),
   room('u7', 'Dark Nook', 7, 1, { left: 'u6', right: 'u8', down: 'r7' }, [hole(12, 14)]),
-  room('u8', 'Last Vault', 8, 1, { left: 'u7' }, [...vaultEdits()])
+  room('u8', 'Last Vault', 8, 1, { left: 'u7' }, vaultEdits())
 ];
 const L4R = byId(L4_ROOMS);
 
-const L4 = makeLevel({
+const L4 = makeRoomLevel({
   id: 'w3-4', name: 'Toxic Waste Dump', backdrop: 'toxicdump', palette: TOXIC_PALETTE, rooms: L4_ROOMS,
   enemies: [
-    foe('dump-trash', 'trash-can-bot', 'hard', RX(L4R.r1, 8), G),
-    foe('dump-snake', 'pipe-snake', 'hard', RX(L4R.r2, 3), G, { pathMinX: RX(L4R.r2, 1), pathMaxX: RX(L4R.r2, 24) }),
-    foe('dump-drum', 'roller-drum', 'hard', RX(L4R.r3, 2), G, { pathMinX: RX(L4R.r3, 1), pathMaxX: RX(L4R.r3, 8) }),
-    foe('dump-rat', 'sewer-rat', 'hard', RX(L4R.r3, 11), G, { pathMinX: RX(L4R.r3, 11), pathMaxX: RX(L4R.r3, 13) }),
-    foe('dump-light', 'traffic-light-turret', 'hard', RX(L4R.r4, 12), G),
-    foe('dump-neon', 'neon-sign', 'hard', RX(L4R.r4, 4), RY(L4R.r4, 112)),
-    foe('dump-pigeon', 'scrap-pigeon', 'hard', RX(L4R.r4, 7), RY(L4R.r4, 112), { pathW: 56 }),
-    foe('dump-valve', 'steam-valve', 'hard', RX(L4R.r5, 10), G),
-    foe('dump-drone', 'patrol-drone', 'hard', RX(L4R.r6, 5), RY(L4R.r6, 112), { pathW: 72 }),
-    foe('dump-blob', 'sludge-blob', 'hard', RX(L4R.r6, 11), RY(L4R.r6, 120))
+    foe('dump-trash', 'trash-can-bot', RX(L4R.r1, 8), G, { variant: 'hard' }),
+    foe('dump-snake', 'pipe-snake', RX(L4R.r2, 3), G, { variant: 'hard', pathMinX: RX(L4R.r2, 1), pathMaxX: RX(L4R.r2, 24) }),
+    foe('dump-drum', 'roller-drum', RX(L4R.r3, 2), G, { variant: 'hard', pathMinX: RX(L4R.r3, 1), pathMaxX: RX(L4R.r3, 8) }),
+    foe('dump-rat', 'sewer-rat', RX(L4R.r3, 11), G, { variant: 'hard', pathMinX: RX(L4R.r3, 11), pathMaxX: RX(L4R.r3, 13) }),
+    foe('dump-light', 'traffic-light-turret', RX(L4R.r4, 12), G, { variant: 'hard' }),
+    foe('dump-neon', 'neon-sign', RX(L4R.r4, 4), RY(L4R.r4, 112), { variant: 'hard' }),
+    foe('dump-pigeon', 'scrap-pigeon', RX(L4R.r4, 7), RY(L4R.r4, 112), { variant: 'hard', pathW: 56 }),
+    foe('dump-valve', 'steam-valve', RX(L4R.r5, 10), G, { variant: 'hard' }),
+    foe('dump-drone', 'patrol-drone', RX(L4R.r6, 5), RY(L4R.r6, 112), { variant: 'hard', pathW: 72 }),
+    foe('dump-blob', 'sludge-blob', RX(L4R.r6, 11), RY(L4R.r6, 120), { variant: 'hard' })
   ],
   hazards: [
     sludgePool(L4R.r1, 4, 48),
@@ -462,16 +416,7 @@ const L4 = makeLevel({
     checkpoint('cp-4-c', RX(L4R.r9, 11) + 4, G)
   ],
   exit: { id: 'exit-w3-4', x: RX(L4R.r11, 28) + 8, y: 176, w: 24, h: 48 },
-  bossRoom: {
-    bossId: 'miasma-mecha',
-    theme: 'reactor',
-    bossHomeX: RX(L4R.r12, 0) + 248,
-    camera: { x: RX(L4R.r12, 0), name: 'Boss Chamber' },
-    arena: { left: RX(L4R.r12, 2), right: RX(L4R.r12, 29), floorY: 224, entryX: RX(L4R.r12, 3) },
-    door: { x: RX(L4R.r12, 0), y: 16, w: 16, h: 208 },
-    entryDoor: { x: RX(L4R.r11, 23), y: 176, w: 16, h: 48, triggerPadX: 8, triggerPadY: 4 },
-    return: { x: RX(L4R.r11, 22), y: 188 }
-  }
+  bossRoom: bossRoomDef(L4R.r12, L4R.r11, { bossId: 'miasma-mecha', theme: 'reactor' })
 });
 
 // ---------- validate and write ----------
@@ -485,23 +430,12 @@ const FILE_NAMES = {
 };
 const GROUND_TYPES = ['trash-can-bot', 'pipe-snake', 'sewer-rat', 'roller-drum', 'traffic-light-turret', 'steam-valve'];
 
-export { L1, L2, L3, L4 };
+export { L1, L2, L3, L4, GROUND_TYPES };
 
 if (import.meta.main) {
-  mkdirSync(new URL('../data/world3/', import.meta.url), { recursive: true });
-  let ok = true;
-  for (const lv of LEVELS) {
-    const { problems, stats } = validateRoomLevel(lv, { groundTypes: GROUND_TYPES });
-    if (problems.length) {
-      ok = false;
-      console.error(`INVALID ${lv.id} (${lv.name}):`);
-      for (const p of problems) console.error(`  - ${p}`);
-      continue;
-    }
-    const file = new URL(`../data/world3/${FILE_NAMES[lv.id]}`, import.meta.url);
-    writeFileSync(file, JSON.stringify(lv, null, 2) + '\n');
-    console.log(`${lv.id} ${lv.name}: ${stats.rooms} rooms (${stats.columns}x${stats.screenRows}), ${stats.width}x${stats.height}px, ${stats.reachable} reachable spots, ${stats.enemies} enemies, ${stats.hazards} hazards, ${stats.gadgets} gadgets, ${stats.pickups} pickups, ${stats.barriers} barriers, ${stats.checkpoints} checkpoints -> ${FILE_NAMES[lv.id]}`);
-    console.log(`  main path: ${stats.mainPath}`);
-  }
-  if (!ok) process.exit(1);
+  writeRoomLevels(LEVELS, {
+    dir: new URL('../data/world3/', import.meta.url),
+    files: FILE_NAMES,
+    groundTypes: GROUND_TYPES
+  });
 }

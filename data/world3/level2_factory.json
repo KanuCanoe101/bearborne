@@ -313,13 +313,6 @@
     "ladderRail": "#687488",
     "ladderLight": "#c6d0dc"
   },
-  "legend": {
-    "#": "solid ground",
-    "=": "one-way platform (jump up through, S + Space to drop)",
-    "L": "ladder",
-    "^": "spikes (25% max health damage per hit)",
-    ".": "empty"
-  },
   "rooms": [
     {
       "id": "r0",

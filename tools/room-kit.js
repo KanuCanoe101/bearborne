@@ -12,6 +12,7 @@
 //   ladder  both rooms link each other (up + down): a full ladder at a column
 //           in the lower room meets a ladder hole and landing in the upper.
 //   drop    a one-way hole in the upper room's floor (down only, no up link).
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { loadSectionLevel } from '../src/world/level-loader.js';
 
 export const RW = 30;            // tiles per room width
@@ -63,24 +64,20 @@ function put(rows, r, c, str) {
 //   unlinked left/right edge: full wall rows 0..13
 //   rooms above the ground row get a solid ceiling row 0
 export function shell(links, row) {
-  const e = [];
-  e.push(rect(FLOOR, 0, RH - 1, RW - 1));
-  e.push(links.left ? rect(0, 0, 9, 0) : rect(0, 0, 13, 0));
-  e.push(links.right ? rect(0, RW - 1, 9, RW - 1) : rect(0, RW - 1, 13, RW - 1));
-  if (row > 0) e.push(rect(0, 0, 0, RW - 1));
-  return e;
+  return [
+    ...rect(FLOOR, 0, RH - 1, RW - 1),
+    ...(links.left ? rect(0, 0, 9, 0) : rect(0, 0, 13, 0)),
+    ...(links.right ? rect(0, RW - 1, 9, RW - 1) : rect(0, RW - 1, 13, RW - 1)),
+    ...(row > 0 ? rect(0, 0, 0, RW - 1) : [])
+  ];
 }
 
 export function room(id, name, col, row, links = {}, edits = []) {
   const l = { left: null, right: null, up: null, down: null, ...links };
   const rows = Array.from({ length: RH }, () => '.'.repeat(RW));
-  // Edits arrive as arrays of tile runs ([row, col, chars] triples) or lists
-  // of those; one flat() turns both into plain triples.
-  const flat = [...shell(l, row).flat(), ...edits.flat()];
-  for (const e of flat) {
-    if (!e) continue;
-    put(rows, e[0], e[1], e[2]);
-  }
+  // Edits are tile-run lists (rect, plat, ladderTop, ...) or lists of those;
+  // flat() turns both into [row, col, chars] triples.
+  for (const [r, c, chars] of [...shell(l, row), ...edits.flat()]) put(rows, r, c, chars);
   return { id, name, col, row, links: l, tiles: rows };
 }
 
@@ -89,13 +86,80 @@ export const RX = (r, c = 0) => r.col * ROOM_W + c * RT;
 export const RY = (r, localY = 0) => localY - r.row * ROOM_H;
 export const RF = (r) => RY(r, FLOOR_Y); // floor top (feet y) of a room
 
-export const LEGEND = {
-  '#': 'solid ground',
-  '=': 'one-way platform (jump up through, S + Space to drop)',
-  'L': 'ladder',
-  '^': 'spikes (25% max health damage per hit)',
-  '.': 'empty'
-};
+// ---------- level builder helpers ----------
+
+export const byId = (rooms) => Object.fromEntries(rooms.map((r) => [r.id, r]));
+
+// Enemy record. A hard foe passes `variant: 'hard'` in extra; the variant is
+// kept as the last key so the built JSON keeps a steady shape.
+export function foe(id, type, x, feetY, extra = {}) {
+  const { variant, ...rest } = extra;
+  const def = { id, type, x, feetY, ...rest };
+  if (variant) def.variant = variant;
+  return def;
+}
+
+export const pickup = (id, kind, x, feetY, extra = {}) => ({ id, kind, x, feetY, respawnSeconds: 5, ...extra });
+export const gemPickup = (id, gemId, x, feetY) => ({ id, kind: 'gem', gemId, x, feetY, respawnSeconds: 0 });
+export const checkpoint = (id, x, feetY) => ({ id, x, feetY, respawnX: x });
+
+// Power barrier in the doorway edge of the room that leads to the secret
+// room: side is the edge of the entrance room (where the barrier stands).
+export function doorBarrier(id, type, entrance, side) {
+  if (side === 'left') return { id, type, x: RX(entrance, 0), y: RY(entrance, 160), w: 16, h: 64 };
+  return { id, type, x: RX(entrance, 29), y: RY(entrance, 160), w: 16, h: 64 };
+}
+
+// Secret gem room / nook: one-tile dais between two short pillars.
+export const vaultEdits = () => [rect(13, 12, 13, 17), rect(12, 10, 13, 10), rect(12, 18, 13, 18)];
+
+// Ladder landing (right side, col 26) with a step-down platform chain to the
+// left doorway. The chain reaches local row 11/12; the floor below is open.
+export const LANDING_26_LEFT_CHAIN = [
+  plat(11, 20, 23), plat(12, 16, 18), plat(11, 11, 13), plat(12, 7, 9), plat(11, 2, 4)
+];
+
+// One-room boss chamber at the right end of the ground row. Its left wall is
+// the boss door and stays solid; the stone door in the overlook room opens it.
+export function bossRoomDef(chamber, overlook, { bossId, theme = null, name = 'Boss Chamber' } = {}) {
+  return {
+    bossId,
+    ...(theme ? { theme } : {}),
+    bossHomeX: RX(chamber, 0) + 248,
+    camera: { x: RX(chamber, 0), name },
+    arena: { left: RX(chamber, 2), right: RX(chamber, 29), floorY: FLOOR_Y, entryX: RX(chamber, 3) },
+    door: { x: RX(chamber, 0), y: 16, w: 16, h: 208 },
+    entryDoor: { x: RX(overlook, 23), y: 176, w: 16, h: 48, triggerPadX: 8, triggerPadY: 4 },
+    return: { x: RX(overlook, 22), y: 188 }
+  };
+}
+
+// Level record: the shared fields plus the room list. Empty lists stay in the
+// file so every room level has the same shape.
+export function makeRoomLevel(def) {
+  const lv = {
+    id: def.id,
+    name: def.name,
+    backdrop: def.backdrop,
+    tileSize: RT,
+    roomSize: { cols: RW, rows: RH },
+    startRoom: def.startRoom ?? 'r0',
+    spawn: def.spawn ?? { x: 44, y: 188, facing: 1 },
+    movingPlatforms: [],
+    enemies: def.enemies ?? [],
+    hazards: def.hazards ?? [],
+    gadgets: def.gadgets ?? [],
+    barriers: def.barriers ?? [],
+    pickups: def.pickups ?? [],
+    checkpoints: def.checkpoints ?? [],
+    gates: []
+  };
+  if (def.exit) lv.exit = def.exit;
+  if (def.bossRoom) lv.bossRoom = def.bossRoom;
+  lv.palette = def.palette;
+  lv.rooms = def.rooms;
+  return lv;
+}
 
 // ---------- validation + reachability ----------
 
@@ -125,7 +189,7 @@ export function validateRoomLevel(lv, { groundTypes = [] } = {}) {
   }
   const rooms = loaded.rooms;
   const byId = loaded.roomById;
-  const { cols, rows, tileSize: TS, topRow, bottomRow, rowOffset } = loaded;
+  const { cols, tileSize: TS, topRow, bottomRow, rowOffset } = loaded;
   const CHARS = new Set(['#', '=', 'L', '^', '.']);
 
   // ---- structure ----
@@ -441,10 +505,7 @@ export function validateRoomLevel(lv, { groundTypes = [] } = {}) {
   // ---- reach checks (barriers open) ----
   for (const p of lv.pickups ?? []) {
     if (p.kind === 'gem' || inBossArena(p.x)) continue;
-    const w = p.kind === 'gem' ? 16 : 10;
-    const h = p.kind === 'gem' ? 22 : 14;
-    if (!reachBoxOpen({ x: p.x, y: p.feetY - h, w, h })) fail(`pickup ${p.id} (${p.kind}) is not reachable at ${p.x},${p.feetY}`);
-    if (inBossArena(p.x)) continue;
+    if (!reachBoxOpen({ x: p.x, y: p.feetY - 14, w: 10, h: 14 })) fail(`pickup ${p.id} (${p.kind}) is not reachable at ${p.x},${p.feetY}`);
   }
   for (const cp of lv.checkpoints ?? []) {
     if (!reachBoxOpen({ x: cp.x, y: cp.feetY - 28, w: 12, h: 28 })) fail(`checkpoint ${cp.id} is not reachable at ${cp.x},${cp.feetY}`);
@@ -476,11 +537,19 @@ export function validateRoomLevel(lv, { groundTypes = [] } = {}) {
   }
 
   // ---- room graph: main path, another path, secret room, dead ends ----
-  const graph = new Map(rooms.map((r) => [r.id, SIDES.map((s) => r.links[s]).filter(Boolean)]));
-  const outLinks = (id) => graph.get(id) ?? [];
+  const linksOf = (id) => SIDES.map((s) => byId.get(id).links[s]).filter(Boolean);
+  // Two-way neighbours for the "another path" check: a one-way drop link
+  // still joins its two rooms there.
+  const neighbors = new Map(rooms.map((r) => [r.id, new Set()]));
+  for (const r of rooms) {
+    for (const t of linksOf(r.id)) {
+      neighbors.get(r.id).add(t);
+      neighbors.get(t).add(r.id);
+    }
+  }
   const linkCount = (r) => SIDES.filter((s) => r.links[s]).length;
   const startRoom = byId.get(lv.startRoom);
-  const roomAtPoint = (x, y) => loaded.roomAtPoint(x, y);
+  const { roomAtPoint } = loaded;
   const exitRoom = lv.exit ? roomAtPoint(lv.exit.x + 4, lv.exit.y + lv.exit.h - 4) : null;
   const gemPickups = (lv.pickups ?? []).filter((p) => p.kind === 'gem');
   const gemRooms = gemPickups.map((p) => roomAtPoint(p.x + 4, p.feetY - 4)).filter(Boolean);
@@ -497,7 +566,7 @@ export function validateRoomLevel(lv, { groundTypes = [] } = {}) {
     const prev = new Map([[startRoom.id, null]]);
     const q = [startRoom.id];
     for (let i = 0; i < q.length && !prev.has(exitRoom.id); i++) {
-      for (const n of outLinks(q[i])) if (!prev.has(n)) { prev.set(n, q[i]); q.push(n); }
+      for (const n of linksOf(q[i])) if (!prev.has(n)) { prev.set(n, q[i]); q.push(n); }
     }
     if (prev.has(exitRoom.id)) {
       mainPath = [];
@@ -525,12 +594,8 @@ export function validateRoomLevel(lv, { groundTypes = [] } = {}) {
       while (stack.length) {
         const cur = stack.pop();
         comp.push(cur);
-        const nbrs = [...outLinks(cur)];
-        for (const s of SIDES) {
-          for (const [oid, list] of graph) if (list.includes(cur) && byId.get(oid).links[s] === cur) nbrs.push(oid);
-        }
-        for (const n of new Set(nbrs)) {
-          if (seen.has(n) || mainEdges.has(`${cur}>${n}`) || mainEdges.has(`${n}>${cur}`)) continue;
+        for (const n of neighbors.get(cur)) {
+          if (seen.has(n) || mainEdges.has(`${cur}>${n}`)) continue;
           seen.add(n);
           stack.push(n);
         }
@@ -580,5 +645,26 @@ export function validateRoomLevel(lv, { groundTypes = [] } = {}) {
     checkpoints: (lv.checkpoints ?? []).length,
     mainPath: mainPath ? mainPath.join(' > ') : null
   };
-  return { problems, loaded, stats, mainPath, exitRoom, startRoom, gemRooms };
+  return { problems, loaded, stats, mainPath, exitRoom, startRoom, gemRooms, visited: openReach };
+}
+
+// Validate each level and write it to data/<world>/<file>.json. Stops the
+// process when any level is invalid.
+export function writeRoomLevels(levels, { dir, files = {}, groundTypes = [] }) {
+  mkdirSync(dir, { recursive: true });
+  let ok = true;
+  for (const lv of levels) {
+    const { problems, stats } = validateRoomLevel(lv, { groundTypes });
+    if (problems.length) {
+      ok = false;
+      console.error(`INVALID ${lv.id} (${lv.name}):`);
+      for (const p of problems) console.error(`  - ${p}`);
+      continue;
+    }
+    const filename = files[lv.id] ?? `${lv.id}.json`;
+    writeFileSync(new URL(filename, dir), JSON.stringify(lv, null, 2) + '\n');
+    console.log(`${lv.id} ${lv.name}: ${stats.rooms} rooms (${stats.columns}x${stats.screenRows}), ${stats.width}x${stats.height}px, ${stats.reachable} reachable spots, ${stats.enemies} enemies, ${stats.hazards} hazards, ${stats.gadgets} gadgets, ${stats.pickups} pickups, ${stats.barriers} barriers, ${stats.checkpoints} checkpoints -> ${filename}`);
+    console.log(`  main path: ${stats.mainPath}`);
+  }
+  if (!ok) process.exit(1);
 }

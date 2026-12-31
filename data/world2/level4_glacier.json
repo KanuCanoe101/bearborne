@@ -326,6 +326,7 @@
   },
   "bossRoom": {
     "bossId": "glacier-mammoth",
+    "theme": "glacier",
     "bossHomeX": 4568,
     "camera": {
       "x": 4320,
@@ -354,8 +355,7 @@
     "return": {
       "x": 4192,
       "y": 188
-    },
-    "theme": "glacier"
+    }
   },
   "palette": {
     "auroraA": "#5cf0c0",
@@ -410,13 +410,6 @@
     "bossWall": "#2a4f7e",
     "bossWallDark": "#16304f",
     "bossWallLight": "#4f7fb4"
-  },
-  "legend": {
-    "#": "solid ground",
-    "=": "one-way platform (jump up through, S + Space to drop)",
-    "L": "ladder",
-    "^": "spikes (25% max health damage per hit)",
-    ".": "empty"
   },
   "rooms": [
     {

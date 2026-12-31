@@ -187,13 +187,6 @@
     "ladderLight": "#ffe2c4",
     "chasmTint": "rgba(60, 40, 80, 0.16)"
   },
-  "legend": {
-    "#": "solid ground",
-    "=": "one-way platform (jump up through, S + Space to drop)",
-    "L": "ladder",
-    "^": "spikes (25% max health damage per hit)",
-    ".": "empty"
-  },
   "rooms": [
     {
       "id": "r0",

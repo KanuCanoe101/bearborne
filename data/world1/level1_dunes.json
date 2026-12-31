@@ -150,13 +150,6 @@
     "haze": "rgba(255, 232, 180, 0.20)",
     "hazeSoft": "rgba(255, 232, 180, 0.07)"
   },
-  "legend": {
-    "#": "solid ground",
-    "=": "one-way platform (jump up through, S + Space to drop)",
-    "L": "ladder",
-    "^": "spikes (25% max health damage per hit)",
-    ".": "empty"
-  },
   "rooms": [
     {
       "id": "r0",
