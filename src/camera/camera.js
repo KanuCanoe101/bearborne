@@ -1,13 +1,13 @@
 // Stage camera. It never follows the player freely.
 //
 // Rooms (maze levels, `level.roomMode`): one room is exactly one screen
-// (480 x 272 px). The camera always shows one whole room. When the player
-// leaves the current room through an edge opening, RoomSystem switches the
-// current room and calls showRoom(): the camera moves to the new room in one
-// quick slide and stays locked to that room until the next room change.
-// Sideways moves use level.camera.roomSlideSeconds; vertical moves (ladders,
-// drop holes) cover half the distance, so they use the longer
-// level.camera.roomVerticalSlideSeconds. There is no 50% crossing rule.
+// (480 x 272 px). The camera always shows one whole room and never straddles
+// two rooms. When the player leaves the current room through an edge opening,
+// RoomSystem switches the current room and calls showRoom(): the screen fades
+// to black on the room on screen, the view cuts to the new room while the
+// screen is black, then the screen fades in on the new room. The whole fade
+// lasts level.camera.roomFadeSeconds (half out, half in). There is no 50%
+// crossing rule.
 //
 // Sections (older levels): a stage is a grid of screens 240 px wide and
 // 272 px tall. The camera centers one screen column and shows one screen row.
@@ -38,9 +38,9 @@ export class SectionCamera {
       this.fullMaxX = Math.max(0, level.pixelWidth - screen.width);
       this.maxX = this.fullMaxX;
       this.triggerPercent = 0;
-      this.duration = Math.max(0, level.camera.roomSlideSeconds ?? 0.12);
-      this.verticalDuration = Math.max(0, level.camera.roomVerticalSlideSeconds ?? 0.2);
-      this.slideDuration = this.duration;
+      this.fadeDuration = Math.max(0, level.camera.roomFadeSeconds ?? 0.18);
+      this.fade = { active: false, phase: null, remaining: 0, alpha: 0, target: null };
+      this.viewRoom = null;
       this.rowEdge = 0;
       this.startRoomId = level.startRoomId ?? this.rooms[0].id;
       this.locked = false;
@@ -107,9 +107,10 @@ export class SectionCamera {
     return section;
   }
 
-  // Rooms: put the view on one room. The quick slide runs unless `instant`
-  // is true. A locked view keeps its position (boss room) but follows the
-  // room in the HUD.
+  // Rooms: put the view on one room. Unless `instant` is true, the screen
+  // fades out on the room on screen, cuts to the new room while it is black,
+  // and fades in on the new room, so two rooms never show at once. A locked
+  // view keeps its position (boss room) but follows the room in the HUD.
   focusRoom(room, instant = false) {
     if (!room) return;
     this.room = room;
@@ -118,7 +119,7 @@ export class SectionCamera {
     if (this.locked) return;
     const toX = room.x;
     const toY = room.y;
-    if (instant || (this.x === toX && this.y === toY)) {
+    if (instant || (this.x === toX && this.y === toY) || this.fadeDuration <= 0) {
       this.x = toX;
       this.y = toY;
       this.fromX = toX;
@@ -126,23 +127,15 @@ export class SectionCamera {
       this.fromY = toY;
       this.toY = toY;
       this.elapsed = 0;
-      this.slideDuration = this.duration;
       this.moving = false;
+      this.viewRoom = room;
+      this.fade = { active: false, phase: null, remaining: 0, alpha: 0, target: null };
       return;
     }
-    this.fromX = this.x;
-    this.fromY = this.y;
-    this.toX = toX;
-    this.toY = toY;
-    this.elapsed = 0;
-    // A move that only changes the screen row is a ladder or a drop hole.
-    const verticalOnly = toX === this.x && toY !== this.y;
-    this.slideDuration = verticalOnly ? this.verticalDuration : this.duration;
-    this.moving = this.slideDuration > 0;
-    if (!this.moving) {
-      this.x = toX;
-      this.y = toY;
-    }
+    // Keep the view on the room on screen and fade to black; advanceFade()
+    // cuts to the target room while the screen is black.
+    this.moving = false;
+    this.fade = { active: true, phase: 'out', remaining: this.fadeDuration / 2, alpha: 0, target: room };
   }
 
   // Called by the game when the player enters another room.
@@ -177,8 +170,9 @@ export class SectionCamera {
       this.fromY = this.y;
       this.toY = this.y;
       this.elapsed = 0;
-      this.slideDuration = this.duration;
       this.moving = false;
+      this.viewRoom = room;
+      this.fade = { active: false, phase: null, remaining: 0, alpha: 0, target: null };
       return;
     }
 
@@ -229,6 +223,10 @@ export class SectionCamera {
     this.toY = this.lockY;
     this.elapsed = 0;
     this.moving = false;
+    if (this.roomMode) {
+      this.viewRoom = this.room;
+      this.fade = { active: false, phase: null, remaining: 0, alpha: 0, target: null };
+    }
   }
 
   unlock() {
@@ -238,9 +236,56 @@ export class SectionCamera {
     this.lockName = null;
   }
 
+  // Room change fade: fade out on the room on screen, cut the view to the
+  // target room at full black, then fade in on the new room. The view sits
+  // on one room origin at every tick, so two rooms never show at once.
+  advanceFade(dt) {
+    const f = this.fade;
+    if (!f?.active) return;
+    const half = this.fadeDuration / 2;
+    if (f.phase === 'out') {
+      f.remaining -= dt;
+      if (f.remaining <= 1e-9) {
+        const room = f.target;
+        if (!room) {
+          f.active = false;
+          f.phase = null;
+          f.remaining = 0;
+          f.alpha = 0;
+          f.target = null;
+          return;
+        }
+        // Cut to the new room while the screen is fully black.
+        this.x = room.x;
+        this.y = room.y;
+        this.fromX = room.x;
+        this.toX = room.x;
+        this.fromY = room.y;
+        this.toY = room.y;
+        this.viewRoom = room;
+        f.phase = 'in';
+        f.remaining = half;
+        f.alpha = 1;
+      } else {
+        f.alpha = Math.max(0, Math.min(1, 1 - f.remaining / half));
+      }
+      return;
+    }
+    f.remaining -= dt;
+    if (f.remaining <= 1e-9) {
+      f.active = false;
+      f.phase = null;
+      f.remaining = 0;
+      f.alpha = 0;
+      f.target = null;
+    } else {
+      f.alpha = Math.max(0, Math.min(1, f.remaining / half));
+    }
+  }
+
   advanceSlide(dt) {
     if (!this.moving) return;
-    const duration = this.roomMode ? this.slideDuration : this.duration;
+    const duration = this.duration;
     if (duration <= 0) {
       this.x = this.toX;
       this.y = this.toY;
@@ -269,9 +314,9 @@ export class SectionCamera {
     }
 
     if (this.roomMode) {
-      // Room levels: the camera only moves when showRoom() starts a slide to
-      // the new room. It never follows the player.
-      this.advanceSlide(dt);
+      // Room levels: the camera never follows the player. showRoom() starts a
+      // fade, and the view cuts to the new room inside advanceFade().
+      this.advanceFade(dt);
       return;
     }
 
@@ -370,9 +415,14 @@ export class SectionCamera {
       state.roomOriginY = this.room?.y ?? null;
       state.roomWidth = this.roomWidth;
       state.roomHeight = this.roomHeight;
-      state.slideSeconds = this.duration;
-      state.verticalSlideSeconds = this.verticalDuration;
-      state.activeSlideSeconds = this.slideDuration;
+      state.viewRoomId = this.viewRoom?.id ?? null;
+      state.fadeSeconds = this.fadeDuration;
+      state.fade = {
+        active: Boolean(this.fade?.active),
+        phase: this.fade?.phase ?? null,
+        alpha: +(this.fade?.alpha ?? 0).toFixed(3),
+        targetId: this.fade?.target?.id ?? null
+      };
     }
     return state;
   }

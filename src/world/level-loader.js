@@ -239,8 +239,7 @@ function loadRoomLevel(raw, sectionCfg = {}, roomCfg = {}) {
     camera: {
       trigger: 0,
       transitionSeconds: 0,
-      roomSlideSeconds: raw.roomSlideSeconds ?? roomCfg.slideSeconds ?? 0.12,
-      roomVerticalSlideSeconds: raw.roomVerticalSlideSeconds ?? roomCfg.verticalSlideSeconds ?? 0.2,
+      roomFadeSeconds: raw.roomFadeSeconds ?? roomCfg.fadeSeconds ?? 0.18,
       maxX: null
     }
   };

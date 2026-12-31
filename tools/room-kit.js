@@ -22,7 +22,7 @@ export const ROOM_W = RW * RT;   // 480 px
 export const ROOM_H = RH * RT;   // 272 px
 export const FLOOR = 14;         // room-local floor row
 export const FLOOR_Y = FLOOR * RT; // 224 local px
-// Room config with the slide times from data/settings.json, so validation and
+// Room config with the fade time from data/settings.json, so validation and
 // camera checks use the same numbers as the game.
 const ROOM_SETTINGS = JSON.parse(readFileSync(new URL('../data/settings.json', import.meta.url), 'utf8')).room ?? {};
 export const ROOM_CFG = {
@@ -31,8 +31,7 @@ export const ROOM_CFG = {
   tileSize: RT,
   tilesWide: RW,
   tilesHigh: RH,
-  slideSeconds: ROOM_SETTINGS.slideSeconds ?? 0.12,
-  verticalSlideSeconds: ROOM_SETTINGS.verticalSlideSeconds ?? 0.2
+  fadeSeconds: ROOM_SETTINGS.fadeSeconds ?? 0.18
 };
 export const SIDES = ['left', 'right', 'up', 'down'];
 export const OPPOSITE = { left: 'right', right: 'left', up: 'down', down: 'up' };

@@ -146,6 +146,17 @@ export class TestRenderer {
     drawHud(ctx, game, this.palette);
     drawStageOverlays(ctx, game, this.W, this.H, this.palette);
     drawStageFlowOverlays(ctx, game, this.W, this.H);
+
+    // Room change fade: the camera cuts to the next room while the screen is
+    // black, so the screen never shows two rooms at once.
+    const fade = game.camera?.fade;
+    if (fade && fade.alpha > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, Math.min(1, fade.alpha));
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(0, 0, this.W, this.H);
+      ctx.restore();
+    }
   }
 
   // ---------- background (parallax) ----------

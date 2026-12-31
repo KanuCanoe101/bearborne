@@ -7,9 +7,9 @@
 //           and reachability with the real jump, drop, and ladder limits
 //   doors   doorway walk test: a standing player (16 x 36, feet on the floor)
 //           fits through every linked side doorway in both directions
-//   camera  slide sampling: SectionCamera slides to the new room origin in the
-//           expected time (side slideSeconds, vertical verticalSlideSeconds)
-//           and the view only ever shows the source or the target room
+//   camera  fade sampling: SectionCamera fades to black, cuts to the new room,
+//           and fades in, all within the expected time; at every tick the view
+//           sits on one room origin and never shows two rooms at once
 // Exits 1 when any check fails; prints each failure under its level.
 import { readFileSync } from 'node:fs';
 import { validateRoomLevel } from './room-kit.js';
@@ -23,8 +23,6 @@ const GROUND_TYPES = [...W1_GROUND_TYPES, ...W2_GROUND_TYPES, ...W3_GROUND_TYPES
 const ROOM_W = 480;
 const ROOM_H = 272;
 const SCREEN = { width: ROOM_W, height: ROOM_H };
-const PLAYER_W = 16;
-const PLAYER_H = 36;
 const FLOOR = 14;
 const SIDES = ['left', 'right', 'up', 'down'];
 const OPPOSITE = { left: 'right', right: 'left', up: 'down', down: 'up' };
@@ -75,95 +73,106 @@ function checkDoors(lv, loaded, problems) {
   return walks;
 }
 
-// Camera slide sampling: start on each room and move to every linked room.
-// Checks the slide time, the end position, and that the 480 x 272 view never
-// overlaps a room other than the source and the target during the slide.
+// Camera fade sampling: start on each room and move to every linked room.
+// Checks every tick of the transition: the 480 x 272 view must sit exactly on
+// one room origin (never between rooms, so never two rooms at once), the cut
+// to the target room must happen at full black, and the whole fade must end
+// on the target room within the expected time.
 function checkCamera(lv, loaded, problems) {
   const camera = new SectionCamera(loaded, SCREEN);
-  const sideDur = loaded.camera.roomSlideSeconds;
-  const vertDur = loaded.camera.roomVerticalSlideSeconds;
-  let slides = 0;
-  if (!(sideDur >= 0)) problems.push(`camera: side slide time ${sideDur} is invalid`);
-  if (!(vertDur >= 0)) problems.push(`camera: vertical slide time ${vertDur} is invalid`);
-  // Vertical moves cover 272 px, not 480 px: they must not be faster than a
-  // side slide (a zero vertical time is an instant cut).
-  if (vertDur > 0 && vertDur < sideDur) {
-    problems.push(`camera: vertical slide ${vertDur}s is faster than the side slide ${sideDur}s`);
-  }
+  const fadeDur = loaded.camera.roomFadeSeconds;
+  let fades = 0;
+  if (!(fadeDur >= 0)) problems.push(`camera: fade time ${fadeDur} is invalid`);
+  const originRoom = (x, y) => loaded.rooms.find((o) => o.x === Math.round(x) && o.y === Math.round(y)) ?? null;
   for (const r of loaded.rooms) {
     for (const side of SIDES) {
       const tid = r.links[side];
       if (!tid) continue;
       const t = loaded.roomById.get(tid);
       if (!t) continue;
-      const label = `camera ${r.id} ${side} -> ${t.id}`;
       if (t.x === r.x && t.y === r.y) continue;
+      const label = `camera ${r.id} ${side} -> ${t.id}`;
       camera.reset(r.x + ROOM_W / 2, r.y + ROOM_H / 2, r.id);
       const start = camera.debugState();
-      if (start.roomId !== r.id || start.x !== r.x || start.y !== r.y) {
+      if (start.roomId !== r.id || start.x !== r.x || start.y !== r.y || start.fade?.active) {
         problems.push(`${label}: reset put the view at ${start.x},${start.y} (${start.roomId}), expected ${r.id} at ${r.x},${r.y}`);
         continue;
       }
-      const vertical = t.x === r.x;
-      const expected = vertical ? vertDur : sideDur;
       camera.showRoom(t);
-      const state = camera.debugState();
-      if (expected <= 0) {
-        if (state.moving || state.x !== t.x || state.y !== t.y) problems.push(`${label}: zero-time cut did not reach the target at once`);
-        slides++;
+      const first = camera.debugState();
+      if (fadeDur <= 0) {
+        // A zero fade time is an instant cut.
+        if (first.x !== t.x || first.y !== t.y || first.fade?.active) problems.push(`${label}: instant cut did not reach the target at once`);
+        fades++;
         continue;
       }
-      if (!state.moving) {
-        problems.push(`${label}: slide did not start`);
-        continue;
-      }
-      if (Math.abs(state.activeSlideSeconds - expected) > 1e-6) {
-        problems.push(`${label}: slide time is ${state.activeSlideSeconds}s, expected ${expected}s`);
-      }
-      const loX = Math.min(r.x, t.x);
-      const hiX = Math.max(r.x, t.x);
-      const loY = Math.min(r.y, t.y);
-      const hiY = Math.max(r.y, t.y);
       const maxSteps = Math.ceil(2 / DT);
       let steps = 0;
-      let cur = state;
+      let cur = first;
+      let cutAt = -1;
       let broke = false;
-      while (camera.moving && steps < maxSteps) {
+      while (steps < maxSteps) {
         camera.update(DT, 0, 0);
         steps++;
         cur = camera.debugState();
+        // The view must sit exactly on a room origin: never between rooms.
+        const shown = originRoom(cur.x, cur.y);
+        if (!shown) {
+          problems.push(`${label}: view at ${cur.x},${cur.y} is between room origins (two rooms on screen)`);
+          broke = true;
+          break;
+        }
+        if (shown !== r && shown !== t) {
+          problems.push(`${label}: view shows room ${shown.id}, expected ${r.id} or ${t.id}`);
+          broke = true;
+          break;
+        }
+        // No other room may overlap the 480 x 272 view.
         const view = { x: cur.x, y: cur.y, w: ROOM_W, h: ROOM_H };
         for (const o of loaded.rooms) {
-          if (o === r || o === t) continue;
+          if (o === shown) continue;
           if (overlapRect(view, { x: o.x, y: o.y, w: ROOM_W, h: ROOM_H })) {
-            problems.push(`${label}: the view shows room ${o.id} during the slide`);
+            problems.push(`${label}: the view shows rooms ${shown.id} and ${o.id} at the same time`);
             broke = true;
             break;
           }
         }
         if (broke) break;
-        if (cur.x < loX - 1e-6 || cur.x > hiX + 1e-6 || cur.y < loY - 1e-6 || cur.y > hiY + 1e-6) {
-          problems.push(`${label}: the view left the path between the rooms at ${cur.x},${cur.y}`);
+        const fade = cur.fade;
+        if (shown === t && cutAt < 0) {
+          cutAt = steps;
+          // The cut must happen at full black, then fade in on the new room.
+          if (!fade?.active || fade.phase !== 'in' || fade.alpha < 0.99) {
+            problems.push(`${label}: view cut to ${t.id} without a full black screen (alpha ${fade?.alpha})`);
+          }
+        } else if (cutAt < 0 && shown !== r) {
+          problems.push(`${label}: view changed to ${shown.id} before the cut`);
+          broke = true;
+          break;
+        } else if (cutAt >= 0 && shown !== t) {
+          problems.push(`${label}: view went back to ${shown.id} after the cut`);
           broke = true;
           break;
         }
+        if (!fade?.active) break;
       }
       if (broke) continue;
-      if (camera.moving) {
-        problems.push(`${label}: slide did not finish within 2 s`);
+      if (cur.fade?.active) {
+        problems.push(`${label}: fade did not finish within 2 s`);
         continue;
       }
       if (cur.x !== t.x || cur.y !== t.y) {
-        problems.push(`${label}: slide ended at ${cur.x},${cur.y}, expected ${t.x},${t.y}`);
+        problems.push(`${label}: transition ended at ${cur.x},${cur.y}, expected ${t.x},${t.y}`);
+        continue;
       }
       const elapsed = steps * DT;
-      if (elapsed + 1e-9 < expected || elapsed > expected + DT + 1e-6) {
-        problems.push(`${label}: slide took ${elapsed.toFixed(3)}s, expected ${expected}s plus at most one ${DT.toFixed(3)}s tick`);
+      if (elapsed + 1e-9 < fadeDur || elapsed > fadeDur + DT + 1e-6) {
+        problems.push(`${label}: fade took ${elapsed.toFixed(3)}s, expected ${fadeDur}s plus at most one ${DT.toFixed(3)}s tick`);
       }
-      slides++;
+      fades++;
     }
   }
-  return { slides, sideDur, vertDur };
+  return { fades, fadeSeconds: fadeDur };
 }
 
 let failed = 0;
@@ -187,9 +196,7 @@ for (const entry of entries) {
   }
   const problems = [...dataProblems, ...doorProblems, ...camProblems];
   const pass = (n) => (n === 0 ? 'PASS' : 'FAIL');
-  const camText = cam
-    ? `${cam.slides} slides, side ${cam.sideDur}s, vertical ${cam.vertDur}s`
-    : 'no camera data';
+  const camText = cam ? `${cam.fades} fades, ${cam.fadeSeconds}s each` : 'no camera data';
   console.log(`${pass(problems.length).padEnd(5)} ${entry.id.padEnd(9)} ${String(lv.name ?? '').padEnd(22)} data ${pass(dataProblems.length)}  doors ${pass(doorProblems.length)} (${walks} walks)  camera ${pass(camProblems.length)} (${camText})  rooms ${res.stats?.rooms ?? 0}  path ${res.stats?.mainPath ?? '-'}`);
   if (problems.length) {
     failed++;
