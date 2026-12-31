@@ -4,7 +4,7 @@
 // and a snapshot of the player's settings.
 
 const STARTING_SISTER = 'kanu';
-const DEFAULT_OPTIONS = { musicVolume: 0.6, sfxVolume: 0.8, pixelScale: 'auto' };
+const DEFAULT_OPTIONS = { musicVolume: 0.6, sfxVolume: 0.8, pixelScale: 'auto', mazeMap: true };
 
 function clamp01(n) {
   return Math.max(0, Math.min(1, n));
@@ -61,7 +61,8 @@ export class SaveSystem {
     this.options = {
       musicVolume: clamp01(Number(settings.audio?.musicVolume ?? DEFAULT_OPTIONS.musicVolume)),
       sfxVolume: clamp01(Number(settings.audio?.sfxVolume ?? DEFAULT_OPTIONS.sfxVolume)),
-      pixelScale: settings.video?.pixelScale ?? DEFAULT_OPTIONS.pixelScale
+      pixelScale: settings.video?.pixelScale ?? DEFAULT_OPTIONS.pixelScale,
+      mazeMap: DEFAULT_OPTIONS.mazeMap
     };
     if (!this.scales.includes(this.options.pixelScale)) this.options.pixelScale = 'auto';
 
@@ -109,6 +110,7 @@ export class SaveSystem {
       if (Number.isFinite(rawOptions.musicVolume)) this.options.musicVolume = clamp01(rawOptions.musicVolume);
       if (Number.isFinite(rawOptions.sfxVolume)) this.options.sfxVolume = clamp01(rawOptions.sfxVolume);
       if (this.scales.includes(rawOptions.pixelScale)) this.options.pixelScale = rawOptions.pixelScale;
+      if (typeof rawOptions.mazeMap === 'boolean') this.options.mazeMap = rawOptions.mazeMap;
     }
     const cur = this.read(this.keys().current, null);
     if (Number.isInteger(cur) && cur >= 0 && cur < this.slotCount && this.slots[cur]) {
@@ -180,6 +182,7 @@ export class SaveSystem {
       if (Number.isFinite(raw.settings.musicVolume)) slot.settings.musicVolume = clamp01(raw.settings.musicVolume);
       if (Number.isFinite(raw.settings.sfxVolume)) slot.settings.sfxVolume = clamp01(raw.settings.sfxVolume);
       if (this.scales.includes(raw.settings.pixelScale)) slot.settings.pixelScale = raw.settings.pixelScale;
+      if (typeof raw.settings.mazeMap === 'boolean') slot.settings.mazeMap = raw.settings.mazeMap;
     }
     return this.applyRules(slot);
   }
@@ -325,6 +328,10 @@ export class SaveSystem {
       if (!this.scales.includes(value)) return false;
       if (this.options.pixelScale === value) return false;
       this.options.pixelScale = value;
+    } else if (key === 'mazeMap') {
+      const next = Boolean(value);
+      if (this.options.mazeMap === next) return false;
+      this.options.mazeMap = next;
     } else {
       return false;
     }
@@ -354,8 +361,18 @@ export class SaveSystem {
       this.options.pixelScale = settingsSnapshot.pixelScale;
       changed = true;
     }
+    if (typeof settingsSnapshot.mazeMap === 'boolean' && settingsSnapshot.mazeMap !== this.options.mazeMap) {
+      this.options.mazeMap = settingsSnapshot.mazeMap;
+      changed = true;
+    }
     if (changed) this.saveOptions();
     return changed;
+  }
+
+  // Maze aid toggle: visited-rooms map on the pause screen and the room-name
+  // caption on room entry.
+  toggleMazeMap() {
+    return this.setOption('mazeMap', !this.options.mazeMap);
   }
 
   cycleScale(dir) {

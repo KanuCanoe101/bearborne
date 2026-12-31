@@ -22,6 +22,7 @@ export class RoomSystem {
     this.roomWidth = level.roomWidth ?? 0;
     this.roomHeight = level.roomHeight ?? 0;
     this.current = null;
+    this.visited = new Set();
     if (this.roomMode) this.reset();
   }
 
@@ -39,6 +40,9 @@ export class RoomSystem {
       || this.level.roomById?.get(this.level.startRoomId)
       || this.rooms[0];
     this.current = room ?? null;
+    // Maze aid: rooms visited during this stage run (shown on the pause map).
+    this.visited = new Set();
+    if (this.current) this.visited.add(this.current.id);
     return this.current;
   }
 
@@ -50,6 +54,7 @@ export class RoomSystem {
       || this.current
       || this.rooms[0];
     this.current = room ?? null;
+    if (this.current) this.visited.add(this.current.id);
     return this.current;
   }
 
@@ -126,6 +131,7 @@ export class RoomSystem {
       if (target) {
         this.enterFromEdge(player, cur, target, side);
         this.current = target;
+        this.visited.add(target.id);
         return { from: cur, to: target, side };
       }
       if (side !== 'down') this.blockEdge(player, cur, side);
@@ -146,6 +152,7 @@ export class RoomSystem {
       width: this.roomWidth,
       height: this.roomHeight,
       links: room ? { ...room.links } : null,
+      visited: [...this.visited],
       rooms: this.rooms.length,
       sides: SIDES
     };

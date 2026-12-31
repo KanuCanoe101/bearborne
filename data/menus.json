@@ -84,8 +84,12 @@
     "rows": {
       "music": "MUSIC VOLUME",
       "sfx": "SOUND VOLUME",
-      "scale": "PIXEL SCALE"
+      "scale": "PIXEL SCALE",
+      "map": "MAZE MAP"
     },
+    "mapOn": "ON",
+    "mapOff": "OFF",
+    "mapNote": "VISITED ROOMS MAP ON PAUSE AND ROOM NAMES",
     "scaleAuto": "AUTO",
     "scaleNote": "AUTO FITS THE WINDOW WITH WHOLE-PIXEL SCALING",
     "footer": "W/S ROW   A/D CHANGE   K BACK",

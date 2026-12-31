@@ -201,6 +201,7 @@ export class Game {
     this.platforms = new MovingPlatforms(level.movingPlatforms);
     this.camera = new SectionCamera(level, settings.screen);
     this.rooms = new RoomSystem(level);
+    this.roomCaption = { name: '', timer: 0 };
     this.weapon = new SparkShotWeapon(level, settings, this.weaponsData);
     this.barriers = new BarrierField(this.barriersData, level.barriers ?? []);
     this.stage = new StageFlow(level, settings);
@@ -266,6 +267,7 @@ export class Game {
     this.syncGemPickups();
     this.rooms.reset();
     this.camera.reset(this.player.centerX, this.player.centerY, this.rooms.currentId);
+    this.showRoomCaption(this.rooms.current);
     this.lastFalls = this.player.falls;
     this.recordedBossDefeats = this.bossSystem.defeats;
     this.finalHandled = false;
@@ -310,8 +312,18 @@ export class Game {
     if (!this.rooms) return null;
     const before = this.rooms.currentId;
     const room = this.rooms.syncTo(this.player.centerX, this.player.centerY, roomId);
-    if (room && room.id !== before) this.camera.showRoom(room);
+    if (room && room.id !== before) {
+      this.camera.showRoom(room);
+      this.showRoomCaption(room);
+    }
     return room;
+  }
+
+  // Maze aid: short room-name caption shown on room entry. The renderer hides
+  // it while the MAZE MAP option is off.
+  showRoomCaption(room) {
+    if (!room || !this.rooms?.roomMode) return;
+    this.roomCaption = { name: room.name ?? '', timer: 2.4 };
   }
 
   // GAME OVER -> CONTINUE: 3 lives again, respawn at the last checkpoint.
@@ -592,6 +604,9 @@ export class Game {
       return;
     }
 
+    // Stage hint timer: the room-name caption fades out.
+    if (this.roomCaption && this.roomCaption.timer > 0) this.roomCaption.timer = Math.max(0, this.roomCaption.timer - dt);
+
     this.updateStageMusic();
 
     // Press W at the marked door in Far Overlook to enter the test boss room.
@@ -652,7 +667,10 @@ export class Game {
     // Room mazes: leaving the current room through an edge opening switches
     // the current room and moves the camera to it.
     const roomMove = this.rooms.update(this.player);
-    if (roomMove) this.camera.showRoom(this.rooms.current);
+    if (roomMove) {
+      this.camera.showRoom(this.rooms.current);
+      this.showRoomCaption(roomMove.to);
+    }
 
     // Snapshots for combat feedback sounds this tick. Pickups, checkpoints
     // and gates are handled by the sound director.
@@ -830,6 +848,8 @@ export class Game {
       playerScreenX: +(this.player.centerX - this.camera.viewX).toFixed(2),
       camera: this.camera.debugState(),
       roomSystem: this.rooms ? this.rooms.debugState() : null,
+      mazeMap: this.save.options.mazeMap !== false,
+      roomCaption: { name: this.roomCaption?.name ?? null, timer: +(this.roomCaption?.timer ?? 0).toFixed(2) },
       platforms: this.platforms.list.map((p) => ({
         id: p.id,
         x: +p.x.toFixed(2),

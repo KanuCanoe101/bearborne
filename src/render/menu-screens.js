@@ -845,7 +845,7 @@ function drawOptions(ctx, game, W, H) {
   const texts = game.menus.options ?? {};
   const font = game.font;
   const opts = flow.save.options;
-  const rows = ['music', 'sfx', 'scale'];
+  const rows = ['music', 'sfx', 'scale', 'map'];
 
   ctx.fillStyle = '#0d0920';
   ctx.fillRect(0, 0, W, H);
@@ -858,10 +858,10 @@ function drawOptions(ctx, game, W, H) {
   ctx.fillRect(0, 31, W, 1);
   font.draw(ctx, texts.heading ?? 'OPTIONS', 12, 6, { scale: 2, color: '#ffe66b', shadow: '#3a1f5c', shadowOffset: 1 });
 
-  panel(ctx, 44, 46, W - 88, 160, { fill: '#17122e', border: '#6a55a0', inner: 'rgba(255,255,255,0.06)' });
+  panel(ctx, 44, 46, W - 88, 164, { fill: '#17122e', border: '#6a55a0', inner: 'rgba(255,255,255,0.06)' });
 
   rows.forEach((row, i) => {
-    const y = 66 + i * 44;
+    const y = 62 + i * 38;
     const selected = flow.optionRow === i;
     if (selected) {
       ctx.fillStyle = 'rgba(255, 212, 94, 0.09)';
@@ -873,6 +873,11 @@ function drawOptions(ctx, game, W, H) {
 
     if (row === 'scale') {
       const val = opts.pixelScale === 'auto' ? (texts.scaleAuto ?? 'AUTO') : `${opts.pixelScale}X`;
+      font.draw(ctx, '<', 320, y, { scale: 2, color: selected ? '#39e6ff' : '#756c94' });
+      font.draw(ctx, val, 372, y, { scale: 2, align: 'center', color: selected ? '#39e6ff' : '#cfc6e4' });
+      font.draw(ctx, '>', 420, y, { scale: 2, color: selected ? '#39e6ff' : '#756c94' });
+    } else if (row === 'map') {
+      const val = opts.mazeMap !== false ? (texts.mapOn ?? 'ON') : (texts.mapOff ?? 'OFF');
       font.draw(ctx, '<', 320, y, { scale: 2, color: selected ? '#39e6ff' : '#756c94' });
       font.draw(ctx, val, 372, y, { scale: 2, align: 'center', color: selected ? '#39e6ff' : '#cfc6e4' });
       font.draw(ctx, '>', 420, y, { scale: 2, color: selected ? '#39e6ff' : '#756c94' });
@@ -901,7 +906,7 @@ function drawOptions(ctx, game, W, H) {
   });
 
   const row = rows[flow.optionRow];
-  const note = row === 'scale' ? (texts.scaleNote ?? '') : (texts.savedNote ?? '');
+  const note = row === 'scale' ? (texts.scaleNote ?? '') : row === 'map' ? (texts.mapNote ?? '') : (texts.savedNote ?? '');
   font.draw(ctx, note, W / 2, 220, { align: 'center', color: '#cfc6e4', outline: '#120a28' });
   const desc = game.flow.progress
     ? `SAVED IN FILE ${(flow.save.currentSlot ?? 0) + 1} AND FOR THE NEXT START`

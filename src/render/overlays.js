@@ -115,6 +115,28 @@ export function drawStageOverlays(ctx, game, W, H, palette) {
     }
   }
 
+  // Maze aid: short room-name caption at the top of the screen on room entry.
+  const cap = game.roomCaption;
+  if (stage.status === 'playing' && cap && cap.timer > 0 && cap.name && game.rooms?.roomMode && game.save?.options?.mazeMap !== false) {
+    const fade = Math.min(1, cap.timer / 0.3);
+    const font = `bold 10px ${FONT}`;
+    ctx.save();
+    ctx.font = font;
+    const tw = Math.ceil(ctx.measureText(cap.name.toUpperCase()).width);
+    const pw = tw + 28;
+    const ph = 20;
+    const px = Math.round(W / 2 - pw / 2);
+    const py = 8;
+    ctx.globalAlpha = fade;
+    ctx.fillStyle = 'rgba(22, 16, 42, 0.86)';
+    ctx.fillRect(px, py, pw, ph);
+    ctx.strokeStyle = palette.sparkGold;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(px + 0.5, py + 0.5, pw - 1, ph - 1);
+    centeredText(ctx, cap.name.toUpperCase(), W / 2, py + ph / 2 + 0.5, font, palette.sparkCore, '#1a1226');
+    ctx.restore();
+  }
+
   // Short hint bar near the floor: the locked exit notice, or the W key
   // prompt while the player is close to the boss door in the level.
   if (stage.status === 'playing' && stage.readyTimer <= 0) {
@@ -142,10 +164,14 @@ export function drawStageOverlays(ctx, game, W, H, palette) {
 function drawSwitchScreen(ctx, game, W, H, palette) {
   const chars = game.characters;
   const defs = chars.order.map((id) => chars.get(id)).filter(Boolean);
-  const cardW = 300;
+  // Maze aid option: when on (and the stage is a room maze) the visited-rooms
+  // map sits on the right and the sister cards shift left to make room. The
+  // cards stay wide enough for the longest power / weapon / shield line.
+  const mapOn = game.save?.options?.mazeMap !== false && Boolean(game.rooms?.roomMode);
+  const cardW = mapOn ? 296 : 300;
   const cardH = 34;
   const gap = 5;
-  const x = W / 2 - cardW / 2;
+  const x = mapOn ? 12 : W / 2 - cardW / 2;
   const startY = 36;
 
   ctx.save();
@@ -234,6 +260,8 @@ function drawSwitchScreen(ctx, game, W, H, palette) {
     }
   });
 
+  if (mapOn) drawRoomMap(ctx, game, W, palette);
+
   // Locked-pick or hint message under the cards.
   if (chars.message) {
     centeredText(ctx, String(chars.message).toUpperCase(), W / 2, 198, `bold 8px ${FONT}`, '#ff9b6a', '#1a1226');
@@ -273,5 +301,72 @@ function drawSwitchScreen(ctx, game, W, H, palette) {
   ctx.fillText(`${gems.collected}/${gems.total}`, W / 2 + 99, gy);
 
   centeredText(ctx, 'W/S SELECT  ·  J / SPACE CONFIRM  ·  I RESUME  ·  K STAGE SELECT', W / 2, 250, `bold 7px ${FONT}`, '#cfc6e4', '#1a1226');
+  ctx.restore();
+}
+
+// Maze aid: visited-rooms map on the pause screen. Each room is a cell on the
+// room grid (row 0 at the bottom). Visited rooms are filled, the current room
+// is bright with a gold top edge, and rooms not visited yet stay empty. The
+// current room name sits under the grid.
+function drawRoomMap(ctx, game, W, palette) {
+  const rooms = game.rooms?.rooms ?? [];
+  if (!rooms.length) return;
+  const px = 312;
+  const py = 36;
+  const pw = W - px - 6;
+  const maxGridW = pw - 10;
+  let minCol = Infinity, maxCol = -Infinity, minRow = Infinity, maxRow = -Infinity;
+  for (const r of rooms) {
+    minCol = Math.min(minCol, r.col); maxCol = Math.max(maxCol, r.col);
+    minRow = Math.min(minRow, r.row); maxRow = Math.max(maxRow, r.row);
+  }
+  const cols = maxCol - minCol + 1;
+  const rows = maxRow - minRow + 1;
+  const gap = 1;
+  const cellW = Math.max(3, Math.min(12, Math.floor((maxGridW - (cols - 1) * gap) / cols)));
+  const cellH = Math.max(3, Math.min(11, Math.floor((84 - (rows - 1) * gap) / rows)));
+  const w = cols * cellW + (cols - 1) * gap;
+  const h = rows * cellH + (rows - 1) * gap;
+  const ph = 12 + h + 18;
+
+  ctx.save();
+  ctx.imageSmoothingEnabled = false;
+  ctx.fillStyle = 'rgba(20, 14, 40, 0.93)';
+  ctx.fillRect(px, py, pw, ph);
+  ctx.strokeStyle = '#55467f';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(px + 0.5, py + 0.5, pw - 1, ph - 1);
+  ctx.font = `bold 8px ${FONT}`;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = palette.sparkGold;
+  ctx.fillText('ROOMS', px + 8, py + 10);
+
+  const gx = px + Math.round((pw - w) / 2);
+  const gy = py + 18;
+  const visited = game.rooms.visited ?? new Set();
+  const cur = game.rooms.currentId;
+  for (const r of rooms) {
+    const here = r.id === cur;
+    if (!visited.has(r.id) && !here) continue;
+    const rx = gx + (r.col - minCol) * (cellW + gap);
+    const ry = gy + (maxRow - r.row) * (cellH + gap);
+    if (here) {
+      ctx.fillStyle = palette.sparkCore;
+      ctx.fillRect(rx, ry, cellW, cellH);
+      ctx.fillStyle = palette.sparkGold;
+      ctx.fillRect(rx, ry, cellW, 2);
+    } else {
+      ctx.fillStyle = '#4a3d7a';
+      ctx.fillRect(rx, ry, cellW, cellH);
+      ctx.strokeStyle = '#7561aa';
+      ctx.strokeRect(rx + 0.5, ry + 0.5, cellW - 1, cellH - 1);
+    }
+  }
+
+  ctx.fillStyle = palette.sparkCore;
+  ctx.font = `bold 7px ${FONT}`;
+  ctx.textAlign = 'center';
+  ctx.fillText((game.rooms.current?.name ?? '').toUpperCase(), px + pw / 2, py + ph - 9);
   ctx.restore();
 }

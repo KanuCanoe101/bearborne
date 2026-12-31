@@ -617,7 +617,7 @@ export class FlowSystem {
   }
 
   updateOptions(input) {
-    const rows = ['music', 'sfx', 'scale'];
+    const rows = ['music', 'sfx', 'scale', 'map'];
     if (input.wasPressed('cancel') || input.wasPressed('options')) {
       this.sfx.play('menuCancel');
       this.goTo(this.optionsReturn, {
@@ -645,10 +645,11 @@ export class FlowSystem {
     let changed = false;
     if (row === 'music') changed = this.save.stepVolume('musicVolume', dir);
     else if (row === 'sfx') changed = this.save.stepVolume('sfxVolume', dir);
+    else if (row === 'map') changed = this.save.toggleMazeMap();
     else changed = this.save.cycleScale(dir);
     if (changed) {
       this.host.applyOptions();
-      this.sfx.play(row === 'sfx' ? 'menuMove' : 'menuConfirm');
+      this.sfx.play(row === 'sfx' || row === 'map' ? 'menuMove' : 'menuConfirm');
     } else {
       this.sfx.play('locked');
     }
