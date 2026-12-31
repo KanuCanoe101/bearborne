@@ -4,8 +4,10 @@
 // (480 x 272 px). The camera always shows one whole room. When the player
 // leaves the current room through an edge opening, RoomSystem switches the
 // current room and calls showRoom(): the camera moves to the new room in one
-// quick slide (level.camera.roomSlideSeconds) and stays locked to that room
-// until the next room change. There is no 50% crossing rule.
+// quick slide and stays locked to that room until the next room change.
+// Sideways moves use level.camera.roomSlideSeconds; vertical moves (ladders,
+// drop holes) cover half the distance, so they use the longer
+// level.camera.roomVerticalSlideSeconds. There is no 50% crossing rule.
 //
 // Sections (older levels): a stage is a grid of screens 240 px wide and
 // 272 px tall. The camera centers one screen column and shows one screen row.
@@ -37,6 +39,8 @@ export class SectionCamera {
       this.maxX = this.fullMaxX;
       this.triggerPercent = 0;
       this.duration = Math.max(0, level.camera.roomSlideSeconds ?? 0.12);
+      this.verticalDuration = Math.max(0, level.camera.roomVerticalSlideSeconds ?? 0.2);
+      this.slideDuration = this.duration;
       this.rowEdge = 0;
       this.startRoomId = level.startRoomId ?? this.rooms[0].id;
       this.locked = false;
@@ -122,6 +126,7 @@ export class SectionCamera {
       this.fromY = toY;
       this.toY = toY;
       this.elapsed = 0;
+      this.slideDuration = this.duration;
       this.moving = false;
       return;
     }
@@ -130,7 +135,10 @@ export class SectionCamera {
     this.toX = toX;
     this.toY = toY;
     this.elapsed = 0;
-    this.moving = this.duration > 0;
+    // A move that only changes the screen row is a ladder or a drop hole.
+    const verticalOnly = toX === this.x && toY !== this.y;
+    this.slideDuration = verticalOnly ? this.verticalDuration : this.duration;
+    this.moving = this.slideDuration > 0;
     if (!this.moving) {
       this.x = toX;
       this.y = toY;
@@ -169,6 +177,7 @@ export class SectionCamera {
       this.fromY = this.y;
       this.toY = this.y;
       this.elapsed = 0;
+      this.slideDuration = this.duration;
       this.moving = false;
       return;
     }
@@ -231,19 +240,20 @@ export class SectionCamera {
 
   advanceSlide(dt) {
     if (!this.moving) return;
-    if (this.duration <= 0) {
+    const duration = this.roomMode ? this.slideDuration : this.duration;
+    if (duration <= 0) {
       this.x = this.toX;
       this.y = this.toY;
       this.moving = false;
       return;
     }
     this.elapsed += dt;
-    const t = Math.min(1, this.elapsed / this.duration);
+    const t = Math.min(1, this.elapsed / duration);
     const eased = 1 - Math.pow(1 - t, 3); // quick ease-out
     this.x = this.fromX + (this.toX - this.fromX) * eased;
     this.y = this.fromY + (this.toY - this.fromY) * eased;
     // Small tolerance: 24 steps of 1/120 s must finish on time, not one tick late.
-    if (this.elapsed >= this.duration - 1e-9) {
+    if (this.elapsed >= duration - 1e-9) {
       this.x = this.toX;
       this.y = this.toY;
       this.moving = false;
@@ -361,6 +371,8 @@ export class SectionCamera {
       state.roomWidth = this.roomWidth;
       state.roomHeight = this.roomHeight;
       state.slideSeconds = this.duration;
+      state.verticalSlideSeconds = this.verticalDuration;
+      state.activeSlideSeconds = this.slideDuration;
     }
     return state;
   }

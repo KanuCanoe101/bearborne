@@ -240,6 +240,7 @@ function loadRoomLevel(raw, sectionCfg = {}, roomCfg = {}) {
       trigger: 0,
       transitionSeconds: 0,
       roomSlideSeconds: raw.roomSlideSeconds ?? roomCfg.slideSeconds ?? 0.12,
+      roomVerticalSlideSeconds: raw.roomVerticalSlideSeconds ?? roomCfg.verticalSlideSeconds ?? 0.2,
       maxX: null
     }
   };

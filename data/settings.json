@@ -4,13 +4,14 @@
     "height": 272
   },
   "room": {
-    "description": "One room is exactly one screen: 480 x 272 px = 30 x 17 tiles of 16 px. The camera shows one whole room at a time and never scrolls or follows the player. Linked rooms move the view in one short slide (slideSeconds) and the player appears at the matching edge of the new room.",
+    "description": "One room is exactly one screen: 480 x 272 px = 30 x 17 tiles of 16 px. The camera shows one whole room at a time and never scrolls or follows the player. Linked rooms move the view in one short slide (slideSeconds; verticalSlideSeconds for ladders and drop holes) and the player appears at the matching edge of the new room.",
     "width": 480,
     "height": 272,
     "tileSize": 16,
     "tilesWide": 30,
     "tilesHigh": 17,
-    "slideSeconds": 0.12
+    "slideSeconds": 0.12,
+    "verticalSlideSeconds": 0.22
   },
   "camera": {
     "description": "Section camera for older levels stored as half-screen sections (kept for legacy section data; every stage now uses rooms). trigger is the 50% crossing point and transitionSeconds is the slide time. Room levels use room.slideSeconds instead.",

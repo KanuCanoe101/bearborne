@@ -12,7 +12,7 @@
 //   ladder  both rooms link each other (up + down): a full ladder at a column
 //           in the lower room meets a ladder hole and landing in the upper.
 //   drop    a one-way hole in the upper room's floor (down only, no up link).
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { loadSectionLevel } from '../src/world/level-loader.js';
 
 export const RW = 30;            // tiles per room width
@@ -22,7 +22,18 @@ export const ROOM_W = RW * RT;   // 480 px
 export const ROOM_H = RH * RT;   // 272 px
 export const FLOOR = 14;         // room-local floor row
 export const FLOOR_Y = FLOOR * RT; // 224 local px
-export const ROOM_CFG = { width: ROOM_W, height: ROOM_H, tileSize: RT, tilesWide: RW, tilesHigh: RH };
+// Room config with the slide times from data/settings.json, so validation and
+// camera checks use the same numbers as the game.
+const ROOM_SETTINGS = JSON.parse(readFileSync(new URL('../data/settings.json', import.meta.url), 'utf8')).room ?? {};
+export const ROOM_CFG = {
+  width: ROOM_W,
+  height: ROOM_H,
+  tileSize: RT,
+  tilesWide: RW,
+  tilesHigh: RH,
+  slideSeconds: ROOM_SETTINGS.slideSeconds ?? 0.12,
+  verticalSlideSeconds: ROOM_SETTINGS.verticalSlideSeconds ?? 0.2
+};
 export const SIDES = ['left', 'right', 'up', 'down'];
 export const OPPOSITE = { left: 'right', right: 'left', up: 'down', down: 'up' };
 
