@@ -1,0 +1,256 @@
+{
+  "description": "Stage select data. Three worlds (one boss each) and the locked final boss. Step 8A fills World 1 (Lumi's world) with four levels plus the Step 1-7 test stage; Worlds 2 and 3 arrive in Steps 8B and 8C. Boss icons are pixel maps with a small color key.",
+  "gemsTotal": 3,
+  "worlds": [
+    {
+      "id": "w1",
+      "number": 1,
+      "name": "LUMI'S WORLD",
+      "theme": "DESERT - HEAT - VOLCANO",
+      "sister": "lumi",
+      "bossId": "scorch-sphinx",
+      "bossName": "SCORCH SPHINX",
+      "gemId": "w1",
+      "gemName": "DUNE GEM",
+      "colors": {
+        "sky": "#3a1f5c",
+        "mid": "#b8523f",
+        "ground": "#e0a34a",
+        "accent": "#ffb347"
+      },
+      "bossIcon": {
+        "palette": { "D": "#1a1226", "S": "#a8875a", "L": "#e8c987", "G": "#ffb347", "O": "#ff6a1f", "Y": "#ffe66b", "W": "#fff3cf" },
+        "rows": [
+          "................",
+          "...DDDDDDD......",
+          "..DGGGGGGGD.....",
+          ".DGLGGLGGLGD....",
+          ".DSSSSSSSSSD....",
+          ".DSDSSSSDDSD....",
+          ".DSDYSSYSSDD....",
+          "..DSSSSSSSD.....",
+          "..DSGOOOGDSD....",
+          "...DSSSSSDD.....",
+          "..DDSSSSSDDD....",
+          ".DSSDSSSSDSSD...",
+          ".DSSDSSSSDSSD...",
+          "..DDDDDDDDDD...."
+        ]
+      },
+      "levels": [
+        {
+          "id": "w1-1",
+          "name": "Sunbaked Dunes",
+          "label": "STAGE 1",
+          "desc": "LEARN THE DESERT FOES - FIND THE SECRET AREA",
+          "levelData": "data/world1/level1_dunes.json"
+        },
+        {
+          "id": "w1-2",
+          "name": "Red Rock Canyon",
+          "label": "STAGE 2",
+          "desc": "ALL 10 FOES - HEAT HAZE AND KANU SHORTCUTS",
+          "levelData": "data/world1/level2_canyon.json"
+        },
+        {
+          "id": "w1-3",
+          "name": "Ashfall Ridge",
+          "label": "STAGE 3",
+          "desc": "HARDER FOES - STEAM VENTS, SINKING ASH, FALLING ROCKS",
+          "levelData": "data/world1/level3_ashfall.json"
+        },
+        {
+          "id": "w1-4",
+          "name": "Volcano Core",
+          "label": "STAGE 4",
+          "desc": "ALL HARDER FOES - BOSS: SCORCH SPHINX FREES LUMI",
+          "levelData": "data/world1/level4_volcano.json",
+          "bossId": "scorch-sphinx"
+        },
+        {
+          "id": "w1-test",
+          "name": "Dunes Dojo",
+          "label": "TEST STAGE",
+          "test": true,
+          "desc": "STEP 1-7 CHECKS - BOSS DOOR, EXIT LOCK, HINTS",
+          "levelData": "data/test-level.json",
+          "bossId": "scorch-sphinx"
+        }
+      ]
+    },
+    {
+      "id": "w2",
+      "number": 2,
+      "name": "CINDER'S WORLD",
+      "theme": "CHILLY - COLD - FROZEN",
+      "sister": "cinder",
+      "bossId": "glacier-mammoth",
+      "bossName": "GLACIER MAMMOTH",
+      "gemId": "w2",
+      "gemName": "FROST GEM",
+      "colors": {
+        "sky": "#122a52",
+        "mid": "#3f7fb8",
+        "ground": "#bfe6ff",
+        "accent": "#7fd8ff"
+      },
+      "bossIcon": {
+        "palette": { "D": "#101a33", "S": "#4a86b8", "L": "#bfe6ff", "G": "#7fd8ff", "O": "#ff5b7a", "Y": "#ffffff", "W": "#eafcff" },
+        "rows": [
+          "................",
+          ".DD..........DD.",
+          "DLLD........DLLD",
+          "DLLDDDDDDDDDDLLD",
+          ".DLLLLLLLLLLLLD.",
+          ".DLLDDDDDDDDLLD.",
+          ".DLDOODDDDOODLD.",
+          ".DLLLLLLLLLLLLD.",
+          "DWWDGLLLLLLGWDW.",
+          "DWWDGLLLLLLGWDW.",
+          ".DDDLLGGGGLLDWD.",
+          "...DLLLLLLLLD...",
+          "..DDLLLLLLLLDD..",
+          "..DDDDDDDDDDDD.."
+        ]
+      },
+      "levels": [
+        {
+          "id": "w2-1",
+          "name": "Frosted Pines",
+          "label": "STAGE 1",
+          "desc": "LEARN THE WINTER FOES - ICE FLOORS AND DEEP SNOW",
+          "levelData": "data/world2/level1_pines.json"
+        },
+        {
+          "id": "w2-2",
+          "name": "Ice Caverns",
+          "label": "STAGE 2",
+          "desc": "ALL 10 FOES - FALLING ICICLES AND KANU SHORTCUTS",
+          "levelData": "data/world2/level2_cavern.json"
+        },
+        {
+          "id": "w2-3",
+          "name": "Blizzard Pass",
+          "label": "STAGE 3",
+          "desc": "HARDER FOES - WIND GUSTS, DEEP SNOW, FALLING ICICLES",
+          "levelData": "data/world2/level3_blizzard.json"
+        },
+        {
+          "id": "w2-4",
+          "name": "Glacier Heart",
+          "label": "STAGE 4",
+          "desc": "ALL HARDER FOES - BOSS: GLACIER MAMMOTH FREES CINDER",
+          "levelData": "data/world2/level4_glacier.json",
+          "bossId": "glacier-mammoth"
+        }
+      ]
+    },
+    {
+      "id": "w3",
+      "number": 3,
+      "name": "POSEY'S WORLD",
+      "theme": "URBAN - FACTORY - TOXIC",
+      "sister": "posey",
+      "bossId": "miasma-mecha",
+      "bossName": "MIASMA MECHA",
+      "gemId": "w3",
+      "gemName": "MIRE GEM",
+      "colors": {
+        "sky": "#1f1738",
+        "mid": "#4b3d70",
+        "ground": "#6f7f45",
+        "accent": "#9be05a"
+      },
+      "bossIcon": {
+        "palette": { "D": "#11141c", "M": "#6f7f8c", "L": "#b8c4cc", "G": "#9be05a", "O": "#ffd45e", "Y": "#ffe66b", "E": "#ff5b7a" },
+        "rows": [
+          "................",
+          "....D.DDDD.D....",
+          "....D.DGGD.D....",
+          ".....DDGGDD.....",
+          "...DDDDDDDDDD...",
+          "..DMMMMMMMMMMD..",
+          ".DMMGGMMMMGGMMD.",
+          ".DMMGEMMMMEGMMD.",
+          ".DMMMMMMMMMMMMD.",
+          ".DMGGMMMMMMMMMD.",
+          "..DMMMMMMMMMMD..",
+          "..DDMMMGGMMMDD..",
+          "...DD..DD..DD...",
+          "..DDD..DD..DDD.."
+        ]
+      },
+      "levels": [
+        {
+          "id": "w3-1",
+          "name": "City Streets",
+          "label": "STAGE 1",
+          "desc": "LEARN THE CITY FOES - STEAM BURSTS AND SECRET AREA",
+          "levelData": "data/world3/level1_city.json"
+        },
+        {
+          "id": "w3-2",
+          "name": "Factory",
+          "label": "STAGE 2",
+          "desc": "ALL 10 FOES - CONVEYOR BELTS AND KANU SHORTCUTS",
+          "levelData": "data/world3/level2_factory.json"
+        },
+        {
+          "id": "w3-3",
+          "name": "Chemical Plant",
+          "label": "STAGE 3",
+          "desc": "HARDER FOES - LEAKING PIPES, SLUDGE POOLS, HARD VAULT",
+          "levelData": "data/world3/level3_chemplant.json"
+        },
+        {
+          "id": "w3-4",
+          "name": "Toxic Waste Dump",
+          "label": "STAGE 4",
+          "desc": "ALL HARDER FOES - BOSS: MIASMA MECHA FREES POSEY",
+          "levelData": "data/world3/level4_toxicdump.json",
+          "bossId": "miasma-mecha"
+        }
+      ]
+    }
+  ],
+  "finalBoss": {
+    "id": "final-boss",
+    "name": "RIFT WARDEN",
+    "subtitle": "HEART OF THE RIFT",
+    "sealedBy": ["cinder", "lumi", "posey"],
+    "gemId": "final",
+    "level": {
+      "id": "w4-final",
+      "name": "Heart of the Rift",
+      "label": "FINAL STAGE",
+      "desc": "ALL THREE WORLDS COMBINED - BOSS: RIFT WARDEN - TWO PHASES - WEAK TO SPARK SHOT",
+      "levelData": "data/final/level_final.json",
+      "bossId": "final-boss"
+    },
+    "colors": {
+      "sky": "#1a0b2e",
+      "mid": "#4a1250",
+      "ground": "#2a1038",
+      "accent": "#ff5bd1"
+    },
+    "bossIcon": {
+      "palette": { "D": "#0d0718", "K": "#3a1f5c", "P": "#7a3fb0", "R": "#ff5b6b", "B": "#39c8ff", "G": "#7fe06a", "E": "#ffe66b", "Y": "#fff3cf" },
+      "rows": [
+        "......DDDD......",
+        "...DDDPPPPPDDD..",
+        "..DPPPPPPPPPPD..",
+        ".DPPKKKKKKKKPPD.",
+        ".DPKKKKKKKKKKPD.",
+        "DPKKRKKBKKGKKKPD",
+        "DPKKKKKKKKKKKKPD",
+        "DPKKEKKKKKKEKKPD",
+        ".DPKKKKKKKKKKPD.",
+        ".DPKKDKKDKKDKPD.",
+        "..DPKDKKDKKDKD..",
+        "..DDKDDKDDKDDD..",
+        "...DDDDDDDDDD...",
+        "....DD....DD...."
+      ]
+    }
+  }
+}

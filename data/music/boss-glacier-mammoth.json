@@ -1,0 +1,41 @@
+{
+  "id": "boss-glacier-mammoth",
+  "bpm": 116,
+  "bars": 16,
+  "stepsPerBeat": 4,
+  "channels": [
+    {
+      "inst": "lead-soft", "vol": 0.45, "fromBar": 0, "toBar": 8,
+      "notes": "G4 - - - C5 - - - Eb5 - - - D5 - C5 - | C5 - - - - - G5 - Eb5 - - - - - . . | Ab4 - - - C5 - - - Eb5 - - - C5 - - - | Bb4 - - - D5 - - - F5 - - - D5 - - - | C5 - - - Eb5 - - - G5 - - - C6 - - - | Bb5 - - - G5 - - - Eb5 - - - C5 - - - | Ab5 - - - G5 - - - Eb5 - - - C5 - - - | D5 - - - F5 - - - Bb5 - - - - - . ."
+    },
+    {
+      "inst": "pulse50", "vol": 0.48, "fromBar": 8, "toBar": 16,
+      "notes": "C5 - Eb5 - G5 - - - C6 - - - Bb5 - G5 - | Eb5 - - - D5 - C5 - G4 - - - C5 - - - | Ab5 - - - G5 - - - Eb5 - - - C5 - Eb5 - | F5 - - - D5 - - - Bb4 - - - D5 - F5 - | C6 - - - G5 - - - Eb5 - - - G5 - C6 - | Bb5 - - - Ab5 - - - G5 - - - Eb5 - - - | Eb5 - - - Ab5 - - - F5 - - - Bb5 - - - | C6 - - - - - - - G5 - - - . . . ."
+    },
+    {
+      "inst": "bell", "vol": 0.22, "echo": { "steps": 4, "feedback": 0.4, "mix": 0.45 },
+      "notes": "C4 . G4 . Eb4 . G4 . C5 . G4 . Eb4 . G4 . | C4 . G4 . Eb4 . G4 . C5 . G4 . Eb4 . G4 . | Ab3 . Eb4 . C4 . Eb4 . Ab4 . Eb4 . C4 . Eb4 . | Bb3 . F4 . D4 . F4 . Bb4 . F4 . D4 . F4 . | C4 . G4 . Eb4 . G4 . C5 . G4 . Eb4 . G4 . | C4 . G4 . Eb4 . G4 . C5 . G4 . Eb4 . G4 . | Ab3 . Eb4 . C4 . Eb4 . Ab4 . Eb4 . C4 . Eb4 . | Bb3 . F4 . D4 . F4 . Bb4 . F4 . D4 . F4 . | C4 . G4 . Eb4 . G4 . C5 . G4 . Eb4 . G4 . | C4 . G4 . Eb4 . G4 . C5 . G4 . Eb4 . G4 . | Ab3 . Eb4 . C4 . Eb4 . Ab4 . Eb4 . C4 . Eb4 . | Bb3 . F4 . D4 . F4 . Bb4 . F4 . D4 . F4 . | C4 . G4 . Eb4 . G4 . C5 . G4 . Eb4 . G4 . | C4 . G4 . Eb4 . G4 . C5 . G4 . Eb4 . G4 . | Ab3 . Eb4 . C4 . Eb4 . Bb3 . F4 . D4 . F4 . | C4 . G4 . Eb4 . G4 . C5 . G4 . Eb4 . G4 ."
+    },
+    {
+      "inst": "pad-saw", "vol": 0.17,
+      "notes": "C3 - - - Eb3 - - - G3 - - - - - - - | C3 - - - Eb3 - - - G3 - - - - - - - | Ab2 - - - C3 - - - Eb3 - - - - - - - | Bb2 - - - D3 - - - F3 - - - - - - - | C3 - - - Eb3 - - - G3 - - - - - - - | C3 - - - Eb3 - - - G3 - - - - - - - | Ab2 - - - C3 - - - Eb3 - - - - - - - | Bb2 - - - D3 - - - F3 - - - - - - - | C3 - - - Eb3 - - - G3 - - - - - - - | C3 - - - Eb3 - - - G3 - - - - - - - | Ab2 - - - C3 - - - Eb3 - - - - - - - | Bb2 - - - D3 - - - F3 - - - - - - - | C3 - - - Eb3 - - - G3 - - - - - - - | C3 - - - Eb3 - - - G3 - - - - - - - | Ab2 - - - C3 - - - Bb2 - - - D3 - - - | C3 - - - Eb3 - - - G3 - - - - - - -"
+    },
+    {
+      "inst": "bass-tri", "vol": 0.7, "fromBar": 0, "toBar": 8,
+      "notes": "C2 - - - - - - - G2 - - - - - - - | C2 - - - - - - - G2 - - - - - - - | Ab1 - - - - - - - Eb2 - - - - - - - | Bb1 - - - - - - - F2 - - - - - - - | C2 - - - - - - - G2 - - - - - - - | C2 - - - - - - - G2 - - - - - - - | Ab1 - - - - - - - Eb2 - - - - - - - | Bb1 - - - - - - - F2 - - - - - - -"
+    },
+    {
+      "inst": "bass-saw", "vol": 0.74, "fromBar": 8, "toBar": 16,
+      "notes": "C2 . C2 C2 . C2 C2 . C2 . C2 C2 . C2 G2 . | C2 . C2 C2 . C2 C2 . C2 . C2 C2 . C2 G2 . | Ab1 . Ab1 Ab1 . Ab1 Ab1 . Ab1 . Ab1 Ab1 . Ab1 Eb2 . | Bb1 . Bb1 Bb1 . Bb1 Bb1 . Bb1 . Bb1 Bb1 . Bb1 F2 . | C2 . C2 C2 . C2 C2 . C2 . C2 C2 . C2 G2 . | C2 . C2 C2 . C2 C2 . C2 . C2 C2 . C2 G2 . | Ab1 . Ab1 Ab1 . Ab1 Eb2 . Bb1 . Bb1 Bb1 . Bb1 F2 . | C2 . C2 C2 . C2 C2 . C2 . C2 C2 . C2 G2 ."
+    },
+    { "inst": "kick", "vol": 0.58, "fromBar": 0, "toBar": 8, "notes": "x . . . . . . . x . . . . . . ." },
+    { "inst": "snare", "vol": 0.34, "fromBar": 0, "toBar": 8, "notes": ". . . . . . . . . . . . x . . ." },
+    { "inst": "tomlow", "vol": 0.48, "fromBar": 0, "toBar": 8, "everyBars": 4, "offsetBars": 0, "notes": "x . . . . . . . . . . . x . . ." },
+    { "inst": "kick-heavy", "vol": 0.82, "fromBar": 8, "toBar": 16, "notes": "x . . x x . x . x . . x x . x ." },
+    { "inst": "snare-big", "vol": 0.55, "fromBar": 8, "toBar": 16, "notes": ". . . . x . . . . . . . x . . . | . . . . x . . . . . x . x . x x" },
+    { "inst": "hat", "vol": 0.24, "fromBar": 8, "toBar": 16, "notes": ". x . x . x . x . x . x . x . x" },
+    { "inst": "openhat", "vol": 0.18, "fromBar": 8, "toBar": 16, "notes": ". . x . . . x . . . x . . . x ." },
+    { "inst": "tom", "vol": 0.46, "fromBar": 14, "toBar": 16, "notes": ". . . . . . . . . x . x . x X . | . . . . . x . x . x . x x X X x" },
+    { "inst": "crash", "vol": 0.32, "everyBars": 8, "offsetBars": 0, "notes": "X . . . . . . . . . . . . . . ." }
+  ]
+}

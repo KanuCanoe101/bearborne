@@ -1,0 +1,492 @@
+:root {
+  --bg: #0d0b1c;
+  --panel-2: #17132b;
+  --line: #3d3162;
+  --gold: #ffd45e;
+  --cream: #fff3cf;
+  --ink: #f4efe4;
+  --muted: #b9afd2;
+  --dim: #877ea3;
+}
+
+* { box-sizing: border-box; }
+
+html, body { min-height: 100%; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 18% 0%, rgba(111, 83, 196, 0.28), transparent 42%),
+    radial-gradient(circle at 88% 12%, rgba(255, 190, 74, 0.12), transparent 34%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.022) 0 2px, transparent 2px 4px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0 2px, transparent 2px 4px);
+  overflow-x: hidden;
+}
+
+.page {
+  width: 100%;
+  max-width: 1880px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 14px clamp(12px, 1.6vw, 24px) 18px;
+}
+
+/* ---------- header ---------- */
+
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  color: #2a1e0a;
+  font-size: 21px;
+  line-height: 1;
+  background: linear-gradient(135deg, #ffe89a 0%, #ffc63d 55%, #d98f1e 100%);
+  border: 2px solid #fff2bf;
+  box-shadow: 0 0 0 3px #4a3715, 4px 4px 0 rgba(0, 0, 0, 0.35);
+  transform: rotate(0.001deg);
+}
+
+.eyebrow {
+  margin: 0 0 3px;
+  color: var(--muted);
+  font: 700 10px/1.2 "Lucida Console", "Courier New", monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font: 700 clamp(20px, 2.2vw, 28px)/1.05 "Lucida Console", "Courier New", monospace;
+  letter-spacing: 0.045em;
+  color: var(--cream);
+  text-shadow: 3px 3px 0 #412d73, 5px 5px 0 rgba(0, 0, 0, 0.35);
+}
+
+h1 span {
+  display: inline-block;
+  margin-left: 4px;
+  color: var(--gold);
+  font-size: 0.55em;
+  letter-spacing: 0.14em;
+  vertical-align: 0.18em;
+  text-shadow: 2px 2px 0 #6b3e12;
+}
+
+.step-chip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  color: var(--muted);
+  font: 700 10px/1.2 "Lucida Console", "Courier New", monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: #19142f;
+  border: 1px solid var(--line);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
+}
+
+.step-chip b {
+  color: #231a3a;
+  background: var(--gold);
+  padding: 3px 6px;
+  letter-spacing: 0.06em;
+}
+
+/* ---------- layout ---------- */
+
+.workspace {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 16px;
+}
+
+.play-area {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stage-frame {
+  padding: 7px;
+  background: linear-gradient(180deg, #2a2149 0%, #1b1535 100%);
+  border: 2px solid #63508f;
+  border-radius: 3px;
+  box-shadow:
+    0 0 0 3px #120e25,
+    0 0 0 5px #2a2149,
+    0 18px 42px rgba(0, 0, 0, 0.5);
+}
+
+.stage {
+  position: relative;
+  line-height: 0;
+  background: #11101f;
+}
+
+canvas {
+  display: block;
+  width: 480px;
+  height: 272px;
+  background: #11101f;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+  outline: none;
+}
+
+.stage-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  color: var(--cream);
+  font: 700 12px/1.5 "Lucida Console", "Courier New", monospace;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+  background: #11101f;
+}
+
+.stage-overlay.hidden { display: none; }
+
+.stage-overlay.error { color: #ffb5a8; }
+.stage-overlay p { margin: 0; }
+.error-detail {
+  max-width: 420px;
+  color: #d9cfe8;
+  font-size: 10px;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+
+.spinner {
+  width: 26px;
+  height: 26px;
+  border: 3px solid #4a3a7a;
+  border-top-color: var(--gold);
+  border-right-color: var(--gold);
+  animation: spin 0.8s steps(8) infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.statusbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 16px;
+  width: 100%;
+  margin-top: 11px;
+  color: var(--muted);
+  font: 700 10.5px/1.3 "Lucida Console", "Courier New", monospace;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.status-item { display: inline-flex; align-items: center; gap: 6px; }
+.status-item b { color: var(--cream); font-weight: 700; white-space: nowrap; }
+.status-item.hint { color: var(--dim); }
+.dot {
+  width: 7px;
+  height: 7px;
+  background: #75f0a4;
+  box-shadow: 0 0 0 2px rgba(117, 240, 164, 0.2);
+}
+
+/* ---------- side panel ---------- */
+
+.side-panel {
+  flex: 0 0 308px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.card {
+  padding: 14px 16px 15px;
+  background: linear-gradient(180deg, #1d1837 0%, var(--panel-2) 100%);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055), 4px 4px 0 rgba(0, 0, 0, 0.22);
+}
+
+.card h2 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 11px;
+  color: var(--gold);
+  font: 700 11.5px/1.2 "Lucida Console", "Courier New", monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.card h2::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background: var(--gold);
+  box-shadow: 0 0 0 2px rgba(255, 212, 94, 0.2);
+}
+
+.controls,
+.checklist {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.controls { list-style: none; }
+
+.controls li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: #d9d1e9;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.keys {
+  flex: 0 0 100px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  padding-top: 1px;
+  color: var(--dim);
+  font: 700 10px/1 "Lucida Console", "Courier New", monospace;
+}
+
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 5px;
+  color: #fff5d6;
+  font: 700 9.5px/1 "Lucida Console", "Courier New", monospace;
+  background: #2e264d;
+  border: 1px solid #7561aa;
+  border-bottom-width: 3px;
+  border-radius: 3px;
+}
+
+.checklist {
+  padding-left: 18px;
+  color: #cfc6e4;
+  font-size: 12.5px;
+  line-height: 1.42;
+}
+
+.checklist li { padding-left: 2px; }
+.checklist li::marker {
+  color: var(--gold);
+  font: 700 11px/1 "Lucida Console", "Courier New", monospace;
+}
+.checklist b { color: var(--cream); }
+
+.test-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 0 0 12px;
+  padding: 9px 10px;
+  color: #e6ddf7;
+  font-size: 12px;
+  line-height: 1.35;
+  background: #211a3d;
+  border: 1px solid #5e4c8f;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+}
+
+.test-toggle input {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin: 1px 0 0;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+.test-toggle b {
+  display: block;
+  color: var(--gold);
+  font: 700 10px/1.2 "Lucida Console", "Courier New", monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.test-toggle small {
+  display: block;
+  margin-top: 3px;
+  color: #c8bede;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* ---------- Step 7 test tools ---------- */
+
+.test-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 12px;
+  padding: 10px;
+  background: #1a1433;
+  border: 1px solid #55467f;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.tool-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.test-tools button {
+  padding: 5px 8px;
+  color: #fff3cf;
+  font: 700 9.5px/1.2 "Lucida Console", "Courier New", monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: #2e264d;
+  border: 1px solid #8a74c2;
+  border-bottom-width: 3px;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.test-tools button:hover:not(:disabled) {
+  background: #3b3163;
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.test-tools button:active:not(:disabled) {
+  transform: translateY(1px);
+  border-bottom-width: 2px;
+}
+
+.test-tools button:disabled {
+  opacity: 0.55;
+  cursor: default;
+  color: #9be05a;
+  border-color: #4d6b4a;
+}
+
+.test-tools button.danger:hover:not(:disabled) {
+  border-color: #ff9b6a;
+  color: #ffb5a8;
+}
+
+.tool-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  color: #e6ddf7;
+  font: 700 9.5px/1.2 "Lucida Console", "Courier New", monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: #241c44;
+  border: 1px solid #55467f;
+  cursor: pointer;
+}
+
+.tool-check input {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+.test-tools small {
+  color: #a79fbe;
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.footnote {
+  margin: 0 4px;
+  color: var(--dim);
+  font-size: 10.5px;
+  line-height: 1.55;
+  text-align: center;
+}
+
+/* ---------- responsive ---------- */
+
+/* Below a wide desktop viewport the side panel moves under the stage so the
+   480x272 view can keep its largest whole-number scale. */
+@media (max-width: 1380px) {
+  .workspace {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .play-area { width: 100%; }
+
+  .side-panel {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: 980px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .footnote { grid-column: 1 / -1; }
+}
+
+@media (max-width: 700px) {
+  .masthead {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+  }
+
+  .side-panel { grid-template-columns: 1fr; }
+  .keys { flex-basis: 92px; }
+  .status-item.hint { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation: none; }
+}

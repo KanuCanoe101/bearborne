@@ -1,0 +1,9 @@
+# App-managed folders (not part of the game)
+.freebuff/
+.cloud-attachments/
+
+# Local junk
+node_modules/
+*.log
+.DS_Store
+Thumbs.db

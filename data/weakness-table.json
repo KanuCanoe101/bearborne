@@ -1,0 +1,9 @@
+{
+  "description": "Boss weakness table. A matching weapon adds bonusHits to each shot against that boss. Step 5 boss data keeps a fallback weakness slot; this table overrides weaponId and bonusHits when present.",
+  "bosses": {
+    "scorch-sphinx": { "weaponId": "frost-crystal", "weaponName": "Frost Crystal", "bonusHits": 1 },
+    "glacier-mammoth": { "weaponId": "ember-burst", "weaponName": "Ember Burst", "bonusHits": 1 },
+    "miasma-mecha": { "weaponId": "seed-burst", "weaponName": "Seed Burst", "bonusHits": 1 },
+    "final-boss": { "weaponId": "spark-shot", "weaponName": "Spark Shot", "bonusHits": 1 }
+  }
+}

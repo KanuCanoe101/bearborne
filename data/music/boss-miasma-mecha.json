@@ -1,0 +1,28 @@
+{
+  "id": "boss-miasma-mecha",
+  "bpm": 164,
+  "bars": 16,
+  "stepsPerBeat": 4,
+  "channels": [
+    {
+      "inst": "pulse12", "vol": 0.46,
+      "notes": "C5 - C5 - Eb5 - - - G5 - - - F5 - Eb5 - | C5 - C5 - G5 - - - Eb5 - D5 - C5 - - - | Ab4 - C5 - Eb5 - - - Ab5 - - - G5 - Eb5 - | G4 - B4 - D5 - - - G5 - - - F5 - D5 - | G5 - G5 - C6 - - - Bb5 - G5 - Eb5 - G5 - | Eb5 - - - D5 - C5 - G4 - - - C5 - - - | Db5 - - - F5 - - - Ab5 - - - G5 - F5 - | D5 - - - B4 - - - G4 - B4 - D5 - G5 - | Eb5 - - - C5 - - - Ab4 - - - C5 - Eb5 - | D5 - - - B4 - - - G4 - - - B4 - D5 - | C5 - Eb5 - G5 - - - C6 - - - Bb5 - G5 - | Eb5 - - - D5 - C5 - Bb4 - - - G4 - - - | Ab4 - Db5 - F5 - - - Ab5 - - - G5 - F5 - | Eb5 - - - C5 - - - Ab4 - - - C5 - Eb5 - | B4 - D5 - G5 - - - F5 - D5 - B4 - G4 - | C5 - - - - - G4 - C5 - - - . . . ."
+    },
+    {
+      "inst": "pad-saw", "vol": 0.15,
+      "notes": "C3 - - - Eb3 - - - G3 - - - - - - - | C3 - - - Eb3 - - - G3 - - - - - - - | Ab2 - - - C3 - - - Eb3 - - - - - - - | G2 - - - B2 - - - D3 - - - - - - - | C3 - - - Eb3 - - - G3 - - - - - - - | C3 - - - Eb3 - - - G3 - - - - - - - | Db3 - - - F3 - - - Ab3 - - - - - - - | G2 - - - B2 - - - D3 - - - - - - - | Ab2 - - - C3 - - - Eb3 - - - - - - - | G2 - - - B2 - - - D3 - - - - - - - | C3 - - - Eb3 - - - G3 - - - - - - - | C3 - - - Eb3 - - - G3 - - - - - - - | Db3 - - - F3 - - - Ab3 - - - - - - - | Ab2 - - - C3 - - - Eb3 - - - - - - - | G2 - - - B2 - - - D3 - - - - - - - | C3 - - - Eb3 - - - G3 - - - - - - -"
+    },
+    {
+      "inst": "bass-saw", "vol": 0.76,
+      "notes": "C2 . C2 C2 . C2 . C2 C2 . C2 C2 . C2 . C2 | C2 . C2 C2 . C2 . C2 C2 . C2 C2 . C2 . C2 | Ab1 . Ab1 Ab1 . Ab1 . Ab1 Ab1 . Ab1 Ab1 . Ab1 . Ab1 | G1 . G1 G1 . G1 . G1 G1 . G1 G1 . G1 . G1 | C2 . C2 C2 . C2 . C2 C2 . C2 C2 . C2 . C2 | C2 . C2 C2 . C2 . C2 C2 . C2 C2 . C2 . C2 | Db2 . Db2 Db2 . Db2 . Db2 Db2 . Db2 Db2 . Db2 . Db2 | G1 . G1 G1 . G1 . G1 G1 . G1 G1 . G1 . G1 | Ab1 . Ab1 Ab1 . Ab1 . Ab1 Ab1 . Ab1 Ab1 . Ab1 . Ab1 | G1 . G1 G1 . G1 . G1 G1 . G1 G1 . G1 . G1 | C2 . C2 C2 . C2 . C2 C2 . C2 C2 . C2 . C2 | C2 . C2 C2 . C2 . C2 C2 . C2 C2 . C2 . C2 | Db2 . Db2 Db2 . Db2 . Db2 Db2 . Db2 Db2 . Db2 . Db2 | Ab1 . Ab1 Ab1 . Ab1 . Ab1 Ab1 . Ab1 Ab1 . Ab1 . Ab1 | G1 . G1 G1 . G1 . G1 G1 . G1 G1 . G1 . G1 | C2 . C2 C2 . C2 . C2 C2 . C2 C2 . C2 . C2"
+    },
+    { "inst": "kick-heavy", "vol": 0.82, "notes": "x . . x x . x . x . . x x . x ." },
+    { "inst": "snare-big", "vol": 0.52, "notes": ". . . . x . . . . . . . x . . . | . . . . x . . . . . x . x . x x" },
+    { "inst": "anvil", "vol": 0.26, "notes": "x . . x . x . . x . . x . x . ." },
+    { "inst": "rim", "vol": 0.2, "notes": ". . x . . . x . . . x . . . x ." },
+    { "inst": "hat", "vol": 0.24, "notes": ". x . x . x . x . x . x . x . x" },
+    { "inst": "openhat", "vol": 0.16, "notes": ". . x . . . x . . . x . . . x ." },
+    { "inst": "crash", "vol": 0.34, "everyBars": 8, "offsetBars": 0, "notes": "X . . . . . . . . . . . . . . ." },
+    { "inst": "tom", "vol": 0.48, "everyBars": 8, "offsetBars": 7, "notes": ". . . . . . . . . x . x x X X ." }
+  ]
+}

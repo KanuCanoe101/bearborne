@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Bearborne · Step 9B: Sound Effects</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">◆</span>
+        <div>
+          <p class="eyebrow">A 16-bit bear action platformer</p>
+          <h1>BEARBORNE <span>Lightning Quest</span></h1>
+        </div>
+      </div>
+      <div class="step-chip"><b>STEP 9B</b><span>Sound effects for every action, enemy, and boss</span></div>
+    </header>
+
+    <main class="workspace">
+      <section class="play-area" aria-label="Game">
+        <div class="stage-frame">
+          <div class="stage">
+            <canvas id="game" width="480" height="272" tabindex="0"
+              aria-label="Bearborne Step 9B. The game opens on the title screen. Use W/S and J (or Space/Enter) to pick menu items; K or Escape goes back. Story intro leads to stage select with three worlds of four levels each and the final boss, Rift Warden, which opens after Lumi, Cinder, and Posey are freed. During play: WASD moves, Space jumps, J shoots and charges, K rolls, L shields, I opens pause and character switch, R resets the stage. Game over offers Continue or Stage Select. Options change music volume, sound volume, and pixel scale. Saves keep cleared levels, beaten bosses, unlocked sisters, rainbow gems, settings, and a COMPLETE mark after the ending. Every screen, stage, and boss has its own music track; music fades between tracks, and the final boss adds a second music layer when phase 2 starts. Every action, weapon, shield, enemy, boss, pickup, barrier, gadget, and menu has its own sound effect file, and sound effects follow the sound volume option."></canvas>
+            <div id="loading" class="stage-overlay" role="status">
+              <span class="spinner" aria-hidden="true"></span>
+              <p>Loading sprites…</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="statusbar">
+          <span class="status-item"><i class="dot" aria-hidden="true"></i><b id="status-mode">title</b></span>
+          <span class="status-item">ANIM <b id="status-anim">idle-front 1/5</b></span>
+          <span class="status-item">POS <b id="status-pos">44, 188</b></span>
+          <span class="status-item">SECTION <b id="status-cam">1/10 · Dojo Steps</b></span>
+          <span class="status-item">VIEW <b id="status-view">—</b></span>
+          <span class="status-item hint">I switch · H hitboxes · R reset</span>
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <section class="card">
+          <h2>Controls</h2>
+          <ul class="controls">
+            <li><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Move. In menus: move the cursor or change an option with <kbd>A</kbd>/<kbd>D</kbd></span></li>
+            <li><span class="keys"><kbd>Space</kbd></span><span>Jump. Hold for a high jump, tap for a short hop. <kbd>S</kbd>+<kbd>Space</kbd> drops through one-way platforms</span></li>
+            <li><span class="keys"><kbd>W</kbd><kbd>S</kbd></span><span>Climb ladders. <kbd>W</kbd> at the stone door enters the boss room</span></li>
+            <li><span class="keys"><kbd>J</kbd></span><span>Shoot. Tap to fire, hold and release to charge (2 levels). <kbd>W</kbd>+<kbd>J</kbd> shoots up; <kbd>W</kbd>+<kbd>A</kbd>/<kbd>D</kbd>+<kbd>J</kbd> shoots diagonal up. In menus: confirm (<kbd>J</kbd>/<kbd>Space</kbd>/<kbd>Enter</kbd>)</span></li>
+            <li><span class="keys"><kbd>K</kbd></span><span>Roll low under 1-tile-high gaps. In menus: back or cancel (<kbd>K</kbd>/<kbd>Esc</kbd>)</span></li>
+            <li><span class="keys"><kbd>L</kbd></span><span>Active character's shield. Blocks enemy shots, applies its power to touching enemies, breaks after 3 hits</span></li>
+            <li><span class="keys"><kbd>I</kbd></span><span>Pause and switch character. On stage select: save files screen</span></li>
+            <li><span class="keys"><kbd>O</kbd></span><span>Options from stage select (music volume, sound volume, pixel scale)</span></li>
+            <li><span class="keys"><kbd>H</kbd></span><span>Show hitboxes</span></li>
+            <li><span class="keys"><kbd>R</kbd></span><span>Reset the stage. On game over: retry the stage. On stage clear: play again</span></li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>Test route (Step 9B sound effects added)</h2>
+          <ol class="checklist">
+            <li><b>Title &amp; intro:</b> the game opens on the pixel title screen. Pick <b>NEW GAME</b> (W/S, then J). Choose FILE 1, then step through the 3 intro slides with J (K skips) to reach stage select.</li>
+            <li><b>Stage select:</b> shows 3 world cards (Scorch Sphinx, Glacier Mammoth, Miasma Mecha), each with 4 stages, plus the final boss card (Rift Warden). Each card shows its boss icon, world status, its sister (FREE or LOCKED), and a rainbow gem slot. The final card is LOCKED until Lumi, Cinder, and Posey are all free. Bottom row shows the 4 bears (copied sprites) and the gem count.</li>
+            <li><b>Play a world:</b> pick a world card on stage select, then one of its 4 stages. The last stage of each world holds that world's boss. Beat the boss to free its sister. Progress saves at once: the world card shows CLEARED and the sister shows FREE. Press I in play or K on pause, or J on STAGE CLEAR, to return to stage select. The Dunes Dojo test stage is still in World 1 as a test level.</li>
+            <li><b>Rainbow gems:</b> in every level of a world, a hidden vault holds that world's large rainbow gem behind a power barrier. Open the barrier with a matching sister power shot or shield touch (Cinder: fire, Lumi: ice, Posey: plants), then touch the gem to collect it. The other pedestals of that world stay empty. Stage select lights the gem slot on that world card, the pause screen shows the count (for example 2/3), and the save screen shows GEMS 2/3 next to each file. The <b>Gem 1/2/3</b> test boxes below set gems for testing.</li>
+            <li><b>Final boss:</b> its card shows LOCKED until all 3 sisters are free. Each world boss frees its sister (World 2: Cinder, World 3: Posey; the <b>Clear World 2/3</b> test buttons do it faster). With all three free, the final card switches to OPEN and starts Rift Warden in the Heart of the Rift. The fight has two phases and six attacks taken from all three worlds; Kanu's Spark Shot is its weakness. With all 3 gems it has 9 segments in each phase and a slower second phase.</li>
+            <li><b>Save files:</b> on stage select press I for SAVE FILES: 3 files, each with its gem count, worlds cleared, sisters, bosses, and levels. J saves to the highlighted file (J again to overwrite another file). From the title, <b>LOAD FILE</b> loads a file; <b>CONTINUE</b> loads the last used file. Reload the page: the title offers CONTINUE, the stage select shows the saved worlds, sisters, and gems, and Lumi stays unlocked with the Step 6 test flag off.</li>
+            <li><b>Game over &amp; continue:</b> lose all 3 lives to see GAME OVER. W/S picks <b>CONTINUE</b> (3 lives again, respawn at the last checkpoint) or <b>STAGE SELECT</b>. R retries the whole stage. Stage clear shows STAGE CLEAR with J: stage select and R: play again.</li>
+            <li><b>Options:</b> title <b>OPTIONS</b> or O on stage select. W/S picks Music volume, Sound volume, or Pixel scale; A/D changes it. Changes apply at once and save. A fixed pixel scale is clamped to the largest scale that fits the window.</li>
+            <li><b>Ending &amp; credits:</b> beat the Rift Warden to play the ending slides, then rolling credits, then back to the title. The save file is marked COMPLETE on the save screen and the final card shows GAME COMPLETE. Use the <b>Play ending</b> test button (or <code>__bearGame.previewEnding()</code>) to preview the ending.</li>
+            <li><b>Music (Step 9A):</b> every screen, stage, and boss has its own original track. The files are WAV files in <code>assets/music/</code>; the track list, file names, level and boss mappings, and fade times are in <code>data/music.json</code>. Title (<b>Bearborne - Title Theme</b>), stage select (<b>Stage Select - Choose Your World</b>), game over (<b>Game Over - The Rift Stirs</b>), ending (<b>Ending - Dawn of the Four Bears</b>), and credits (<b>Credits - Bearborne Together</b>) each loop. Each of the 12 stages has its own track in its world's sound (World 1 warm to volcanic, World 2 icy bells and echo, World 3 saw bass and street beat), and the Dunes Dojo test stage has its own. Each boss has its own track. Music loops without a gap, fades between tracks, fades out at stage clear, game over, and the start of the ending, and follows the <b>Music volume</b> option. When the Rift Warden reaches phase 2, an extra layer (faster hats, toms, high arps, and a second lead) joins at the current loop spot without restarting the track.</li>
+            <li><b>How to hear the music:</b> press any key or click once so the browser lets the page play sound. Start a stage from stage select, walk into a boss room with W to hear its boss track, and lose all lives to hear the game over loop. In Options, move <b>Music volume</b> with A/D to hear the change at once. Run <code>bun tools/build-music.js</code> to rebuild every WAV from its score in <code>data/music/</code>; it also checks that all required tracks exist, are unique, and loop without a click.</li>
+            <li><b>Sound effects (Step 9B):</b> 123 original sounds in WAV files in <code>assets/sfx/</code>; the sound list, file names, mix levels, and game mappings are in <code>data/sfx.json</code>. Menus: move, confirm, cancel, save, locked buzz. Movement: jump, land, soft footstep, wall slide tick, wall jump, ladder tick, roll whoosh. Shots: each of the four bears has a different normal shot and a different charged shot; holding J plays a rising charge tone with a cue at level 1 and at full charge (level 2). Shots hitting a wall, an enemy, or a boss weakness have their own sounds. Shields: on, block, power touch, break, off, and ready again, each matched to lightning, ice, fire, or plants. Damage: hurt, lose a life, low health warning, game over, continue. Pickups: health, weapon energy, extra life, and a bright chime for a rainbow gem. Objects: checkpoint, stage gate, every power barrier result (vine grows, leaf platform sprouts, root breaks a wall, water freezes, pipes cool, fire goes out, vines and wood burn, rock melts, brazier and furnace light, frozen switch heats, sludge freezes or is purified), and all Kanu gadgets (generator, spark terminal, metal gate, dark area lights, charged metal platform). Enemies: a tell before each attack family and projectile sounds. Bosses: door closes and opens, entrance roar, READY cue, a tell for each attack, charge and shots, phase change, defeat burst, and a special sound when the Rift Warden enters phase 2. Repeats are limited per sound so fast shots do not stack into noise.</li>
+            <li><b>How to hear the sound effects:</b> press any key or click once so the browser allows sound. In the Dojo test stage, shoot with J, hold J for the charge tone and cues, roll with K, and hold L for the shield; each bear's shot and shield sounds match the power (switch with I in the pause screen). Open <b>Options</b> and change <b>Sound volume</b> with A/D to hear the change at once. Run <code>bun tools/build-sfx.js</code> to rebuild every WAV from its recipe in <code>tools/sfx-recipes.js</code>; it checks that all required sounds exist, are unique, and every barrier, enemy, boss attack, and gadget has a sound.</li>
+          </ol>
+
+          <div class="test-tools" aria-label="Step 7 test tools">
+            <div class="tool-row">
+              <button type="button" id="test-ending">Play ending</button>
+              <button type="button" id="test-beat-w2">Clear World 2 (test)</button>
+              <button type="button" id="test-beat-w3">Clear World 3 (test)</button>
+            </div>
+            <div class="tool-row">
+              <label class="tool-check" for="test-gem-w1"><input type="checkbox" id="test-gem-w1"><span>Gem 1</span></label>
+              <label class="tool-check" for="test-gem-w2"><input type="checkbox" id="test-gem-w2"><span>Gem 2</span></label>
+              <label class="tool-check" for="test-gem-w3"><input type="checkbox" id="test-gem-w3"><span>Gem 3</span></label>
+              <button type="button" id="test-clear-save" class="danger">Erase saves</button>
+            </div>
+            <small>Test tools change the current save file. Play ending previews the ending slides and credits.</small>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Step 6 &amp; 5 route (still works)</h2>
+          <ol class="checklist">
+            <li><b>Switch screen &amp; flags:</b> I pauses and lists KANU, CINDER, LUMI, POSEY with the gem count. Pick with W/S and J. With the <b>Test unlock flag</b> on, all three sisters are playable; off, they show LOCKED. Switching keeps the same spot, health, and shared WE.</li>
+            <li><b>Weapons &amp; shields:</b> every shot costs the shared WE bar; up to 3 live shots; hold J for 2 charge levels; forward, up, and diagonal up. L turns on each copied shield pose. It blocks enemy shots, applies its effect (stun, freeze/slow, burn that never kills, hold), uses 1 hit per touch, breaks at 3 hits, refills in 4 s. Timings are in <code>data/settings.json</code>.</li>
+            <li><b>Boss weakness table:</b> <code>data/weakness-table.json</code> makes Scorch Sphinx weak to Frost Crystal (+1 hit per shot). Enter the boss room with W at the stone door; the name, READY, 9-segment bar, 3 attacks, and defeat sequence still work.</li>
+            <li><b>Reusable barriers:</b> 19 barrier types in <code>data/barriers.json</code> open from matching shots or shields (<code>src/world/barrier-system.js</code>).</li>
+          </ol>
+          <label class="test-toggle" for="test-unlock">
+            <input type="checkbox" id="test-unlock" checked>
+            <span><b>Test unlock flag (Step 6)</b><small>On: all 3 sisters playable in the test level. Off: Cinder, Lumi, and Posey show LOCKED unless a save file has freed them. The boss defeat still unlocks Lumi and saves it.</small></span>
+          </label>
+        </section>
+
+        <section class="card">
+          <h2>Steps 1–4 route (still works)</h2>
+          <ol class="checklist">
+            <li><b>Movement &amp; camera:</b> run, variable jump, drop-through, ladders, wall slide and wall jump, roll under the low gap, moving lifts, section camera, and whole-number pixel scaling (status bar shows the scale).</li>
+            <li><b>Combat &amp; stage:</b> test dummy and its shots, roll tunnel, cyan WE pickup (respawns after 5 s), spikes (25 damage, hurt pose, invincibility), Beacon checkpoint, turret and linked gate, flyer, exit arch.</li>
+            <li><b>Lives:</b> 3 lives at start. A lost life respawns at the last checkpoint with full HP. Losing all lives opens the new GAME OVER menu.</li>
+          </ol>
+        </section>
+
+        <p class="footnote">Kanu starts unlocked. Sisters unlock when their world boss is beaten and stay unlocked in the save file. Character sprites, animations, and shield poses come from Creating a Magical Bear Family. Music tracks are original Bearborne compositions rendered to WAV files for Step 9A (no copied or third-party music). Sound effects are original Bearborne synthesized WAV files for Step 9B (no copied or third-party sounds). Saves use this browser's local storage.</p>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

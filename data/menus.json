@@ -1,0 +1,164 @@
+{
+  "description": "Text for the Step 7 menus: title, intro, stage select, save files, options, game over, stage clear, ending, and credits. All text is uppercase ASCII so the pixel font can draw it.",
+  "title": {
+    "name": "BEARBORNE",
+    "subtitle": "LIGHTNING QUEST",
+    "tagline": "A 16-BIT BEAR ACTION PLATFORMER",
+    "items": {
+      "continue": "CONTINUE",
+      "new": "NEW GAME",
+      "files": "LOAD FILE",
+      "options": "OPTIONS"
+    },
+    "disabledNote": {
+      "continue": "NO SAVE FILE - START A NEW GAME",
+      "files": "NO SAVE FILE TO LOAD"
+    },
+    "footer": "W/S SELECT   J / SPACE CONFIRM",
+    "version": "STEP 9B - SOUND EFFECTS"
+  },
+  "intro": {
+    "skipHint": "J / SPACE: NEXT   K: SKIP",
+    "slides": [
+      {
+        "heading": "THE SISTERS ARE SEALED",
+        "art": "sisters",
+        "lines": [
+          "THREE SISTER BEARS - LUMI, CINDER, AND POSEY -",
+          "ARE TRAPPED IN THEIR OWN WORLDS.",
+          "EACH WORLD HAS TURNED AGAINST ITS BEAR."
+        ]
+      },
+      {
+        "heading": "KANU TAKES THE CALL",
+        "art": "kanu",
+        "lines": [
+          "KANU, THE LIGHTNING BEAR, SETS OUT TO FREE THEM.",
+          "BEAT THE BOSS AT THE END OF EACH WORLD",
+          "TO FREE ITS SISTER AND GAIN HER POWER."
+        ]
+      },
+      {
+        "heading": "GEMS AND THE FINAL BOSS",
+        "art": "gems",
+        "lines": [
+          "EACH WORLD HIDES ONE RAINBOW GEM.",
+          "FREE ALL THREE SISTERS TO OPEN THE FINAL PATH.",
+          "ALL THREE GEMS MAKE THE FINAL BOSS EASIER."
+        ]
+      }
+    ]
+  },
+  "select": {
+    "heading": "STAGE SELECT",
+    "sistersLabel": "SISTERS",
+    "gemsLabel": "GEMS",
+    "cleared": "CLEARED",
+    "open": "OPEN - PLAY TEST STAGE",
+    "finalLocked": "LOCKED - FREE ALL 3 SISTERS",
+    "finalOpen": "OPEN - ALL SISTERS FREE",
+    "footer": "WASD MOVE  J OPEN  I SAVE FILES  O OPTIONS  K TITLE",
+    "fileLabel": "FILE",
+    "worldsCleared": "WORLDS CLEARED"
+  },
+  "files": {
+    "loadHeading": "LOAD FILE",
+    "saveHeading": "SAVE FILES",
+    "newHeading": "NEW GAME - CHOOSE FILE",
+    "newSub": "PICK A FILE FOR YOUR NEW ADVENTURE",
+    "loadSub": "PICK A FILE TO LOAD",
+    "saveSub": "PICK A FILE TO SAVE YOUR PROGRESS",
+    "empty": "EMPTY",
+    "emptyHint": "EMPTY FILE - PRESS J TO START HERE",
+    "gems": "GEMS",
+    "worlds": "WORLDS",
+    "footer": "W/S FILE   J CONFIRM   K BACK",
+    "overwrite": "PRESS J AGAIN TO OVERWRITE FILE",
+    "saved": "SAVED TO FILE",
+    "loaded": "LOADED FILE",
+    "current": "CURRENT",
+    "noFile": "THIS FILE IS EMPTY"
+  },
+  "options": {
+    "heading": "OPTIONS",
+    "rows": {
+      "music": "MUSIC VOLUME",
+      "sfx": "SOUND VOLUME",
+      "scale": "PIXEL SCALE"
+    },
+    "scaleAuto": "AUTO",
+    "scaleNote": "AUTO FITS THE WINDOW WITH WHOLE-PIXEL SCALING",
+    "footer": "W/S ROW   A/D CHANGE   K BACK",
+    "savedNote": "CHANGES SAVE AUTOMATICALLY"
+  },
+  "gameover": {
+    "title": "GAME OVER",
+    "subtitle": "OUT OF LIVES",
+    "items": ["CONTINUE", "STAGE SELECT"],
+    "continueNote": "CONTINUE: 3 LIVES AT THE LAST CHECKPOINT",
+    "footer": "W/S SELECT   J CONFIRM   R RETRY STAGE"
+  },
+  "clear": {
+    "title": "STAGE CLEAR",
+    "saved": "LEVEL CLEARED - PROGRESS SAVED",
+    "footer": "J: STAGE SELECT   R: PLAY AGAIN"
+  },
+  "ending": {
+    "heading": "ENDING",
+    "hint": "J / SPACE: NEXT   K: SKIP",
+    "slides": [
+      {
+        "heading": "THE RIFT CLOSES",
+        "art": "heroes",
+        "lines": [
+          "THE RIFT WARDEN FALLS.",
+          "THE THREE WORLDS FALL QUIET AT LAST."
+        ]
+      },
+      {
+        "heading": "THE SISTERS ARE FREE",
+        "art": "sisters",
+        "lines": [
+          "LUMI, CINDER, AND POSEY STAND TOGETHER AGAIN.",
+          "THEIR POWERS LIGHT THE ROAD HOME."
+        ]
+      },
+      {
+        "heading": "THE RAINBOW GEMS SHINE",
+        "art": "gems",
+        "lines": [
+          "EVERY WORLD IS AT PEACE.",
+          "KANU AND HIS SISTERS WATCH THE DAWN.",
+          "THANK YOU FOR PLAYING."
+        ]
+      }
+    ]
+  },
+  "credits": {
+    "heading": "CREDITS",
+    "hint": "J: FAST FORWARD   K: FINISH",
+    "lines": [
+      { "style": "title", "text": "BEARBORNE" },
+      { "style": "line", "text": "LIGHTNING QUEST" },
+      { "style": "gap", "text": "" },
+      { "style": "head", "text": "GAME DESIGN AND CODE" },
+      { "style": "line", "text": "THE BEARBORNE PROJECT" },
+      { "style": "gap", "text": "" },
+      { "style": "head", "text": "CHARACTER SPRITES AND ANIMATIONS" },
+      { "style": "line", "text": "CREATING A MAGICAL BEAR FAMILY" },
+      { "style": "line", "text": "KANU - CINDER - LUMI - POSEY" },
+      { "style": "gap", "text": "" },
+      { "style": "head", "text": "POWER WEAPONS AND SHIELDS" },
+      { "style": "line", "text": "SPARK SHOT - FROST CRYSTAL" },
+      { "style": "line", "text": "EMBER BURST - SEED BURST" },
+      { "style": "gap", "text": "" },
+      { "style": "head", "text": "MUSIC AND SOUND" },
+      { "style": "line", "text": "ORIGINAL PLACEHOLDER CHIPTUNE" },
+      { "style": "gap", "text": "" },
+      { "style": "head", "text": "SPECIAL THANKS" },
+      { "style": "line", "text": "EVERY PLAYER WHO TESTED EACH STEP" },
+      { "style": "gap", "text": "" },
+      { "style": "title", "text": "THANK YOU" }
+    ]
+  }
+}

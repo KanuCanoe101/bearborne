@@ -1,0 +1,1445 @@
+{
+  "description": "Step 9B sound effect list. Every sound id plays a WAV file in assets/sfx/ (22 kHz 16-bit mono, built by tools/build-sfx.js from tools/sfx-recipes.js). Character shot, shield, switch, and locked sounds are mapped per character in data/characters.json. soundMaster and soundVolume (Options) set the mix in data/settings.json.",
+  "format": "wav-pcm16-mono-22050",
+  "throttleSeconds": 0.04,
+  "maxVoices": 4,
+  "voiceCap": 20,
+  "powerSuffix": {
+    "lightning": "Lightning",
+    "ice": "Ice",
+    "fire": "Fire",
+    "plant": "Plant"
+  },
+  "defaultEnemyTell": "enemyTellShot",
+  "defaultEnemyShot": "enemyShot",
+  "enemyTells": {
+    "enemyTellCharge": [
+      "patrol",
+      "sand-hopper",
+      "dune-crawler",
+      "sun-beetle",
+      "penguin-sledder",
+      "snow-roller",
+      "roller-drum",
+      "sewer-rat",
+      "pipe-snake",
+      "sludge-blob"
+    ],
+    "enemyTellDive": [
+      "flyer",
+      "vulture-drone",
+      "snow-owl",
+      "frozen-bat",
+      "scrap-pigeon",
+      "cinder-moth"
+    ],
+    "enemyTellShot": [
+      "turret",
+      "cactoid-turret",
+      "sandstone-sentry",
+      "tar-pot",
+      "mirage-wisp",
+      "dust-devil",
+      "ice-crab",
+      "icicle-dropper",
+      "snowman-turret",
+      "frozen-sentinel",
+      "chill-wisp",
+      "hail-cloud",
+      "trash-can-bot",
+      "traffic-light-turret",
+      "neon-sign",
+      "steam-valve",
+      "patrol-drone"
+    ]
+  },
+  "enemyShotFamilies": {
+    "enemyShotIce": [
+      "snow-roller",
+      "penguin-sledder",
+      "ice-crab",
+      "icicle-dropper",
+      "snowman-turret",
+      "frozen-sentinel",
+      "snow-owl",
+      "frozen-bat",
+      "chill-wisp",
+      "hail-cloud"
+    ],
+    "enemyShotFire": [
+      "cinder-moth",
+      "dust-devil",
+      "tar-pot",
+      "pipe-snake",
+      "steam-valve",
+      "scrap-pigeon",
+      "neon-sign",
+      "traffic-light-turret",
+      "sludge-blob",
+      "trash-can-bot"
+    ]
+  },
+  "bossTells": {
+    "charge": "bossTellCharge",
+    "spread": "bossTellSpread",
+    "ground-hazard": "bossTellHazard",
+    "icicles": "bossTellIcicles",
+    "freeze-breath": "bossTellBreath",
+    "sludge-wave": "bossTellSludge",
+    "saw": "bossTellSaw",
+    "sand-gust": "bossTellGust"
+  },
+  "gadgetSounds": {
+    "generator": "generator",
+    "spark-terminal": "terminal",
+    "metal-gate": "metalGate",
+    "dark-area": "lightsOn",
+    "charged-metal-platform": "metalPlatform"
+  },
+  "chargeTone": {
+    "lightning": {
+      "wave": "sawtooth",
+      "f0": 170,
+      "f1": 560,
+      "dur": 0.85,
+      "volume": 0.3
+    },
+    "ice": {
+      "wave": "triangle",
+      "f0": 230,
+      "f1": 640,
+      "dur": 0.85,
+      "volume": 0.36
+    },
+    "fire": {
+      "wave": "sawtooth",
+      "f0": 130,
+      "f1": 440,
+      "dur": 0.85,
+      "volume": 0.3
+    },
+    "plant": {
+      "wave": "triangle",
+      "f0": 150,
+      "f1": 520,
+      "dur": 0.85,
+      "volume": 0.38
+    }
+  },
+  "barrierSounds": {
+    "water": {
+      "ice": "freezeWater"
+    },
+    "hot-pipes": {
+      "ice": "coolPipes"
+    },
+    "fires": {
+      "ice": "extinguish"
+    },
+    "hot-room": {
+      "ice": "coolRoom"
+    },
+    "toxic-sludge": {
+      "ice": "freezeSludge",
+      "fire": "burnSludge",
+      "plant": "purifySludge"
+    },
+    "vines": {
+      "fire": "burnVines"
+    },
+    "wood-barrier": {
+      "fire": "burnWood"
+    },
+    "cracked-rock": {
+      "fire": "meltRock",
+      "plant": "rootBreak"
+    },
+    "glass": {
+      "fire": "meltGlass"
+    },
+    "brazier": {
+      "fire": "lightFire"
+    },
+    "frozen-switch": {
+      "fire": "heatSwitch"
+    },
+    "scrap-pile": {
+      "fire": "burnScrap"
+    },
+    "waste-barrier": {
+      "fire": "burnWaste"
+    },
+    "furnace": {
+      "fire": "lightFurnace"
+    },
+    "climb-vines": {
+      "plant": "growVines"
+    },
+    "leaf-platform": {
+      "plant": "sproutLeaf"
+    },
+    "weak-wall": {
+      "plant": "rootBreak"
+    },
+    "cracked-stone": {
+      "plant": "rootBreak"
+    },
+    "cracked-ice": {
+      "plant": "rootBreak",
+      "fire": "meltIce"
+    },
+    "ice-wall": {
+      "ice": "shatterIce"
+    },
+    "frost-vines": {
+      "plant": "growVines"
+    },
+    "chem-seal": {
+      "fire": "meltSeal",
+      "ice": "freezeSeal"
+    },
+    "chem-tank": {
+      "fire": "meltSeal",
+      "ice": "freezeSeal"
+    },
+    "sludge-block": {
+      "plant": "purifySludge"
+    }
+  },
+  "sounds": {
+    "jump": {
+      "name": "Jump",
+      "file": "assets/sfx/jump.wav",
+      "category": "movement",
+      "volume": 0.6,
+      "throttle": 0.08,
+      "seconds": 0.114,
+      "rms": 0.437,
+      "bytes": 5072
+    },
+    "land": {
+      "name": "Land",
+      "file": "assets/sfx/land.wav",
+      "category": "movement",
+      "volume": 0.5,
+      "throttle": 0.08,
+      "seconds": 0.064,
+      "rms": 0.558,
+      "bytes": 2868
+    },
+    "footstep": {
+      "name": "Footstep (soft)",
+      "file": "assets/sfx/footstep.wav",
+      "category": "movement",
+      "volume": 0.3,
+      "throttle": 0.26,
+      "seconds": 0.039,
+      "rms": 0.276,
+      "bytes": 1764
+    },
+    "wallSlide": {
+      "name": "Wall Slide Tick (soft)",
+      "file": "assets/sfx/wallSlide.wav",
+      "category": "movement",
+      "volume": 0.32,
+      "throttle": 0.3,
+      "seconds": 0.094,
+      "rms": 0.262,
+      "bytes": 4190
+    },
+    "wallJump": {
+      "name": "Wall Jump",
+      "file": "assets/sfx/wallJump.wav",
+      "category": "movement",
+      "volume": 0.6,
+      "throttle": 0.1,
+      "seconds": 0.094,
+      "rms": 0.347,
+      "bytes": 4190
+    },
+    "ladder": {
+      "name": "Ladder Climb Tick",
+      "file": "assets/sfx/ladder.wav",
+      "category": "movement",
+      "volume": 0.32,
+      "throttle": 0.2,
+      "seconds": 0.039,
+      "rms": 0.415,
+      "bytes": 1764
+    },
+    "roll": {
+      "name": "Roll Whoosh",
+      "file": "assets/sfx/roll.wav",
+      "category": "movement",
+      "volume": 0.5,
+      "throttle": 0.15,
+      "seconds": 0.244,
+      "rms": 0.214,
+      "bytes": 10806
+    },
+    "shootLightning": {
+      "name": "Kanu - Spark Shot",
+      "file": "assets/sfx/shootLightning.wav",
+      "category": "shots",
+      "volume": 0.55,
+      "throttle": 0.05,
+      "seconds": 0.089,
+      "rms": 0.337,
+      "bytes": 3970
+    },
+    "chargeLightning": {
+      "name": "Kanu - Charged Lightning Arc",
+      "file": "assets/sfx/chargeLightning.wav",
+      "category": "shots",
+      "volume": 0.75,
+      "throttle": 0.08,
+      "seconds": 0.364,
+      "rms": 0.259,
+      "bytes": 16098
+    },
+    "shootIce": {
+      "name": "Lumi - Frost Crystal",
+      "file": "assets/sfx/shootIce.wav",
+      "category": "shots",
+      "volume": 0.55,
+      "throttle": 0.05,
+      "seconds": 0.104,
+      "rms": 0.393,
+      "bytes": 4632
+    },
+    "chargeIce": {
+      "name": "Lumi - Charged Large Crystal",
+      "file": "assets/sfx/chargeIce.wav",
+      "category": "shots",
+      "volume": 0.75,
+      "throttle": 0.08,
+      "seconds": 0.334,
+      "rms": 0.275,
+      "bytes": 14774
+    },
+    "shootFire": {
+      "name": "Cinder - Ember Burst",
+      "file": "assets/sfx/shootFire.wav",
+      "category": "shots",
+      "volume": 0.55,
+      "throttle": 0.05,
+      "seconds": 0.094,
+      "rms": 0.277,
+      "bytes": 4190
+    },
+    "chargeFire": {
+      "name": "Cinder - Charged Fire Burst",
+      "file": "assets/sfx/chargeFire.wav",
+      "category": "shots",
+      "volume": 0.75,
+      "throttle": 0.08,
+      "seconds": 0.404,
+      "rms": 0.309,
+      "bytes": 17862
+    },
+    "shootPlant": {
+      "name": "Posey - Seed Burst",
+      "file": "assets/sfx/shootPlant.wav",
+      "category": "shots",
+      "volume": 0.55,
+      "throttle": 0.05,
+      "seconds": 0.094,
+      "rms": 0.324,
+      "bytes": 4190
+    },
+    "chargePlant": {
+      "name": "Posey - Charged Root Ball",
+      "file": "assets/sfx/chargePlant.wav",
+      "category": "shots",
+      "volume": 0.75,
+      "throttle": 0.08,
+      "seconds": 0.364,
+      "rms": 0.24,
+      "bytes": 16098
+    },
+    "chargeCue1": {
+      "name": "Charge Cue Level 1",
+      "file": "assets/sfx/chargeCue1.wav",
+      "category": "shots",
+      "volume": 0.6,
+      "throttle": 0.05,
+      "seconds": 0.084,
+      "rms": 0.488,
+      "bytes": 3750
+    },
+    "chargeCue2": {
+      "name": "Charge Cue Full (Level 2)",
+      "file": "assets/sfx/chargeCue2.wav",
+      "category": "shots",
+      "volume": 0.7,
+      "throttle": 0.05,
+      "seconds": 0.254,
+      "rms": 0.462,
+      "bytes": 11246
+    },
+    "shotHit": {
+      "name": "Shot Hits Target",
+      "file": "assets/sfx/shotHit.wav",
+      "category": "impacts",
+      "volume": 0.5,
+      "throttle": 0.04,
+      "seconds": 0.054,
+      "rms": 0.389,
+      "bytes": 2426
+    },
+    "weakHit": {
+      "name": "Boss Weakness Hit",
+      "file": "assets/sfx/weakHit.wav",
+      "category": "impacts",
+      "volume": 0.8,
+      "throttle": 0.06,
+      "seconds": 0.234,
+      "rms": 0.297,
+      "bytes": 10364
+    },
+    "shotWallLightning": {
+      "name": "Lightning Shot Hits Wall",
+      "file": "assets/sfx/shotWallLightning.wav",
+      "category": "impacts",
+      "volume": 0.4,
+      "throttle": 0.05,
+      "seconds": 0.064,
+      "rms": 0.304,
+      "bytes": 2868
+    },
+    "shotWallIce": {
+      "name": "Ice Shot Hits Wall",
+      "file": "assets/sfx/shotWallIce.wav",
+      "category": "impacts",
+      "volume": 0.4,
+      "throttle": 0.05,
+      "seconds": 0.074,
+      "rms": 0.309,
+      "bytes": 3308
+    },
+    "shotWallFire": {
+      "name": "Fire Shot Hits Wall",
+      "file": "assets/sfx/shotWallFire.wav",
+      "category": "impacts",
+      "volume": 0.4,
+      "throttle": 0.05,
+      "seconds": 0.089,
+      "rms": 0.234,
+      "bytes": 3970
+    },
+    "shotWallPlant": {
+      "name": "Plant Shot Hits Wall",
+      "file": "assets/sfx/shotWallPlant.wav",
+      "category": "impacts",
+      "volume": 0.4,
+      "throttle": 0.05,
+      "seconds": 0.064,
+      "rms": 0.257,
+      "bytes": 2868
+    },
+    "enemyHit": {
+      "name": "Enemy Hit Flash",
+      "file": "assets/sfx/enemyHit.wav",
+      "category": "impacts",
+      "volume": 0.5,
+      "throttle": 0.04,
+      "seconds": 0.049,
+      "rms": 0.396,
+      "bytes": 2206
+    },
+    "enemyDefeat": {
+      "name": "Enemy Defeat",
+      "file": "assets/sfx/enemyDefeat.wav",
+      "category": "impacts",
+      "volume": 0.65,
+      "throttle": 0.05,
+      "seconds": 0.164,
+      "rms": 0.253,
+      "bytes": 7278
+    },
+    "bossHit": {
+      "name": "Boss Takes Damage",
+      "file": "assets/sfx/bossHit.wav",
+      "category": "impacts",
+      "volume": 0.65,
+      "throttle": 0.05,
+      "seconds": 0.079,
+      "rms": 0.43,
+      "bytes": 3528
+    },
+    "enemyTellCharge": {
+      "name": "Enemy Tell - Leap or Charge",
+      "file": "assets/sfx/enemyTellCharge.wav",
+      "category": "enemy",
+      "volume": 0.5,
+      "throttle": 0.15,
+      "seconds": 0.144,
+      "rms": 0.67,
+      "bytes": 6396
+    },
+    "enemyTellDive": {
+      "name": "Enemy Tell - Dive or Swoop",
+      "file": "assets/sfx/enemyTellDive.wav",
+      "category": "enemy",
+      "volume": 0.5,
+      "throttle": 0.15,
+      "seconds": 0.184,
+      "rms": 0.421,
+      "bytes": 8160
+    },
+    "enemyTellShot": {
+      "name": "Enemy Tell - Ranged Attack",
+      "file": "assets/sfx/enemyTellShot.wav",
+      "category": "enemy",
+      "volume": 0.45,
+      "throttle": 0.15,
+      "seconds": 0.124,
+      "rms": 0.52,
+      "bytes": 5514
+    },
+    "enemyShot": {
+      "name": "Enemy Projectile",
+      "file": "assets/sfx/enemyShot.wav",
+      "category": "enemy",
+      "volume": 0.42,
+      "throttle": 0.06,
+      "seconds": 0.094,
+      "rms": 0.413,
+      "bytes": 4190
+    },
+    "enemyShotIce": {
+      "name": "Enemy Projectile - Ice",
+      "file": "assets/sfx/enemyShotIce.wav",
+      "category": "enemy",
+      "volume": 0.42,
+      "throttle": 0.06,
+      "seconds": 0.114,
+      "rms": 0.304,
+      "bytes": 5072
+    },
+    "enemyShotFire": {
+      "name": "Enemy Projectile - Fire or Steam",
+      "file": "assets/sfx/enemyShotFire.wav",
+      "category": "enemy",
+      "volume": 0.42,
+      "throttle": 0.06,
+      "seconds": 0.114,
+      "rms": 0.273,
+      "bytes": 5072
+    },
+    "shieldOnLightning": {
+      "name": "Kanu Shield On",
+      "file": "assets/sfx/shieldOnLightning.wav",
+      "category": "shield",
+      "volume": 0.6,
+      "throttle": 0.1,
+      "seconds": 0.134,
+      "rms": 0.405,
+      "bytes": 5954
+    },
+    "shieldBlockLightning": {
+      "name": "Kanu Shield Blocks Shot",
+      "file": "assets/sfx/shieldBlockLightning.wav",
+      "category": "shield",
+      "volume": 0.55,
+      "throttle": 0.05,
+      "seconds": 0.069,
+      "rms": 0.327,
+      "bytes": 3088
+    },
+    "shieldTouchLightning": {
+      "name": "Kanu Shield Stuns Enemy",
+      "file": "assets/sfx/shieldTouchLightning.wav",
+      "category": "shield",
+      "volume": 0.6,
+      "throttle": 0.1,
+      "seconds": 0.174,
+      "rms": 0.303,
+      "bytes": 7718
+    },
+    "shieldBreakLightning": {
+      "name": "Kanu Shield Breaks",
+      "file": "assets/sfx/shieldBreakLightning.wav",
+      "category": "shield",
+      "volume": 0.7,
+      "throttle": 0.1,
+      "seconds": 0.244,
+      "rms": 0.274,
+      "bytes": 10806
+    },
+    "shieldOnIce": {
+      "name": "Lumi Shield On",
+      "file": "assets/sfx/shieldOnIce.wav",
+      "category": "shield",
+      "volume": 0.6,
+      "throttle": 0.1,
+      "seconds": 0.154,
+      "rms": 0.38,
+      "bytes": 6836
+    },
+    "shieldBlockIce": {
+      "name": "Lumi Shield Blocks Shot",
+      "file": "assets/sfx/shieldBlockIce.wav",
+      "category": "shield",
+      "volume": 0.55,
+      "throttle": 0.05,
+      "seconds": 0.084,
+      "rms": 0.325,
+      "bytes": 3750
+    },
+    "shieldTouchIce": {
+      "name": "Lumi Shield Freezes or Slows",
+      "file": "assets/sfx/shieldTouchIce.wav",
+      "category": "shield",
+      "volume": 0.6,
+      "throttle": 0.1,
+      "seconds": 0.214,
+      "rms": 0.273,
+      "bytes": 9482
+    },
+    "shieldBreakIce": {
+      "name": "Lumi Shield Breaks",
+      "file": "assets/sfx/shieldBreakIce.wav",
+      "category": "shield",
+      "volume": 0.7,
+      "throttle": 0.1,
+      "seconds": 0.244,
+      "rms": 0.266,
+      "bytes": 10806
+    },
+    "shieldOnFire": {
+      "name": "Cinder Shield On",
+      "file": "assets/sfx/shieldOnFire.wav",
+      "category": "shield",
+      "volume": 0.6,
+      "throttle": 0.1,
+      "seconds": 0.144,
+      "rms": 0.322,
+      "bytes": 6396
+    },
+    "shieldBlockFire": {
+      "name": "Cinder Shield Blocks Shot",
+      "file": "assets/sfx/shieldBlockFire.wav",
+      "category": "shield",
+      "volume": 0.55,
+      "throttle": 0.05,
+      "seconds": 0.094,
+      "rms": 0.24,
+      "bytes": 4190
+    },
+    "shieldTouchFire": {
+      "name": "Cinder Shield Burns Enemy",
+      "file": "assets/sfx/shieldTouchFire.wav",
+      "category": "shield",
+      "volume": 0.6,
+      "throttle": 0.1,
+      "seconds": 0.184,
+      "rms": 0.224,
+      "bytes": 8160
+    },
+    "shieldBreakFire": {
+      "name": "Cinder Shield Breaks",
+      "file": "assets/sfx/shieldBreakFire.wav",
+      "category": "shield",
+      "volume": 0.7,
+      "throttle": 0.1,
+      "seconds": 0.244,
+      "rms": 0.251,
+      "bytes": 10806
+    },
+    "shieldOnPlant": {
+      "name": "Posey Shield On",
+      "file": "assets/sfx/shieldOnPlant.wav",
+      "category": "shield",
+      "volume": 0.6,
+      "throttle": 0.1,
+      "seconds": 0.154,
+      "rms": 0.375,
+      "bytes": 6836
+    },
+    "shieldBlockPlant": {
+      "name": "Posey Shield Blocks Shot",
+      "file": "assets/sfx/shieldBlockPlant.wav",
+      "category": "shield",
+      "volume": 0.55,
+      "throttle": 0.05,
+      "seconds": 0.074,
+      "rms": 0.245,
+      "bytes": 3308
+    },
+    "shieldTouchPlant": {
+      "name": "Posey Shield Holds Enemy",
+      "file": "assets/sfx/shieldTouchPlant.wav",
+      "category": "shield",
+      "volume": 0.6,
+      "throttle": 0.1,
+      "seconds": 0.144,
+      "rms": 0.291,
+      "bytes": 6396
+    },
+    "shieldBreakPlant": {
+      "name": "Posey Shield Breaks",
+      "file": "assets/sfx/shieldBreakPlant.wav",
+      "category": "shield",
+      "volume": 0.7,
+      "throttle": 0.1,
+      "seconds": 0.244,
+      "rms": 0.258,
+      "bytes": 10806
+    },
+    "shieldOff": {
+      "name": "Shield Turns Off",
+      "file": "assets/sfx/shieldOff.wav",
+      "category": "shield",
+      "volume": 0.45,
+      "throttle": 0.1,
+      "seconds": 0.134,
+      "rms": 0.324,
+      "bytes": 5954
+    },
+    "shieldReady": {
+      "name": "Shield Ready Again",
+      "file": "assets/sfx/shieldReady.wav",
+      "category": "shield",
+      "volume": 0.55,
+      "throttle": 0.12,
+      "seconds": 0.194,
+      "rms": 0.397,
+      "bytes": 8600
+    },
+    "switchKanu": {
+      "name": "Switch to Kanu",
+      "file": "assets/sfx/switchKanu.wav",
+      "category": "characters",
+      "volume": 0.6,
+      "throttle": 0.1,
+      "seconds": 0.094,
+      "rms": 0.278,
+      "bytes": 4190
+    },
+    "switchCinder": {
+      "name": "Switch to Cinder",
+      "file": "assets/sfx/switchCinder.wav",
+      "category": "characters",
+      "volume": 0.6,
+      "throttle": 0.1,
+      "seconds": 0.094,
+      "rms": 0.328,
+      "bytes": 4190
+    },
+    "switchLumi": {
+      "name": "Switch to Lumi",
+      "file": "assets/sfx/switchLumi.wav",
+      "category": "characters",
+      "volume": 0.6,
+      "throttle": 0.1,
+      "seconds": 0.094,
+      "rms": 0.338,
+      "bytes": 4190
+    },
+    "switchPosey": {
+      "name": "Switch to Posey",
+      "file": "assets/sfx/switchPosey.wav",
+      "category": "characters",
+      "volume": 0.6,
+      "throttle": 0.1,
+      "seconds": 0.094,
+      "rms": 0.316,
+      "bytes": 4190
+    },
+    "locked": {
+      "name": "Locked Buzz",
+      "file": "assets/sfx/locked.wav",
+      "category": "characters",
+      "volume": 0.55,
+      "throttle": 0.15,
+      "seconds": 0.224,
+      "rms": 0.603,
+      "bytes": 9924
+    },
+    "hurt": {
+      "name": "Player Takes Damage",
+      "file": "assets/sfx/hurt.wav",
+      "category": "damage",
+      "volume": 0.8,
+      "throttle": 0.08,
+      "seconds": 0.194,
+      "rms": 0.27,
+      "bytes": 8600
+    },
+    "loseLife": {
+      "name": "Player Loses a Life",
+      "file": "assets/sfx/loseLife.wav",
+      "category": "damage",
+      "volume": 0.8,
+      "throttle": 0.2,
+      "seconds": 0.404,
+      "rms": 0.282,
+      "bytes": 17862
+    },
+    "lowHealth": {
+      "name": "Low Health Warning",
+      "file": "assets/sfx/lowHealth.wav",
+      "category": "damage",
+      "volume": 0.45,
+      "throttle": 0.6,
+      "seconds": 0.169,
+      "rms": 0.562,
+      "bytes": 7498
+    },
+    "gameOver": {
+      "name": "Game Over Start",
+      "file": "assets/sfx/gameOver.wav",
+      "category": "damage",
+      "volume": 0.85,
+      "throttle": 0.5,
+      "maxVoices": 1,
+      "seconds": 0.604,
+      "rms": 0.285,
+      "bytes": 26682
+    },
+    "continue": {
+      "name": "Continue Confirm",
+      "file": "assets/sfx/continue.wav",
+      "category": "damage",
+      "volume": 0.65,
+      "throttle": 0.2,
+      "seconds": 0.294,
+      "rms": 0.321,
+      "bytes": 13010
+    },
+    "pickupHealth": {
+      "name": "Health Pickup",
+      "file": "assets/sfx/pickupHealth.wav",
+      "category": "pickups",
+      "volume": 0.65,
+      "throttle": 0.08,
+      "seconds": 0.214,
+      "rms": 0.296,
+      "bytes": 9482
+    },
+    "pickupWeapon": {
+      "name": "Weapon Energy Pickup",
+      "file": "assets/sfx/pickupWeapon.wav",
+      "category": "pickups",
+      "volume": 0.6,
+      "throttle": 0.08,
+      "seconds": 0.184,
+      "rms": 0.333,
+      "bytes": 8160
+    },
+    "pickupLife": {
+      "name": "Extra Life Pickup",
+      "file": "assets/sfx/pickupLife.wav",
+      "category": "pickups",
+      "volume": 0.8,
+      "throttle": 0.1,
+      "seconds": 0.364,
+      "rms": 0.303,
+      "bytes": 16098
+    },
+    "gem": {
+      "name": "Rainbow Gem Collected",
+      "file": "assets/sfx/gem.wav",
+      "category": "pickups",
+      "volume": 0.85,
+      "throttle": 0.1,
+      "seconds": 0.324,
+      "rms": 0.314,
+      "bytes": 14334
+    },
+    "gemCount": {
+      "name": "Gem Count Shown",
+      "file": "assets/sfx/gemCount.wav",
+      "category": "pickups",
+      "volume": 0.5,
+      "throttle": 0.3,
+      "seconds": 0.234,
+      "rms": 0.298,
+      "bytes": 10364
+    },
+    "menuMove": {
+      "name": "Menu Cursor Move",
+      "file": "assets/sfx/menuMove.wav",
+      "category": "menus",
+      "volume": 0.5,
+      "throttle": 0.035,
+      "seconds": 0.036,
+      "rms": 0.46,
+      "bytes": 1632
+    },
+    "menuConfirm": {
+      "name": "Menu Confirm",
+      "file": "assets/sfx/menuConfirm.wav",
+      "category": "menus",
+      "volume": 0.6,
+      "throttle": 0.06,
+      "seconds": 0.144,
+      "rms": 0.417,
+      "bytes": 6396
+    },
+    "menuCancel": {
+      "name": "Menu Back or Cancel",
+      "file": "assets/sfx/menuCancel.wav",
+      "category": "menus",
+      "volume": 0.55,
+      "throttle": 0.06,
+      "seconds": 0.084,
+      "rms": 0.436,
+      "bytes": 3750
+    },
+    "pause": {
+      "name": "Pause Open",
+      "file": "assets/sfx/pause.wav",
+      "category": "menus",
+      "volume": 0.55,
+      "throttle": 0.1,
+      "seconds": 0.089,
+      "rms": 0.301,
+      "bytes": 3970
+    },
+    "pauseClose": {
+      "name": "Pause Close",
+      "file": "assets/sfx/pauseClose.wav",
+      "category": "menus",
+      "volume": 0.5,
+      "throttle": 0.1,
+      "seconds": 0.089,
+      "rms": 0.313,
+      "bytes": 3970
+    },
+    "save": {
+      "name": "Save Confirm",
+      "file": "assets/sfx/save.wav",
+      "category": "menus",
+      "volume": 0.65,
+      "throttle": 0.15,
+      "seconds": 0.169,
+      "rms": 0.279,
+      "bytes": 7498
+    },
+    "stageClear": {
+      "name": "Stage Clear Shine",
+      "file": "assets/sfx/stageClear.wav",
+      "category": "stage",
+      "volume": 0.7,
+      "throttle": 0.3,
+      "seconds": 0.334,
+      "rms": 0.304,
+      "bytes": 14774
+    },
+    "stageReady": {
+      "name": "Stage READY Start",
+      "file": "assets/sfx/stageReady.wav",
+      "category": "stage",
+      "volume": 0.7,
+      "throttle": 0.3,
+      "seconds": 0.284,
+      "rms": 0.4,
+      "bytes": 12570
+    },
+    "transition": {
+      "name": "Screen Transition",
+      "file": "assets/sfx/transition.wav",
+      "category": "stage",
+      "volume": 0.4,
+      "throttle": 0.1,
+      "seconds": 0.134,
+      "rms": 0.234,
+      "bytes": 5954
+    },
+    "stageIntro": {
+      "name": "Stage Intro Whoosh",
+      "file": "assets/sfx/stageIntro.wav",
+      "category": "stage",
+      "volume": 0.55,
+      "throttle": 0.3,
+      "seconds": 0.324,
+      "rms": 0.253,
+      "bytes": 14334
+    },
+    "checkpoint": {
+      "name": "Checkpoint",
+      "file": "assets/sfx/checkpoint.wav",
+      "category": "stage",
+      "volume": 0.65,
+      "throttle": 0.2,
+      "seconds": 0.284,
+      "rms": 0.325,
+      "bytes": 12570
+    },
+    "gateOpen": {
+      "name": "Stage Gate Opens",
+      "file": "assets/sfx/gateOpen.wav",
+      "category": "stage",
+      "volume": 0.6,
+      "throttle": 0.15,
+      "seconds": 0.224,
+      "rms": 0.299,
+      "bytes": 9924
+    },
+    "freezeWater": {
+      "name": "Water Freezes into Ice Bridge",
+      "file": "assets/sfx/freezeWater.wav",
+      "category": "barriers",
+      "volume": 0.65,
+      "throttle": 0.15,
+      "seconds": 0.304,
+      "rms": 0.222,
+      "bytes": 13452
+    },
+    "coolPipes": {
+      "name": "Hot Pipes Cool Down",
+      "file": "assets/sfx/coolPipes.wav",
+      "category": "barriers",
+      "volume": 0.65,
+      "throttle": 0.15,
+      "seconds": 0.324,
+      "rms": 0.258,
+      "bytes": 14334
+    },
+    "extinguish": {
+      "name": "Fire Goes Out",
+      "file": "assets/sfx/extinguish.wav",
+      "category": "barriers",
+      "volume": 0.65,
+      "throttle": 0.15,
+      "seconds": 0.264,
+      "rms": 0.178,
+      "bytes": 11688
+    },
+    "coolRoom": {
+      "name": "Hot Room Cools",
+      "file": "assets/sfx/coolRoom.wav",
+      "category": "barriers",
+      "volume": 0.65,
+      "throttle": 0.2,
+      "seconds": 0.464,
+      "rms": 0.232,
+      "bytes": 20508
+    },
+    "freezeSludge": {
+      "name": "Toxic Sludge Freezes",
+      "file": "assets/sfx/freezeSludge.wav",
+      "category": "barriers",
+      "volume": 0.65,
+      "throttle": 0.15,
+      "seconds": 0.254,
+      "rms": 0.267,
+      "bytes": 11246
+    },
+    "burnSludge": {
+      "name": "Toxic Sludge Burns Away",
+      "file": "assets/sfx/burnSludge.wav",
+      "category": "barriers",
+      "volume": 0.65,
+      "throttle": 0.15,
+      "seconds": 0.304,
+      "rms": 0.254,
+      "bytes": 13452
+    },
+    "purifySludge": {
+      "name": "Toxic Sludge Purified by Flowers",
+      "file": "assets/sfx/purifySludge.wav",
+      "category": "barriers",
+      "volume": 0.65,
+      "throttle": 0.15,
+      "seconds": 0.384,
+      "rms": 0.277,
+      "bytes": 16980
+    },
+    "burnVines": {
+      "name": "Thorny Vines Burn",
+      "file": "assets/sfx/burnVines.wav",
+      "category": "barriers",
+      "volume": 0.65,
+      "throttle": 0.15,
+      "seconds": 0.274,
+      "rms": 0.209,
+      "bytes": 12128
+    },
+    "burnWood": {
+      "name": "Wooden Barrier Burns",
+      "file": "assets/sfx/burnWood.wav",
+      "category": "barriers",
+      "volume": 0.65,
+      "throttle": 0.15,
+      "seconds": 0.304,
+      "rms": 0.21,
+      "bytes": 13452
+    },
+    "burnScrap": {
+      "name": "Scrap Pile Burns",
+      "file": "assets/sfx/burnScrap.wav",
+      "category": "barriers",
+      "volume": 0.65,
+      "throttle": 0.15,
+      "seconds": 0.224,
+      "rms": 0.264,
+      "bytes": 9924
+    },
+    "burnWaste": {
+      "name": "Waste Barrier Burns",
+      "file": "assets/sfx/burnWaste.wav",
+      "category": "barriers",
+      "volume": 0.65,
+      "throttle": 0.15,
+      "seconds": 0.304,
+      "rms": 0.256,
+      "bytes": 13452
+    },
+    "meltRock": {
+      "name": "Cracked Rock Melts",
+      "file": "assets/sfx/meltRock.wav",
+      "category": "barriers",
+      "volume": 0.65,
+      "throttle": 0.15,
+      "seconds": 0.404,
+      "rms": 0.249,
+      "bytes": 17862
+    },
+    "meltGlass": {
+      "name": "Cracked Glass Melts",
+      "file": "assets/sfx/meltGlass.wav",
+      "category": "barriers",
+      "volume": 0.65,
+      "throttle": 0.15,
+      "seconds": 0.244,
+      "rms": 0.271,
+      "bytes": 10806
+    },
+    "meltIce": {
+      "name": "Ice Melts",
+      "file": "assets/sfx/meltIce.wav",
+      "category": "barriers",
+      "volume": 0.65,
+      "throttle": 0.15,
+      "seconds": 0.304,
+      "rms": 0.253,
+      "bytes": 13452
+    },
+    "shatterIce": {
+      "name": "Ice Wall Shatters",
+      "file": "assets/sfx/shatterIce.wav",
+      "category": "barriers",
+      "volume": 0.7,
+      "throttle": 0.15,
+      "seconds": 0.294,
+      "rms": 0.256,
+      "bytes": 13010
+    },
+    "rootBreak": {
+      "name": "Root Breaks Weak Wall",
+      "file": "assets/sfx/rootBreak.wav",
+      "category": "barriers",
+      "volume": 0.7,
+      "throttle": 0.15,
+      "seconds": 0.264,
+      "rms": 0.213,
+      "bytes": 11688
+    },
+    "freezeSeal": {
+      "name": "Chemical Seal Freezes",
+      "file": "assets/sfx/freezeSeal.wav",
+      "category": "barriers",
+      "volume": 0.65,
+      "throttle": 0.15,
+      "seconds": 0.254,
+      "rms": 0.296,
+      "bytes": 11246
+    },
+    "meltSeal": {
+      "name": "Chemical Seal Melts",
+      "file": "assets/sfx/meltSeal.wav",
+      "category": "barriers",
+      "volume": 0.65,
+      "throttle": 0.15,
+      "seconds": 0.304,
+      "rms": 0.225,
+      "bytes": 13452
+    },
+    "lightFire": {
+      "name": "Brazier Lights",
+      "file": "assets/sfx/lightFire.wav",
+      "category": "barriers",
+      "volume": 0.65,
+      "throttle": 0.15,
+      "seconds": 0.224,
+      "rms": 0.185,
+      "bytes": 9924
+    },
+    "lightFurnace": {
+      "name": "Furnace Lights",
+      "file": "assets/sfx/lightFurnace.wav",
+      "category": "barriers",
+      "volume": 0.7,
+      "throttle": 0.2,
+      "seconds": 0.364,
+      "rms": 0.255,
+      "bytes": 16098
+    },
+    "heatSwitch": {
+      "name": "Frozen Switch Heats Up",
+      "file": "assets/sfx/heatSwitch.wav",
+      "category": "barriers",
+      "volume": 0.65,
+      "throttle": 0.15,
+      "seconds": 0.284,
+      "rms": 0.265,
+      "bytes": 12570
+    },
+    "growVines": {
+      "name": "Vines Grow",
+      "file": "assets/sfx/growVines.wav",
+      "category": "barriers",
+      "volume": 0.65,
+      "throttle": 0.15,
+      "seconds": 0.324,
+      "rms": 0.246,
+      "bytes": 14334
+    },
+    "sproutLeaf": {
+      "name": "Leaf Platform Sprouts",
+      "file": "assets/sfx/sproutLeaf.wav",
+      "category": "barriers",
+      "volume": 0.65,
+      "throttle": 0.15,
+      "seconds": 0.204,
+      "rms": 0.23,
+      "bytes": 9042
+    },
+    "generator": {
+      "name": "Kanu Generator Starts",
+      "file": "assets/sfx/generator.wav",
+      "category": "gadgets",
+      "volume": 0.65,
+      "throttle": 0.15,
+      "seconds": 0.344,
+      "rms": 0.276,
+      "bytes": 15216
+    },
+    "terminal": {
+      "name": "Kanu Spark Terminal Turns On",
+      "file": "assets/sfx/terminal.wav",
+      "category": "gadgets",
+      "volume": 0.6,
+      "throttle": 0.15,
+      "seconds": 0.224,
+      "rms": 0.322,
+      "bytes": 9924
+    },
+    "metalGate": {
+      "name": "Kanu Metal Gate Opens",
+      "file": "assets/sfx/metalGate.wav",
+      "category": "gadgets",
+      "volume": 0.7,
+      "throttle": 0.15,
+      "seconds": 0.384,
+      "rms": 0.257,
+      "bytes": 16980
+    },
+    "lightsOn": {
+      "name": "Kanu Dark Area Lights Up",
+      "file": "assets/sfx/lightsOn.wav",
+      "category": "gadgets",
+      "volume": 0.65,
+      "throttle": 0.15,
+      "seconds": 0.224,
+      "rms": 0.257,
+      "bytes": 9924
+    },
+    "metalPlatform": {
+      "name": "Kanu Charged Metal Platform Turns On",
+      "file": "assets/sfx/metalPlatform.wav",
+      "category": "gadgets",
+      "volume": 0.6,
+      "throttle": 0.15,
+      "seconds": 0.204,
+      "rms": 0.285,
+      "bytes": 9042
+    },
+    "bossTellCharge": {
+      "name": "Boss Tell - Charge",
+      "file": "assets/sfx/bossTellCharge.wav",
+      "category": "boss",
+      "volume": 0.7,
+      "throttle": 0.1,
+      "seconds": 0.304,
+      "rms": 0.338,
+      "bytes": 13452
+    },
+    "bossTellSpread": {
+      "name": "Boss Tell - Projectile Spread",
+      "file": "assets/sfx/bossTellSpread.wav",
+      "category": "boss",
+      "volume": 0.7,
+      "throttle": 0.1,
+      "seconds": 0.294,
+      "rms": 0.614,
+      "bytes": 13010
+    },
+    "bossTellHazard": {
+      "name": "Boss Tell - Ground Hazard",
+      "file": "assets/sfx/bossTellHazard.wav",
+      "category": "boss",
+      "volume": 0.75,
+      "throttle": 0.1,
+      "seconds": 0.364,
+      "rms": 0.373,
+      "bytes": 16098
+    },
+    "bossTellIcicles": {
+      "name": "Boss Tell - Icicles",
+      "file": "assets/sfx/bossTellIcicles.wav",
+      "category": "boss",
+      "volume": 0.7,
+      "throttle": 0.1,
+      "seconds": 0.204,
+      "rms": 0.301,
+      "bytes": 9042
+    },
+    "bossTellBreath": {
+      "name": "Boss Tell - Freeze Breath",
+      "file": "assets/sfx/bossTellBreath.wav",
+      "category": "boss",
+      "volume": 0.7,
+      "throttle": 0.1,
+      "seconds": 0.384,
+      "rms": 0.225,
+      "bytes": 16980
+    },
+    "bossTellSludge": {
+      "name": "Boss Tell - Sludge Wave",
+      "file": "assets/sfx/bossTellSludge.wav",
+      "category": "boss",
+      "volume": 0.7,
+      "throttle": 0.1,
+      "seconds": 0.304,
+      "rms": 0.317,
+      "bytes": 13452
+    },
+    "bossTellSaw": {
+      "name": "Boss Tell - Saw",
+      "file": "assets/sfx/bossTellSaw.wav",
+      "category": "boss",
+      "volume": 0.7,
+      "throttle": 0.1,
+      "seconds": 0.284,
+      "rms": 0.294,
+      "bytes": 12570
+    },
+    "bossTellGust": {
+      "name": "Boss Tell - Sand Gust",
+      "file": "assets/sfx/bossTellGust.wav",
+      "category": "boss",
+      "volume": 0.7,
+      "throttle": 0.1,
+      "seconds": 0.324,
+      "rms": 0.174,
+      "bytes": 14334
+    },
+    "bossCharge": {
+      "name": "Boss Charge",
+      "file": "assets/sfx/bossCharge.wav",
+      "category": "boss",
+      "volume": 0.7,
+      "throttle": 0.15,
+      "seconds": 0.204,
+      "rms": 0.275,
+      "bytes": 9042
+    },
+    "bossShoot": {
+      "name": "Boss Projectile",
+      "file": "assets/sfx/bossShoot.wav",
+      "category": "boss",
+      "volume": 0.5,
+      "throttle": 0.08,
+      "seconds": 0.124,
+      "rms": 0.37,
+      "bytes": 5514
+    },
+    "bossHazard": {
+      "name": "Boss Ground Hazard",
+      "file": "assets/sfx/bossHazard.wav",
+      "category": "boss",
+      "volume": 0.6,
+      "throttle": 0.1,
+      "seconds": 0.264,
+      "rms": 0.31,
+      "bytes": 11688
+    },
+    "bossDoorClose": {
+      "name": "Boss Room Door Closes",
+      "file": "assets/sfx/bossDoorClose.wav",
+      "category": "boss",
+      "volume": 0.85,
+      "throttle": 0.2,
+      "seconds": 0.304,
+      "rms": 0.317,
+      "bytes": 13452
+    },
+    "bossDoorOpen": {
+      "name": "Boss Room Door Opens",
+      "file": "assets/sfx/bossDoorOpen.wav",
+      "category": "boss",
+      "volume": 0.8,
+      "throttle": 0.2,
+      "seconds": 0.324,
+      "rms": 0.29,
+      "bytes": 14334
+    },
+    "bossRoar": {
+      "name": "Boss Entrance Roar",
+      "file": "assets/sfx/bossRoar.wav",
+      "category": "boss",
+      "volume": 0.95,
+      "throttle": 0.3,
+      "maxVoices": 1,
+      "seconds": 0.564,
+      "rms": 0.306,
+      "bytes": 24918
+    },
+    "bossReady": {
+      "name": "Boss READY Cue",
+      "file": "assets/sfx/bossReady.wav",
+      "category": "boss",
+      "volume": 0.7,
+      "throttle": 0.2,
+      "seconds": 0.344,
+      "rms": 0.391,
+      "bytes": 15216
+    },
+    "bossPhase": {
+      "name": "Boss Phase Change",
+      "file": "assets/sfx/bossPhase.wav",
+      "category": "boss",
+      "volume": 0.85,
+      "throttle": 0.3,
+      "seconds": 0.314,
+      "rms": 0.307,
+      "bytes": 13892
+    },
+    "finalPhase2": {
+      "name": "Final Boss Phase 2 Change",
+      "file": "assets/sfx/finalPhase2.wav",
+      "category": "boss",
+      "volume": 0.95,
+      "throttle": 0.5,
+      "maxVoices": 1,
+      "seconds": 0.624,
+      "rms": 0.271,
+      "bytes": 27564
+    },
+    "bossDefeat": {
+      "name": "Boss Defeat Burst",
+      "file": "assets/sfx/bossDefeat.wav",
+      "category": "boss",
+      "volume": 0.95,
+      "throttle": 0.5,
+      "maxVoices": 1,
+      "seconds": 0.554,
+      "rms": 0.221,
+      "bytes": 24476
+    }
+  }
+}

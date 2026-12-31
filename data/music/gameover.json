@@ -1,0 +1,22 @@
+{
+  "id": "gameover",
+  "bpm": 96,
+  "bars": 4,
+  "stepsPerBeat": 4,
+  "channels": [
+    {
+      "inst": "pulse25", "vol": 0.5,
+      "notes": "D5 - - - - - C5 - D5 - - - A4 - - - | Bb4 - - - - - A4 - Bb4 - - - F4 - - - | G4 - - - - - Bb4 - D5 - - - C5 - - - | E5 - - - - - D5 - C#5 - - - A4 - - -"
+    },
+    {
+      "inst": "pad-saw", "vol": 0.17,
+      "notes": "D3 - - - F3 - - - A3 - - - - - - - | Bb2 - - - D3 - - - F3 - - - - - - - | G2 - - - Bb2 - - - D3 - - - - - - - | A2 - - - C#3 - - - E3 - - - - - - -"
+    },
+    {
+      "inst": "bass-pulse", "vol": 0.7,
+      "notes": "D2 - - - D2 - - - D2 - - - D2 - - - | Bb1 - - - Bb1 - - - Bb1 - - - Bb1 - - - | G1 - - - G1 - - - G1 - - - G1 - - - | A1 - - - A1 - - - A1 - - - A1 - C#2 -"
+    },
+    { "inst": "tomlow", "vol": 0.6, "notes": "x . . . . . x . x . . . . . x ." },
+    { "inst": "crash", "vol": 0.32, "everyBars": 4, "offsetBars": 0, "notes": "X . . . . . . . . . . . . . . ." }
+  ]
+}

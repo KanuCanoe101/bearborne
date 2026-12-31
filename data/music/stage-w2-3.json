@@ -1,0 +1,29 @@
+{
+  "id": "stage-w2-3",
+  "bpm": 126,
+  "bars": 16,
+  "stepsPerBeat": 4,
+  "channels": [
+    {
+      "inst": "pulse25", "vol": 0.46, "echo": { "steps": 2, "feedback": 0.3, "mix": 0.3 },
+      "notes": "F#5 - A5 - C#6 - - - B5 - A5 - F#5 - - - | F#5 - - - C#6 - - - A5 - - - F#5 - - - | D5 - F#5 - A5 - - - D6 - - - A5 - - - | E5 - G#5 - B5 - - - E6 - - - B5 - - - | A5 - - - C#6 - - - F#6 - - - E6 - C#6 - | B5 - - - A5 - - - F#5 - - - C#5 - - - | D5 - F#5 - B5 - - - A5 - - - F#5 - - - | C#5 - - - G#5 - - - B5 - - - C#6 - - - | A5 - - - F#5 - - - D5 - - - F#5 - A5 - | B5 - - - G#5 - - - E5 - - - G#5 - B5 - | C#6 - - - A5 - - - F#5 - - - A5 - C#6 - | F#6 - - - E6 - - - C#6 - - - A5 - - - | D6 - - - A5 - - - F#5 - - - A5 - D6 - | B5 - - - F#5 - - - D5 - - - F#5 - B5 - | C#6 - - - B5 - - - G#5 - - - C#6 - - - | F#5 - - - - - C#5 - F#5 - - - . . . ."
+    },
+    {
+      "inst": "pluck", "vol": 0.18, "echo": { "steps": 2, "feedback": 0.3, "mix": 0.3 },
+      "notes": "F#4 A4 C#5 A4 F#4 A4 C#5 A4 F#4 A4 C#5 A4 F#4 A4 C#5 A4 | F#4 A4 C#5 A4 F#4 A4 C#5 A4 F#4 A4 C#5 A4 F#4 A4 C#5 A4 | D4 F#4 A4 F#4 D4 F#4 A4 F#4 D4 F#4 A4 F#4 D4 F#4 A4 F#4 | E4 G#4 B4 G#4 E4 G#4 B4 G#4 E4 G#4 B4 G#4 E4 G#4 B4 G#4 | F#4 A4 C#5 A4 F#4 A4 C#5 A4 F#4 A4 C#5 A4 F#4 A4 C#5 A4 | F#4 A4 C#5 A4 F#4 A4 C#5 A4 F#4 A4 C#5 A4 F#4 A4 C#5 A4 | B3 D4 F#4 D4 B3 D4 F#4 D4 B3 D4 F#4 D4 B3 D4 F#4 D4 | C#4 F4 G#4 F4 C#4 F4 G#4 F4 C#4 F4 G#4 F4 C#4 F4 G#4 F4 | D4 F#4 A4 F#4 D4 F#4 A4 F#4 D4 F#4 A4 F#4 D4 F#4 A4 F#4 | E4 G#4 B4 G#4 E4 G#4 B4 G#4 E4 G#4 B4 G#4 E4 G#4 B4 G#4 | F#4 A4 C#5 A4 F#4 A4 C#5 A4 F#4 A4 C#5 A4 F#4 A4 C#5 A4 | F#4 A4 C#5 A4 F#4 A4 C#5 A4 F#4 A4 C#5 A4 F#4 A4 C#5 A4 | D4 F#4 A4 F#4 D4 F#4 A4 F#4 D4 F#4 A4 F#4 D4 F#4 A4 F#4 | B3 D4 F#4 D4 B3 D4 F#4 D4 B3 D4 F#4 D4 B3 D4 F#4 D4 | C#4 F4 G#4 F4 C#4 F4 G#4 F4 C#4 F4 G#4 F4 C#4 F4 G#4 F4 | F#4 A4 C#5 A4 F#4 A4 C#5 A4 F#4 A4 C#5 A4 F#4 A4 C#5 A4"
+    },
+    {
+      "inst": "pad", "vol": 0.14,
+      "notes": "F#3 - - - A3 - - - C#4 - - - - - - - | F#3 - - - A3 - - - C#4 - - - - - - - | D3 - - - F#3 - - - A3 - - - - - - - | E3 - - - G#3 - - - B3 - - - - - - - | F#3 - - - A3 - - - C#4 - - - - - - - | F#3 - - - A3 - - - C#4 - - - - - - - | B2 - - - D3 - - - F#3 - - - - - - - | C#3 - - - F3 - - - G#3 - - - - - - - | D3 - - - F#3 - - - A3 - - - - - - - | E3 - - - G#3 - - - B3 - - - - - - - | F#3 - - - A3 - - - C#4 - - - - - - - | F#3 - - - A3 - - - C#4 - - - - - - - | D3 - - - F#3 - - - A3 - - - - - - - | B2 - - - D3 - - - F#3 - - - - - - - | C#3 - - - F3 - - - G#3 - - - - - - - | F#3 - - - A3 - - - C#4 - - - - - - -"
+    },
+    {
+      "inst": "bass-tri", "vol": 0.7,
+      "notes": "F#2 . F#2 F#2 . F#2 C#3 . F#2 . F#2 F#2 . C#3 . . | F#2 . F#2 F#2 . F#2 C#3 . F#2 . F#2 F#2 . C#3 . . | D2 . D2 D2 . D2 A2 . D2 . D2 D2 . A2 . . | E2 . E2 E2 . E2 B2 . E2 . E2 E2 . B2 . . | F#2 . F#2 F#2 . F#2 C#3 . F#2 . F#2 F#2 . C#3 . . | F#2 . F#2 F#2 . F#2 C#3 . F#2 . F#2 F#2 . C#3 . . | B1 . B1 B1 . B1 F#2 . B1 . B1 B1 . F#2 . . | C#2 . C#2 C#2 . C#2 G#2 . C#2 . C#2 C#2 . G#2 . . | D2 . D2 D2 . D2 A2 . D2 . D2 D2 . A2 . . | E2 . E2 E2 . E2 B2 . E2 . E2 E2 . B2 . . | F#2 . F#2 F#2 . F#2 C#3 . F#2 . F#2 F#2 . C#3 . . | F#2 . F#2 F#2 . F#2 C#3 . F#2 . F#2 F#2 . C#3 . . | D2 . D2 D2 . D2 A2 . D2 . D2 D2 . A2 . . | B1 . B1 B1 . B1 F#2 . B1 . B1 B1 . F#2 . . | C#2 . C#2 C#2 . C#2 G#2 . C#2 . C#2 C#2 . G#2 . . | F#2 . F#2 F#2 . F#2 C#3 . F#2 . F#2 F#2 . C#3 . ."
+    },
+    { "inst": "kick", "vol": 0.6, "notes": "x . . x . . x . x . . x . . x ." },
+    { "inst": "snare", "vol": 0.44, "notes": ". . . . x . . . . . . . x . . . | . . . . x . . . . . x . x . x x" },
+    { "inst": "hat", "vol": 0.22, "notes": ". x . x . x . x . x . x . x . x" },
+    { "inst": "crash", "vol": 0.28, "everyBars": 8, "offsetBars": 0, "notes": "X . . . . . . . . . . . . . . ." },
+    { "inst": "tomlow", "vol": 0.42, "everyBars": 8, "offsetBars": 7, "notes": ". . . . . . . . . x . x . x X ." }
+  ]
+}

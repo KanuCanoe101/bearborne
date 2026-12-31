@@ -1,0 +1,215 @@
+{
+  "description": "Reusable power barriers for the worlds. Each type lists the powers that can open it. Instances are placed in levels with { id, type, x, y, w, h } and handled by BarrierField.",
+  "types": {
+    "water": {
+      "name": "Water",
+      "blocksInactive": true,
+      "blocksActive": false,
+      "solidActive": true,
+      "platformActive": true,
+      "powers": {
+        "ice": { "action": "Freeze", "result": "Ice Bridge" }
+      }
+    },
+    "hot-pipes": {
+      "name": "Hot Pipes",
+      "blocksInactive": true,
+      "blocksActive": false,
+      "solidActive": true,
+      "platformActive": true,
+      "powers": {
+        "ice": { "action": "Cool", "result": "Cooled Pipes" }
+      }
+    },
+    "fires": {
+      "name": "Fires",
+      "blocksInactive": false,
+      "blocksActive": false,
+      "hazardInactive": true,
+      "powers": {
+        "ice": { "action": "Extinguish", "result": "Fires Out" }
+      }
+    },
+    "hot-room": {
+      "name": "Hot Room",
+      "zone": true,
+      "blocksInactive": false,
+      "blocksActive": false,
+      "powers": {
+        "ice": { "action": "Cool Room", "result": "Cooled Room" }
+      }
+    },
+    "toxic-sludge": {
+      "name": "Toxic Sludge",
+      "blocksInactive": false,
+      "blocksActive": false,
+      "solidActive": true,
+      "platformActive": true,
+      "hazardInactive": true,
+      "powers": {
+        "ice": { "action": "Freeze", "result": "Frozen Sludge" },
+        "fire": { "action": "Burn Away", "result": "Burned Sludge" },
+        "plant": { "action": "Purify", "result": "Flower Bed" }
+      }
+    },
+    "vines": {
+      "name": "Thorny Vines",
+      "blocksInactive": true,
+      "blocksActive": false,
+      "powers": {
+        "fire": { "action": "Burn", "result": "Burned Vines" }
+      }
+    },
+    "wood-barrier": {
+      "name": "Wooden Barrier",
+      "blocksInactive": true,
+      "blocksActive": false,
+      "powers": {
+        "fire": { "action": "Burn", "result": "Burned Wood" }
+      }
+    },
+    "cracked-rock": {
+      "name": "Cracked Rock",
+      "blocksInactive": true,
+      "blocksActive": false,
+      "powers": {
+        "fire": { "action": "Melt", "result": "Melted Rock" },
+        "plant": { "action": "Crack", "result": "Cracked Rock" }
+      }
+    },
+    "glass": {
+      "name": "Cracked Glass",
+      "blocksInactive": true,
+      "blocksActive": false,
+      "powers": {
+        "fire": { "action": "Melt", "result": "Melted Glass" }
+      }
+    },
+    "brazier": {
+      "name": "Brazier",
+      "blocksInactive": false,
+      "blocksActive": false,
+      "powers": {
+        "fire": { "action": "Light", "result": "Lit Brazier" }
+      }
+    },
+    "frozen-switch": {
+      "name": "Frozen Switch",
+      "blocksInactive": false,
+      "blocksActive": false,
+      "powers": {
+        "fire": { "action": "Heat", "result": "Thawed Switch" }
+      }
+    },
+    "scrap-pile": {
+      "name": "Scrap Pile",
+      "blocksInactive": true,
+      "blocksActive": false,
+      "powers": {
+        "fire": { "action": "Burn", "result": "Burned Scrap" }
+      }
+    },
+    "waste-barrier": {
+      "name": "Waste Barrier",
+      "blocksInactive": true,
+      "blocksActive": false,
+      "powers": {
+        "fire": { "action": "Burn", "result": "Burned Waste" }
+      }
+    },
+    "furnace": {
+      "name": "Furnace",
+      "blocksInactive": false,
+      "blocksActive": false,
+      "powers": {
+        "fire": { "action": "Light", "result": "Lit Furnace" }
+      }
+    },
+    "climb-vines": {
+      "name": "Bare Wall Vines",
+      "blocksInactive": false,
+      "blocksActive": false,
+      "climbableActive": true,
+      "powers": {
+        "plant": { "action": "Grow", "result": "Grown Vines" }
+      }
+    },
+    "leaf-platform": {
+      "name": "Gap",
+      "blocksInactive": false,
+      "blocksActive": false,
+      "solidActive": true,
+      "platformActive": true,
+      "powers": {
+        "plant": { "action": "Sprout", "result": "Leaf Platform" }
+      }
+    },
+    "weak-wall": {
+      "name": "Weak Wall",
+      "blocksInactive": true,
+      "blocksActive": false,
+      "powers": {
+        "plant": { "action": "Break", "result": "Broken Wall" }
+      }
+    },
+    "cracked-stone": {
+      "name": "Cracked Stone",
+      "blocksInactive": true,
+      "blocksActive": false,
+      "powers": {
+        "plant": { "action": "Break", "result": "Broken Stone" }
+      }
+    },
+    "cracked-ice": {
+      "name": "Cracked Ice",
+      "blocksInactive": true,
+      "blocksActive": false,
+      "powers": {
+        "plant": { "action": "Break", "result": "Broken Ice" },
+        "fire": { "action": "Melt", "result": "Melted Ice" }
+      }
+    },
+    "ice-wall": {
+      "name": "Ice Wall",
+      "blocksInactive": true,
+      "blocksActive": false,
+      "powers": {
+        "ice": { "action": "Shatter", "result": "Shattered Ice" }
+      }
+    },
+    "frost-vines": {
+      "name": "Frozen Vines",
+      "blocksInactive": true,
+      "blocksActive": false,
+      "powers": {
+        "plant": { "action": "Grow", "result": "Grown Vines" }
+      }
+    },
+    "chem-seal": {
+      "name": "Chemical Seal",
+      "blocksInactive": true,
+      "blocksActive": false,
+      "powers": {
+        "fire": { "action": "Burn", "result": "Melted Seal" },
+        "ice": { "action": "Freeze", "result": "Frozen Seal" }
+      }
+    },
+    "chem-tank": {
+      "name": "Chemical Tank",
+      "blocksInactive": true,
+      "blocksActive": false,
+      "powers": {
+        "fire": { "action": "Melt", "result": "Melted Tank" },
+        "ice": { "action": "Freeze", "result": "Frozen Tank" }
+      }
+    },
+    "sludge-block": {
+      "name": "Sludge Block",
+      "blocksInactive": true,
+      "blocksActive": false,
+      "powers": {
+        "plant": { "action": "Purify", "result": "Flower Bed" }
+      }
+    }
+  }
+}

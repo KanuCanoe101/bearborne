@@ -1,0 +1,25 @@
+{
+  "id": "stage-w1-1",
+  "bpm": 126,
+  "bars": 16,
+  "stepsPerBeat": 4,
+  "channels": [
+    {
+      "inst": "pulse25", "vol": 0.5,
+      "notes": "D5 - G5 - B5 - A5 - G5 - D5 - G5 - - - | E5 - G5 - C6 - B5 - G5 - E5 - G5 - - - | D5 - G5 - B5 - D6 - B5 - A5 - G5 - - - | A5 - - - F#5 - - - D5 - E5 - F#5 - A5 - | D5 - G5 - B5 - A5 - G5 - D5 - G5 - - - | E5 - G5 - C6 - B5 - A5 - G5 - E5 - - - | B4 - E5 - G5 - B5 - A5 - F#5 - D5 - A4 - | G5 - - - D5 - - - G5 - - - . . . . | G5 - E5 - G5 - C6 - B5 - G5 - E5 - - - | D5 - B4 - D5 - G5 - A5 - G5 - D5 - - - | C5 - E5 - A5 - G5 - E5 - C5 - E5 - - - | D5 - F#5 - A5 - G5 - F#5 - E5 - D5 - - - | E5 - G5 - C6 - D6 - C6 - B5 - G5 - - - | B5 - A5 - G5 - D5 - G5 - A5 - B5 - - - | G5 - - - B5 - - - A5 - - - F#5 - D5 - | G5 - - - - - - - - - - - . . . ."
+    },
+    {
+      "inst": "pluck", "vol": 0.21,
+      "notes": "G4 . D5 . B4 . D5 . G5 . D5 . B4 . D5 . | C4 . G4 . E4 . G4 . C5 . G4 . E4 . G4 . | G4 . D5 . B4 . D5 . G5 . D5 . B4 . D5 . | D4 . A4 . F#4 . A4 . D5 . A4 . F#4 . A4 . | G4 . D5 . B4 . D5 . G5 . D5 . B4 . D5 . | C4 . G4 . E4 . G4 . C5 . G4 . E4 . G4 . | E4 . B4 . G4 . B4 . D4 . A4 . F#4 . A4 . | G4 . D5 . B4 . D5 . G5 . D5 . B4 . D5 . | C4 . G4 . E4 . G4 . C5 . G4 . E4 . G4 . | G4 . D5 . B4 . D5 . G5 . D5 . B4 . D5 . | A3 . E4 . C4 . E4 . A4 . E4 . C4 . E4 . | D4 . A4 . F#4 . A4 . D5 . A4 . F#4 . A4 . | C4 . G4 . E4 . G4 . C5 . G4 . E4 . G4 . | G4 . D5 . B4 . D5 . G5 . D5 . B4 . D5 . | E4 . B4 . G4 . B4 . D4 . A4 . F#4 . A4 . | G4 . D5 . B4 . D5 . G5 . D5 . B4 . D5 ."
+    },
+    {
+      "inst": "bass-tri", "vol": 0.72,
+      "notes": "G2 - D3 - G2 - D3 - G2 - D3 - G2 - D3 - | C2 - G2 - C2 - G2 - C2 - G2 - C2 - G2 - | G2 - D3 - G2 - D3 - G2 - D3 - G2 - D3 - | D2 - A2 - D2 - A2 - D2 - A2 - D2 - A2 - | G2 - D3 - G2 - D3 - G2 - D3 - G2 - D3 - | C2 - G2 - C2 - G2 - C2 - G2 - C2 - G2 - | E2 - B2 - E2 - B2 - D2 - A2 - D2 - A2 - | G2 - D3 - G2 - D3 - G2 - D3 - G2 - D3 - | C2 - G2 - C2 - G2 - C2 - G2 - C2 - G2 - | G2 - D3 - G2 - D3 - G2 - D3 - G2 - D3 - | A2 - E3 - A2 - E3 - A2 - E3 - A2 - E3 - | D2 - A2 - D2 - A2 - D2 - A2 - D2 - A2 - | C2 - G2 - C2 - G2 - C2 - G2 - C2 - G2 - | G2 - D3 - G2 - D3 - G2 - D3 - G2 - D3 - | E2 - B2 - E2 - B2 - D2 - A2 - D2 - A2 - | G2 - D3 - G2 - D3 - G2 - D3 - G2 - D3 -"
+    },
+    { "inst": "kick", "vol": 0.62, "notes": "x . . . x . . x . . x . . . x ." },
+    { "inst": "snare", "vol": 0.4, "notes": ". . . . x . . . . . . . x . . ." },
+    { "inst": "shaker", "vol": 0.28, "notes": ". . x . . x . x . . x . . x . x" },
+    { "inst": "crash", "vol": 0.28, "everyBars": 8, "offsetBars": 0, "notes": "X . . . . . . . . . . . . . . ." },
+    { "inst": "tom", "vol": 0.42, "everyBars": 8, "offsetBars": 7, "notes": ". . . . . . . . . x . x . x x ." }
+  ]
+}

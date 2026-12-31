@@ -1,0 +1,23 @@
+{
+  "id": "stage-clear",
+  "bpm": 144,
+  "bars": 4,
+  "stepsPerBeat": 4,
+  "channels": [
+    {
+      "inst": "pulse50", "vol": 0.5, "gate": 0.92,
+      "notes": "C5 - E5 - G5 - C6 - - - G5 - C6 - - - | E6 - - - D6 - C6 - G5 - - - C6 - - - | F5 - A5 - C6 - F6 - - - D6 - G6 - - - | C6 - - - - - - - - - - - . . . ."
+    },
+    {
+      "inst": "pulse25", "vol": 0.2,
+      "notes": "C4 - E4 - G4 - C5 - E5 - G5 - E5 - - - | C4 - E4 - G4 - C5 - E5 - G5 - C6 - - - | F4 - A4 - C5 - F5 - G4 - B4 - D5 - G5 - | C4 - E4 - G4 - C5 - E5 - G5 - C6 - E6 -"
+    },
+    {
+      "inst": "bass-tri", "vol": 0.7,
+      "notes": "C2 . C2 C2 . C2 G2 . C2 . C2 C2 . G2 . . | C2 . C2 C2 . C2 G2 . C2 . C2 C2 . G2 . . | F2 . F2 F2 . F2 C3 . G2 . G2 G2 . D3 . . | C2 - - - - - - - - - - - - - - -"
+    },
+    { "inst": "kick", "vol": 0.6, "notes": "x . . x . . x . x . . x . . x ." },
+    { "inst": "snare", "vol": 0.4, "notes": ". . . . x . . . . . . . x . . ." },
+    { "inst": "crash", "vol": 0.4, "everyBars": 4, "offsetBars": 0, "notes": "X . . . . . . . . . . . . . . ." }
+  ]
+}

@@ -1,0 +1,667 @@
+{
+  "bosses": {
+    "scorch-sphinx": {
+      "id": "scorch-sphinx",
+      "name": "SCORCH SPHINX",
+      "subtitle": "GUARDIAN OF THE DUNES",
+      "artId": "scorch-sphinx",
+      "width": 48,
+      "height": 44,
+      "spawn": {
+        "x": 2168,
+        "feetY": 224
+      },
+      "segments": 9,
+      "hitsPerSegment": 5,
+      "contactDamage": 10,
+      "weakness": {
+        "weaponId": "frost-crystal",
+        "bonusHits": 1
+      },
+      "unlock": {
+        "sister": "lumi",
+        "testFlag": "test-lumi-unlocked"
+      },
+      "timings": {
+        "introNameSeconds": 1.6,
+        "introReadySeconds": 1,
+        "firstAttackDelaySeconds": 0.5,
+        "patternGapSeconds": 0.45,
+        "defeatSeconds": 1.8
+      },
+      "attackOrder": [
+        "sand-charge",
+        "lava-spread",
+        "lava-eruption"
+      ],
+      "patterns": {
+        "sand-charge": {
+          "type": "charge",
+          "label": "SAND CHARGE",
+          "tellSeconds": 0.55,
+          "speed": 190,
+          "maxSeconds": 1.2,
+          "returnSpeed": 360,
+          "recoverSeconds": 0.62,
+          "contactDamage": 12
+        },
+        "lava-spread": {
+          "type": "spread",
+          "label": "LAVA BOMB SPREAD",
+          "tellSeconds": 0.5,
+          "projectileCount": 5,
+          "spreadDegrees": 70,
+          "speed": 105,
+          "damage": 10,
+          "width": 8,
+          "height": 8,
+          "lifetimeSeconds": 3.4,
+          "recoverSeconds": 0.55
+        },
+        "lava-eruption": {
+          "type": "ground-hazard",
+          "label": "LAVA ERUPTION",
+          "tellSeconds": 0.5,
+          "count": 3,
+          "spacing": 56,
+          "width": 22,
+          "height": 48,
+          "warnSeconds": 0.4,
+          "activeSeconds": 0.8,
+          "damage": 12,
+          "recoverSeconds": 0.55
+        }
+      }
+    },
+    "glacier-mammoth": {
+      "id": "glacier-mammoth",
+      "name": "GLACIER MAMMOTH",
+      "subtitle": "GUARDIAN OF THE FROZEN HEART",
+      "artId": "glacier-mammoth",
+      "width": 56,
+      "height": 46,
+      "spawn": {
+        "x": 2168,
+        "feetY": 224
+      },
+      "segments": 10,
+      "hitsPerSegment": 5,
+      "contactDamage": 10,
+      "weakness": {
+        "weaponId": "ember-burst",
+        "bonusHits": 1
+      },
+      "unlock": {
+        "sister": "cinder"
+      },
+      "timings": {
+        "introNameSeconds": 1.6,
+        "introReadySeconds": 1,
+        "firstAttackDelaySeconds": 0.5,
+        "patternGapSeconds": 0.45,
+        "defeatSeconds": 1.9
+      },
+      "attackOrder": [
+        "glacier-charge",
+        "icicle-rain",
+        "freeze-breath"
+      ],
+      "patterns": {
+        "glacier-charge": {
+          "type": "charge",
+          "label": "GLACIER CHARGE",
+          "tellSeconds": 0.6,
+          "speed": 175,
+          "maxSeconds": 1.3,
+          "returnSpeed": 330,
+          "recoverSeconds": 0.65,
+          "contactDamage": 12
+        },
+        "icicle-rain": {
+          "type": "icicles",
+          "label": "FALLING ICICLES",
+          "tellSeconds": 0.55,
+          "count": 5,
+          "spacing": 46,
+          "width": 10,
+          "height": 22,
+          "topY": 28,
+          "warnSeconds": 0.4,
+          "fallSpeed": 240,
+          "damage": 10,
+          "recoverSeconds": 0.6
+        },
+        "freeze-breath": {
+          "type": "freeze-breath",
+          "label": "FREEZE BREATH",
+          "tellSeconds": 0.6,
+          "breathSeconds": 1,
+          "rangeX": 210,
+          "height": 54,
+          "damage": 8,
+          "slowSeconds": 2.2,
+          "slowFactor": 0.55,
+          "wallCount": 2,
+          "wallWidth": 16,
+          "wallHeight": 48,
+          "wallSeconds": 6,
+          "wallInset": 86,
+          "recoverSeconds": 0.7
+        }
+      }
+    },
+    "miasma-mecha": {
+      "id": "miasma-mecha",
+      "name": "MIASMA MECHA",
+      "subtitle": "GUARDIAN OF THE REACTOR",
+      "artId": "miasma-mecha",
+      "width": 60,
+      "height": 48,
+      "spawn": {
+        "x": 2168,
+        "feetY": 224
+      },
+      "segments": 10,
+      "hitsPerSegment": 5,
+      "contactDamage": 10,
+      "weakness": {
+        "weaponId": "seed-burst",
+        "bonusHits": 1
+      },
+      "unlock": {
+        "sister": "posey"
+      },
+      "timings": {
+        "introNameSeconds": 1.6,
+        "introReadySeconds": 1,
+        "firstAttackDelaySeconds": 0.5,
+        "patternGapSeconds": 0.45,
+        "defeatSeconds": 1.9
+      },
+      "attackOrder": [
+        "sludge-wave",
+        "spinning-saw",
+        "steam-vents"
+      ],
+      "patterns": {
+        "sludge-wave": {
+          "type": "sludge-wave",
+          "label": "TOXIC SLUDGE WAVE",
+          "tellSeconds": 0.55,
+          "count": 2,
+          "speed": 135,
+          "width": 28,
+          "height": 22,
+          "damage": 11,
+          "lifeSeconds": 5,
+          "recoverSeconds": 0.6
+        },
+        "spinning-saw": {
+          "type": "saw",
+          "label": "SPINNING SAWS",
+          "tellSeconds": 0.55,
+          "count": 2,
+          "size": 20,
+          "speed": 120,
+          "spreadDegrees": 24,
+          "damage": 11,
+          "lifetimeSeconds": 3.4,
+          "bounces": 1,
+          "recoverSeconds": 0.6
+        },
+        "steam-vents": {
+          "type": "ground-hazard",
+          "kind": "steam",
+          "label": "STEAM VENTS",
+          "tellSeconds": 0.55,
+          "count": 3,
+          "spacing": 64,
+          "width": 20,
+          "height": 76,
+          "warnSeconds": 0.45,
+          "activeSeconds": 0.85,
+          "damage": 11,
+          "recoverSeconds": 0.55
+        }
+      }
+    },
+    "final-boss": {
+      "id": "final-boss",
+      "name": "RIFT WARDEN",
+      "subtitle": "HEART OF THE RIFT",
+      "artId": "final-boss",
+      "width": 64,
+      "height": 56,
+      "spawn": {
+        "x": 488,
+        "feetY": 224
+      },
+      "segments": 12,
+      "hitsPerSegment": 5,
+      "contactDamage": 10,
+      "weakness": {
+        "weaponId": "spark-shot",
+        "bonusHits": 1
+      },
+      "phases": [
+        {
+          "name": "PHASE 1",
+          "segments": 12,
+          "hitsPerSegment": 5,
+          "tempo": 1,
+          "attackOrder": [
+            "sand-gust",
+            "lava-spread",
+            "icicle-rain",
+            "ice-beam",
+            "sludge-wave",
+            "spinning-saw"
+          ]
+        },
+        {
+          "name": "PHASE 2",
+          "segments": 10,
+          "hitsPerSegment": 5,
+          "tempo": 1.4,
+          "attackOrder": [
+            "lava-spread",
+            "spinning-saw",
+            "ice-beam",
+            "sludge-wave",
+            "icicle-rain",
+            "sand-gust"
+          ]
+        }
+      ],
+      "gemEase": {
+        "requiredGems": 3,
+        "segments": 9,
+        "secondPhaseTempo": 0.85
+      },
+      "timings": {
+        "introNameSeconds": 1.8,
+        "introReadySeconds": 1,
+        "firstAttackDelaySeconds": 0.5,
+        "patternGapSeconds": 0.45,
+        "phaseShiftSeconds": 1.1,
+        "defeatSeconds": 2.2
+      },
+      "patterns": {
+        "sand-gust": {
+          "type": "sand-gust",
+          "label": "SAND GUST",
+          "tellSeconds": 0.55,
+          "count": 2,
+          "width": 34,
+          "height": 56,
+          "speed": 150,
+          "push": 95,
+          "damage": 9,
+          "lifeSeconds": 3.6,
+          "recoverSeconds": 0.6
+        },
+        "lava-spread": {
+          "type": "spread",
+          "style": "lava",
+          "label": "LAVA BOMB SPREAD",
+          "tellSeconds": 0.55,
+          "projectileCount": 5,
+          "spreadDegrees": 80,
+          "speed": 112,
+          "damage": 10,
+          "width": 8,
+          "height": 8,
+          "lifetimeSeconds": 3.2,
+          "recoverSeconds": 0.55
+        },
+        "icicle-rain": {
+          "type": "icicles",
+          "label": "FALLING ICICLES",
+          "tellSeconds": 0.55,
+          "count": 5,
+          "spacing": 48,
+          "width": 10,
+          "height": 22,
+          "topY": 28,
+          "warnSeconds": 0.4,
+          "fallSpeed": 250,
+          "damage": 10,
+          "recoverSeconds": 0.6
+        },
+        "ice-beam": {
+          "type": "freeze-breath",
+          "label": "ICE BEAM",
+          "tellSeconds": 0.6,
+          "breathSeconds": 0.95,
+          "rangeX": 320,
+          "height": 44,
+          "damage": 8,
+          "slowSeconds": 2,
+          "slowFactor": 0.55,
+          "wallCount": 0,
+          "recoverSeconds": 0.65
+        },
+        "sludge-wave": {
+          "type": "sludge-wave",
+          "label": "TOXIC SLUDGE WAVE",
+          "tellSeconds": 0.55,
+          "count": 2,
+          "speed": 140,
+          "width": 28,
+          "height": 22,
+          "damage": 10,
+          "lifeSeconds": 4.5,
+          "recoverSeconds": 0.6
+        },
+        "spinning-saw": {
+          "type": "saw",
+          "label": "SPINNING SAWS",
+          "tellSeconds": 0.55,
+          "count": 2,
+          "size": 20,
+          "speed": 130,
+          "spreadDegrees": 28,
+          "damage": 10,
+          "lifetimeSeconds": 3.2,
+          "bounces": 1,
+          "recoverSeconds": 0.55
+        }
+      }
+    }
+  },
+  "art": {
+    "scorch-sphinx": {
+      "scale": 2,
+      "offsetX": -4,
+      "offsetY": -4,
+      "palette": {
+        "K": "bossOutline",
+        "S": "bossStone",
+        "L": "bossStoneLight",
+        "D": "bossStoneDark",
+        "G": "bossGold",
+        "Y": "bossGoldLight",
+        "O": "bossCore",
+        "C": "bossCoreLight",
+        "R": "bossCoreDark",
+        "E": "bossEye"
+      },
+      "frames": {
+        "idle": [
+          ".....................KK.....",
+          "......KKKKKKK.......KCOK....",
+          ".....KYGYGYGGK.....KOCCOKK..",
+          "....KGGGGGGGGGK...KDSCOSSDK.",
+          "...KGLLLLLDGYGGK.KLSLORSSDK.",
+          "...KDLLEELDGGDDK.KDLSORSSSDK",
+          "...KGGKEEKGSYGGKKLSSSSRSSSDK",
+          "..KLLSLLSSSSGDDKKDLSSOSSSSDK",
+          "..KLSSSSSSSSYGGKLSSSORSSSDK.",
+          ".KSKDSSSSSSSGDDKDSSSRSSSDK..",
+          ".KSDDSSDSSSSYGKLLLLLLSSDKK..",
+          "..KKDDKGGGGGGDKLLLLLLLLKGYK.",
+          "....KGYGYYYYGGGSSSSDSSSSKGK.",
+          ".....KGYGGYYGDGDSSSSDDSSSYGK",
+          "...KKKGDOCOSSSSSSSSSDDDDSKGK",
+          "..KSSSSLLCSSSSSSSSSSDDDDDSYK",
+          "..KSLSSLLOSSSSSSSSSSDDDDDSGK",
+          "..KSLSSLLSSSSSSSSSSSDDDDDDK.",
+          "..KSLSSSLSSSDSSSSSSSDDDDDDK.",
+          ".KKSLSSSDSSDDDDDDDDDDDDDDK..",
+          "KSKSLSSSDSDDDDDDSDDDDDDDDK..",
+          "KSSDSDSSDSSDKKDSSSDSDSDDK...",
+          "KLLDLDLDDDDK..KLLLDLDLDDK...",
+          ".KKKKKKKKKK....KKKKKKKKK...."
+        ],
+        "tell": [
+          ".....................KK.....",
+          "......KKKKKKK.......KCCK....",
+          ".....KYGYGYGGK.....KCCCCKK..",
+          "....KGGGGGGGGGK...KDSCCSSDK.",
+          "...KGLLLLLDGYGGK.KLSLCOSSDK.",
+          "...KDLLCCLDGGDDK.KDLSCOSSSDK",
+          "...KGGKCCKGSYGGKKLSSSSOSSSDK",
+          "..KLLSLLSSSSGDDKKDLSSCSSSSDK",
+          "..KLSSSSSSSSYGGKLSSSCOSSSDK.",
+          ".KSKDSSSSSSSGDDKDSSSOSSSDK..",
+          ".KSDDSSDSSSSYGKLLLLLLSSDKK..",
+          "..KKDDKGGGGGGDKLLLLLLLLKGYK.",
+          "....KGYGYYYYGGGSSSSDSSSSKGK.",
+          ".....KGYGGYYGDGDSSSSDDSSSYGK",
+          "...KKKGDCCCSSSSSSSSSDDDDSKGK",
+          "..KSSSSLLCSSSSSSSSSSDDDDDSYK",
+          "..KSLSSLLCSSSSSSSSSSDDDDDSGK",
+          "..KSLSSLLSSSSSSSSSSSDDDDDDK.",
+          "..KSLSSSLSSSDSSSSSSSDDDDDDK.",
+          ".KKSLSSSDSSDDDDDDDDDDDDDDK..",
+          "KSKSLSSSDSDDDDDDSDDDDDDDDK..",
+          "KSSDSDSSDSSDKKDSSSDSDSDDK...",
+          "KLLDLDLDDDDK..KLLLDLDLDDK...",
+          ".KKKKKKKKKK....KKKKKKKKK...."
+        ]
+      }
+    },
+    "glacier-mammoth": {
+      "scale": 2,
+      "offsetX": -2,
+      "offsetY": -4,
+      "palette": {
+        "K": "bossOutline",
+        "S": "bossStone",
+        "L": "bossStoneLight",
+        "D": "bossStoneDark",
+        "G": "bossGold",
+        "Y": "bossGoldLight",
+        "O": "bossCore",
+        "C": "bossCoreLight",
+        "R": "bossCoreDark",
+        "E": "bossEye"
+      },
+      "frames": {
+        "idle": [
+          "..........KCCK..............",
+          ".........KCCOOCLK...........",
+          ".......KKLLCCOOCLLKK.........",
+          "......KLLLCOOCLLLLLLKK.......",
+          "....KKLLLLCOOCLLLLLLLLKK.....",
+          "...KLLLLLLDCOODLLLLLLLLLLK...",
+          "..KLLLLSSSSDDDSSSSSSLLLLLLK..",
+          "..KLLSSEESSSSSSSSSSSSSLLLLLK.",
+          ".KKLSSEESSSSSSSSSSSSSSSLLLLK.",
+          ".KKDSSSSSSSDSSSSSSSSSSDDLLLK.",
+          ".KSSSSSSSSSDSSSSSKKKSSSDDLLK.",
+          "KSSSKKSSSSSSDSSSSKLLSSSSDLKK.",
+          "KSSKLLKSSSSSSSSSSKLLSSSSSDK..",
+          "KSSKLLKSSSSSSSSSDKLLSSSSSDK..",
+          "KKSSKKSSSSSSSSSSDSKSSSSSSDK..",
+          ".KKSSSSSSSSSSSSSDSSSSSSSDK...",
+          "..KKSSSDSSSSSSSDSSSSSSSDK....",
+          "...KKKSDDSSSSSDSSSSSSDDK.....",
+          ".....KKDDDDDDDDDDDDDDKK......",
+          "......KDDDKDDDDDKDDSK........",
+          "......KLLDKSDDKLLDKSK........",
+          "......KLLKKSDDKLLKKSK........",
+          "......KKKKKSDDKKKKKKK........",
+          "........KKKSSKKK............."
+        ],
+        "tell": [
+          "..........KCCCK.............",
+          ".........KCCOOCCK...........",
+          ".......KKLLCCOOCCLLKK........",
+          "......KLLLCCOCCLLLLLLKK......",
+          "....KKLLLLCCOCLLLLLLLLKK.....",
+          "...KLLLLLLDCOODLLLLLLLLLLK...",
+          "..KLLLLSSSSDDDSSSSSSLLLLLLK..",
+          "..KLLSSCCSSSSSSSSSSSSSLLLLLK.",
+          ".KKLSSCCCSSSSSSSSSSSSSSSLLLLK.",
+          ".KKDSSSSSSSDSSSSSSSSSSDDLLLK.",
+          ".KSSSSSSSSSDSSSSSKKKSSSDDLLK.",
+          "KSSSKKSSSSSSDSSSSKLLSSSSDLKK.",
+          "KSSKLLKSSSSSSSSSSKLLSSSSSDK..",
+          "KSSKLLKSSSSSSSSSDKLLLLLLSSDK.",
+          "KKSSKKSSSSSSSSSSDSKLLLLLLSDK.",
+          ".KKSSSSSSSSSSSSSDSSKLLLLSDK..",
+          "..KKSSSDSSSSSSSDSSSSSSSSDK...",
+          "...KKKSDDSSSSSDSSSSSSDDK.....",
+          ".....KKDDDDDDDDDDDDDDKK......",
+          "......KDDDKDDDDDKDDSK........",
+          "......KLLDKSDDKLLDKSK........",
+          "......KLLKKSDDKLLKKSK........",
+          "......KKKKKSDDKKKKKKK........",
+          "........KKKSSKKK............."
+        ]
+      }
+    },
+    "miasma-mecha": {
+      "scale": 2,
+      "offsetX": -2,
+      "offsetY": -4,
+      "palette": {
+        "K": "bossOutline",
+        "S": "bossStone",
+        "L": "bossStoneLight",
+        "D": "bossStoneDark",
+        "G": "bossGold",
+        "Y": "bossGoldLight",
+        "O": "bossCore",
+        "C": "bossCoreLight",
+        "R": "bossCoreDark",
+        "E": "bossEye"
+      },
+      "frames": {
+        "idle": [
+          "............KKKKKK............",
+          ".....K......KGYYGK......K.....",
+          "....KCCK...KKGGGGKK...KCCK....",
+          ".........KKKKKKKKKKKK.........",
+          "........KGGGGGGGGGGGGK........",
+          "........KGGOOKKKKOOKGK........",
+          "........KGGGGGGGGGGGGK........",
+          "........KKGGGGGGGGGGKK........",
+          "..........KKKGGGGKKK..........",
+          "...KKKKSSSSSSSSSSSSSSSSKKKK...",
+          "...KSSSSKKGSSSSSSSSGKKSSSSK...",
+          "...KSDDKGGSSSCCCCSSGGKDDDSK...",
+          "...KSSDKGGSSCCCCCOSSGGKDSSK...",
+          "...KSSDKGGSSCCOOOOSSGGKDSSK...",
+          "...KKSDKGGSSSSSSSSSSSGGKDKK...",
+          "...KKSSKKGGKKSSSSKKGGKKSSKK...",
+          ".......KSSSSK....KSSSSK.......",
+          ".......KSDSSK....KSSDSK.......",
+          ".......KSDSSK....KSSDSK.......",
+          ".......KSDSSK....KSSDSK.......",
+          "......KKSDSSK....KSSDSKK......",
+          ".....KGGSSSSK....KSSSSGGK.....",
+          "....KKSSSSSSK....KSSSSSSKK....",
+          "....KKKKKKKKK....KKKKKKKKK...."
+        ],
+        "tell": [
+          "............KKKKKK............",
+          ".....K......KYYYYK......K.....",
+          "....KYYK...KKYYYYKK...KYYK....",
+          ".........KKKKKKKKKKKK.........",
+          "........KCCCCCCCCCCCCK........",
+          "........KGCCCKKKKCCCGK........",
+          "........KCCCCCCCCCCCCK........",
+          "........KKGGGGGGGGGGKK........",
+          "..........KKKCCCCKKK..........",
+          "...KKKKSSSSSSSSSSSSSSSSKKKK...",
+          "...KSSSSKKGSSSSSSSSGKKSSSSK...",
+          "...KSDDKGGSSYYYYYYSGGKDDDSK...",
+          "...KSSDKGGSSYYYYYOSSGGKDSSK...",
+          "...KSSDKGGSSCYYYYYSSGGKDSSK...",
+          "...KKSDKGGSSSSSSSSSSSGGKDKK...",
+          "...KKSSKKGGKKSSSSKKGGKKSSKK...",
+          ".......KSSSSK....KSSSSK.......",
+          ".......KSDSSK....KSSDSK.......",
+          ".......KSDSSK....KSSDSK.......",
+          ".......KSDSSK....KSSDSK.......",
+          "......KKSDSSK....KSSDSKK......",
+          ".....KGGSSSSK....KSSSSGGK.....",
+          "....KKSSSSSSK....KSSSSSSKK....",
+          "....KKKKKKKKK....KKKKKKKKK...."
+        ]
+      }
+    },
+    "final-boss": {
+      "scale": 2,
+      "offsetX": 0,
+      "offsetY": 0,
+      "palette": {
+        "K": "bossOutline",
+        "S": "bossStone",
+        "L": "bossStoneLight",
+        "D": "bossStoneDark",
+        "G": "bossGold",
+        "Y": "bossGoldLight",
+        "C": "bossCore",
+        "W": "bossCoreLight",
+        "E": "bossEye",
+        "R": "bossRiftOrange",
+        "N": "bossRiftGreen"
+      },
+      "frames": {
+        "idle": [
+          ".....KY..................YK.....",
+          ".....KG.......KKKK.......GK.....",
+          "...KGYG.......KWCK.......GYGK...",
+          "...KGYG.......KCCK.......GYGK...",
+          "...KGGG..KGKKKKKKKKKKGK..GGGK...",
+          "...KGGG..KKSSSSSSSSSSKK..GGGK...",
+          "...KKKK..KLLLLSSSSLLLLK..KKKK...",
+          "........KSKEEEKSSKEEEKSK........",
+          "........KSKEEEKSSKEEEKSK........",
+          "........KSKKKKKSSKKKKKSK........",
+          ".........KSSSKGKGKGKSSK.........",
+          "..........KSSKGKGKGKSK..........",
+          "...........KKKKKKKKKK...........",
+          "...KKKKKKKKSSSSSSSSSSKKKKKKKK...",
+          "...KGYGKSSSSSSSSSSSSSSSSKGYGK...",
+          "KKKKGGGKSKSSDKKKKKKDSSKSKGGGKKKK",
+          "KSSKKKKKKRKKDKCCCCKDKKNKKKKKKSSK",
+          "KSSKKSLKYRRKKCCWWCCKKYNNKSSKKSSK",
+          "KSSKKSKRRRRRKCCWWCCKNNNNNKSKKSSK",
+          "KSSKKSSKRRRKKCCCCCCKKNNNKSSKKSSK",
+          "KSSK.KSKKRKKDKCCCCKDKKNKKSK.KSSK",
+          "KSSK.KKSDKDDDKKKKKKDDDKDSKK.KSSK",
+          "KSSK...KDDDDDDDDDDDDDDDDK...KSSK",
+          "KKKK....KKKSSSSSSSSSSKKK....KKKK",
+          "YY........KKKKKKKKKKKK........YY",
+          "YY.GG.....KDDSCWWCSDDK.....GG.YY",
+          "...GG......KDDCCCCDDK......GG...",
+          "............KKKKKKKK............"
+        ],
+        "tell": [
+          ".....KW..................WK.....",
+          ".....KY.......KKKK.......YK.....",
+          "...KYWY.......KWCK.......YWYK...",
+          "...KYWY.......KCCK.......YWYK...",
+          "...KYYY..KYKKKKKKKKKKYK..YYYK...",
+          "...KYYY..KKCCCCCCCCCCKK..YYYK...",
+          "...KKKK..KWWWWCCCCWWWWK..KKKK...",
+          "........KCKWWWKCCKWWWKCK........",
+          "........KCKWWWKCCKWWWKCK........",
+          "........KCKKKKKCCKKKKKCK........",
+          ".........KCCCKYKYKYKCCK.........",
+          "..........KCCKYKYKYKCK..........",
+          "...........KKKKKKKKKK...........",
+          "...KKKKKKKKSSSSSSSSSSKKKKKKKK...",
+          "...KYWYKSSSSSSSSSSSSSSSSKYWYK...",
+          "KKKKYYYKSKSSDKKKKKKDSSKSKYYYKKKK",
+          "KSSKKKKKKRKKDKCCCCKDKKNKKKKKKSSK",
+          "KSSKKSWKYRRKKCCWWCCKKYNNKSSKKSSK",
+          "KSSKKSKRRRRRKCCWWCCKNNNNNKSKKSSK",
+          "KSSKKSSKRRRKKCCCCCCKKNNNKSSKKSSK",
+          "KSSK.KSKKRKKDKCCCCKDKKNKKSK.KSSK",
+          "KSSK.KKSDKDDDKKKKKKDDDKDSKK.KSSK",
+          "KSSK...KDDDDDDDDDDDDDDDDK...KSSK",
+          "KKKK....KKKSSSSSSSSSSKKK....KKKK",
+          "WW........KKKKKKKKKKKK........WW",
+          "WW.YY.....KDDSCWWCSDDK.....YY.WW",
+          "...YY......KDDCCCCDDK......YY...",
+          "............KKKKKKKK............"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "description": "Power weapons for each character. Energy costs, charge times, max live shots, and the shared energy bar stay in data/settings.json.",
+  "weapons": {
+    "spark-shot": {
+      "id": "spark-shot",
+      "name": "Spark Shot",
+      "owner": "kanu",
+      "power": "Lightning",
+      "powerKey": "lightning",
+      "shape": "bolt",
+      "damage": { "normal": 10, "charge1": 25, "charge2": 40 },
+      "speeds": { "normal": 300, "charge1": 320, "charge2": 340 },
+      "lifetimes": { "normal": 1.0, "charge1": 1.0, "charge2": 1.1 },
+      "hitboxes": {
+        "normal": { "width": 14, "height": 6 },
+        "charge1": { "width": 22, "height": 10 },
+        "charge2": { "width": 34, "height": 14 }
+      },
+      "effects": {
+        "normal": { "type": "stun", "seconds": 0.5 },
+        "charge1": { "type": "stun", "seconds": 0.8 },
+        "charge2": { "type": "stun", "seconds": 1.1 }
+      }
+    },
+    "frost-crystal": {
+      "id": "frost-crystal",
+      "name": "Frost Crystal",
+      "owner": "lumi",
+      "power": "Ice and cold",
+      "powerKey": "ice",
+      "shape": "crystal",
+      "damage": { "normal": 10, "charge1": 25, "charge2": 40 },
+      "speeds": { "normal": 320, "charge1": 335, "charge2": 350 },
+      "lifetimes": { "normal": 1.0, "charge1": 1.05, "charge2": 1.15 },
+      "hitboxes": {
+        "normal": { "width": 14, "height": 6 },
+        "charge1": { "width": 22, "height": 10 },
+        "charge2": { "width": 34, "height": 14 }
+      },
+      "effects": {
+        "normal": { "type": "freeze", "size": "small", "seconds": 1.4, "slowSeconds": 2.0, "slowFactor": 0.5 },
+        "charge1": { "type": "freeze", "size": "all", "seconds": 1.8 },
+        "charge2": { "type": "freeze", "size": "all", "seconds": 2.6 }
+      }
+    },
+    "ember-burst": {
+      "id": "ember-burst",
+      "name": "Ember Burst",
+      "owner": "cinder",
+      "power": "Fire and heat",
+      "powerKey": "fire",
+      "shape": "flame",
+      "damage": { "normal": 10, "charge1": 25, "charge2": 40 },
+      "speeds": { "normal": 280, "charge1": 300, "charge2": 320 },
+      "lifetimes": { "normal": 0.65, "charge1": 0.75, "charge2": 0.9 },
+      "hitboxes": {
+        "normal": { "width": 16, "height": 8 },
+        "charge1": { "width": 24, "height": 12 },
+        "charge2": { "width": 36, "height": 16 }
+      },
+      "effects": {
+        "normal": { "type": "burn", "seconds": 2.2, "tickSeconds": 0.5, "tickDamage": 2, "canKill": true },
+        "charge1": { "type": "burn", "seconds": 2.8, "tickSeconds": 0.5, "tickDamage": 3, "canKill": true },
+        "charge2": { "type": "burn", "seconds": 3.4, "tickSeconds": 0.45, "tickDamage": 4, "canKill": true }
+      },
+      "firePatch": {
+        "enabled": true,
+        "seconds": 1.1,
+        "width": 20,
+        "height": 8,
+        "tickSeconds": 0.3,
+        "damage": 4
+      }
+    },
+    "seed-burst": {
+      "id": "seed-burst",
+      "name": "Seed Burst",
+      "owner": "posey",
+      "power": "Plants and nature",
+      "powerKey": "plant",
+      "shape": "seed",
+      "damage": { "normal": 10, "charge1": 25, "charge2": 40 },
+      "speeds": { "normal": 290, "charge1": 310, "charge2": 330 },
+      "lifetimes": { "normal": 0.9, "charge1": 1.0, "charge2": 1.1 },
+      "hitboxes": {
+        "normal": { "width": 12, "height": 8 },
+        "charge1": { "width": 22, "height": 12 },
+        "charge2": { "width": 34, "height": 16 }
+      },
+      "effects": {
+        "normal": { "type": "hold", "size": "small", "seconds": 1.6 },
+        "charge1": { "type": "hold", "size": "all", "seconds": 2.0 },
+        "charge2": { "type": "hold", "size": "all", "seconds": 2.8 }
+      },
+      "vineBurst": {
+        "enabled": true,
+        "seconds": 0.45,
+        "radius": 18
+      }
+    }
+  }
+}

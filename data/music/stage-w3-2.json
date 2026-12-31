@@ -1,0 +1,25 @@
+{
+  "id": "stage-w3-2",
+  "bpm": 138,
+  "bars": 16,
+  "stepsPerBeat": 4,
+  "channels": [
+    {
+      "inst": "pulse12", "vol": 0.44, "gate": 0.72,
+      "notes": "D5 - D5 - F5 - - - E5 - D5 - A4 - D5 - | D5 - D5 - A5 - - - G5 - F5 - E5 - D5 - | Bb4 - Bb4 - D5 - - - F5 - D5 - Bb4 - D5 - | C5 - C5 - E5 - - - G5 - E5 - D5 - C5 - | F5 - F5 - A5 - - - D6 - - - C6 - A5 - | F5 - E5 - D5 - - - A4 - - - D5 - - - | G5 - - - D5 - - - Bb4 - - - D5 - G5 - | A5 - - - E5 - - - C#5 - - - E5 - A5 - | D5 - F5 - Bb5 - - - A5 - F5 - D5 - - - | E5 - G5 - C6 - - - Bb5 - G5 - E5 - - - | D5 - D5 - A5 - - - F5 - D5 - A4 - D5 - | D5 - A5 - D6 - - - C6 - A5 - F5 - - - | Bb4 - D5 - F5 - Bb5 - A5 - F5 - D5 - - - | Bb4 - D5 - G5 - - - F5 - D5 - Bb4 - - - | C#5 - E5 - A5 - - - G5 - E5 - C#5 - - - | D5 - - - - - - - A4 - D5 - - - . ."
+    },
+    {
+      "inst": "pluck", "vol": 0.16,
+      "notes": "D4 . F4 . A4 . F4 . D4 . F4 . A4 . F4 . | D4 . F4 . A4 . F4 . D4 . F4 . A4 . F4 . | Bb3 . D4 . F4 . D4 . Bb3 . D4 . F4 . D4 . | C4 . E4 . G4 . E4 . C4 . E4 . G4 . E4 . | D4 . F4 . A4 . F4 . D4 . F4 . A4 . F4 . | D4 . F4 . A4 . F4 . D4 . F4 . A4 . F4 . | G3 . Bb3 . D4 . Bb3 . G3 . Bb3 . D4 . Bb3 . | A3 . C#4 . E4 . C#4 . A3 . C#4 . E4 . C#4 . | Bb3 . D4 . F4 . D4 . Bb3 . D4 . F4 . D4 . | C4 . E4 . G4 . E4 . C4 . E4 . G4 . E4 . | D4 . F4 . A4 . F4 . D4 . F4 . A4 . F4 . | D4 . F4 . A4 . F4 . D4 . F4 . A4 . F4 . | Bb3 . D4 . F4 . D4 . Bb3 . D4 . F4 . D4 . | G3 . Bb3 . D4 . Bb3 . G3 . Bb3 . D4 . Bb3 . | A3 . C#4 . E4 . C#4 . A3 . C#4 . E4 . C#4 . | D4 . F4 . A4 . F4 . D4 . F4 . A4 . F4 ."
+    },
+    {
+      "inst": "bass-saw", "vol": 0.74,
+      "notes": "D2 . D2 D2 . D2 D2 . D2 . D2 D2 . D2 D3 . | D2 . D2 D2 . D2 D2 . D2 . D2 D2 . D2 D3 . | Bb1 . Bb1 Bb1 . Bb1 Bb1 . Bb1 . Bb1 Bb1 . Bb1 Bb2 . | C2 . C2 C2 . C2 C2 . C2 . C2 C2 . C2 C3 . | D2 . D2 D2 . D2 D2 . D2 . D2 D2 . D2 D3 . | D2 . D2 D2 . D2 D2 . D2 . D2 D2 . D2 D3 . | G1 . G1 G1 . G1 G1 . G1 . G1 G1 . G1 G2 . | A1 . A1 A1 . A1 A1 . A1 . A1 A1 . A1 A2 . | Bb1 . Bb1 Bb1 . Bb1 Bb1 . Bb1 . Bb1 Bb1 . Bb1 Bb2 . | C2 . C2 C2 . C2 C2 . C2 . C2 C2 . C2 C3 . | D2 . D2 D2 . D2 D2 . D2 . D2 D2 . D2 D3 . | D2 . D2 D2 . D2 D2 . D2 . D2 D2 . D2 D3 . | Bb1 . Bb1 Bb1 . Bb1 Bb1 . Bb1 . Bb1 Bb1 . Bb1 Bb2 . | G1 . G1 G1 . G1 G1 . G1 . G1 G1 . G1 G2 . | A1 . A1 A1 . A1 A1 . A1 . A1 A1 . A1 A2 . | D2 . D2 D2 . D2 D2 . D2 . D2 D2 . D2 D3 ."
+    },
+    { "inst": "kick", "vol": 0.72, "notes": "x . . x . . x . x . . x . . x ." },
+    { "inst": "snare", "vol": 0.46, "notes": ". . . . x . . . . . . . x . . ." },
+    { "inst": "hat", "vol": 0.2, "notes": ". x . x . x . x . x . x . x . x" },
+    { "inst": "anvil", "vol": 0.24, "notes": ". . x . . x . . x . . x . x . ." },
+    { "inst": "crash", "vol": 0.3, "everyBars": 8, "offsetBars": 0, "notes": "X . . . . . . . . . . . . . . ." }
+  ]
+}
