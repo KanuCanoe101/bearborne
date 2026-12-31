@@ -7,3 +7,10 @@ node_modules/
 *.log
 .DS_Store
 Thumbs.db
+/freebuff-sites-build/
+
+# Local design notes and reference maps (not part of the public repo)
+/prompts/
+/Reference Maps/
+/PASTE_GUIDE.txt
+/game_prompt_master.txt

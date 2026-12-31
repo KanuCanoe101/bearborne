@@ -36,7 +36,6 @@ This repository holds the game itself: `index.html`, `styles.css`, `src/`, `data
 - `assets/`: bear sprite sheets, music tracks and sound effect files
 - `server.js`: tiny local server for play without GitHub Pages
 - `tools/`: room builders, room checks, and the music and sound builders
-- `prompts/`, `Reference Maps/`, `PASTE_GUIDE.txt`, `game_prompt_master.txt`: design notes and reference material used to build the game
 
 ## Run locally
 
