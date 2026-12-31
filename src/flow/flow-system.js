@@ -6,7 +6,7 @@
 // Menu controls: W/S (and A/D for the stage select grid, options sliders)
 // moves, J/Space/Enter confirms, K/Escape goes back.
 
-const MENU_SCREENS = ['title', 'intro', 'select', 'levels', 'files', 'options', 'ending', 'credits'];
+const MENU_SCREENS = ['title', 'intro', 'select', 'levels', 'files', 'options', 'howto', 'ending', 'credits'];
 export const OPTION_ROWS = ['music', 'sfx', 'scale', 'map'];
 const SCREEN_MUSIC = {
   title: 'title',
@@ -15,6 +15,7 @@ const SCREEN_MUSIC = {
   levels: 'select',
   files: 'select',
   options: 'select',
+  howto: 'title',
   ending: 'ending',
   credits: 'credits'
 };
@@ -25,6 +26,7 @@ const SCREEN_MODES = {
   levels: 'level select',
   files: 'save files',
   options: 'options',
+  howto: 'how to play',
   ending: 'ending',
   credits: 'credits'
 };
@@ -65,6 +67,9 @@ export class FlowSystem {
 
     this.optionsReturn = 'title';
     this.optionRow = 0;
+
+    this.howtoReturn = 'title';
+    this.howtoPage = 0;
 
     this.endingIndex = 0;
     this.creditsScroll = 0;
@@ -120,7 +125,8 @@ export class FlowSystem {
       { id: 'continue', label: t.continue ?? 'CONTINUE', enabled: hasSave },
       { id: 'new', label: t.new ?? 'NEW GAME', enabled: true },
       { id: 'files', label: t.files ?? 'LOAD FILE', enabled: hasSave },
-      { id: 'options', label: t.options ?? 'OPTIONS', enabled: true }
+      { id: 'options', label: t.options ?? 'OPTIONS', enabled: true },
+      { id: 'howto', label: t.howto ?? 'HOW TO PLAY', enabled: true }
     ];
     if (this.titleCursor >= this.titleItems.length) this.titleCursor = 0;
     if (!hasSave && this.titleCursor === 0) {
@@ -268,6 +274,7 @@ export class FlowSystem {
     else if (this.screen === 'levels') this.updateLevels(input);
     else if (this.screen === 'files') this.updateFiles(input);
     else if (this.screen === 'options') this.updateOptions(input);
+    else if (this.screen === 'howto') this.updateHowto(input);
     else if (this.screen === 'ending') this.updateEnding(input);
     else if (this.screen === 'credits') this.updateCredits(dt, input);
   }
@@ -306,6 +313,8 @@ export class FlowSystem {
       this.openFiles('load', 'title');
     } else if (item.id === 'options') {
       this.openOptions('title');
+    } else if (item.id === 'howto') {
+      this.openHowto('title');
     }
   }
 
@@ -656,6 +665,53 @@ export class FlowSystem {
     }
   }
 
+  // ---------- how to play ----------
+
+  openHowto(returnScreen) {
+    this.howtoReturn = returnScreen;
+    this.goTo('howto', {
+      onMid: () => {
+        this.howtoPage = 0;
+        this.message = null;
+      }
+    });
+  }
+
+  howtoPages() {
+    return this.menus.howto?.pages ?? [];
+  }
+
+  // A/D (or left/right) turns the pages, J/Space/A goes on, K/B goes back.
+  updateHowto(input) {
+    const total = Math.max(1, this.howtoPages().length);
+    const close = () => {
+      this.goTo(this.howtoReturn, {
+        onMid: () => {
+          this.buildTitle();
+          this.message = null;
+        }
+      });
+    };
+    if (input.wasPressed('cancel')) {
+      this.sfx.play('menuCancel');
+      close();
+      return;
+    }
+    if (input.wasPressed('confirm')) {
+      this.sfx.play('menuConfirm');
+      if (this.howtoPage + 1 >= total) close();
+      else this.howtoPage += 1;
+      return;
+    }
+    let page = this.howtoPage;
+    if (input.wasPressed('left')) page = Math.max(0, page - 1);
+    else if (input.wasPressed('right')) page = Math.min(total - 1, page + 1);
+    if (page !== this.howtoPage) {
+      this.howtoPage = page;
+      this.sfx.play('menuMove');
+    }
+  }
+
   // ---------- ending and credits ----------
 
   // Step 9A: at the start of the ending the current music fades out fully,
@@ -858,6 +914,10 @@ export class FlowSystem {
     if (screen === 'ending') this.endingIndex = 0;
     if (screen === 'intro') this.introIndex = 0;
     if (screen === 'options') this.optionRow = 0;
+    if (screen === 'howto') {
+      this.howtoPage = 0;
+      this.howtoReturn = 'title';
+    }
     if (screen === 'levels') {
       if (!this.levelsWorld()) {
         this.levelsWorldId = (this.worlds.worlds ?? []).find((w) => (w.levels ?? []).length > 0)?.id ?? null;
@@ -1008,6 +1068,11 @@ export class FlowSystem {
         musicVolume: this.save.options.musicVolume,
         sfxVolume: this.save.options.sfxVolume,
         pixelScale: this.save.options.pixelScale
+      },
+      howto: {
+        page: this.howtoPage,
+        total: Math.max(1, this.howtoPages().length),
+        returnScreen: this.howtoReturn
       },
       endingIndex: this.endingIndex,
       endingTotal: this.menus.ending?.slides?.length ?? 0,

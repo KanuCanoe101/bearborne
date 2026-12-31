@@ -305,7 +305,7 @@ function drawTitle(ctx, game, W, H, view) {
   });
 
   // Title menu.
-  panel(ctx, 58, 106, 214, 98, { fill: 'rgba(20, 13, 44, 0.86)', border: '#6a55a0', inner: 'rgba(255, 255, 255, 0.06)' });
+  panel(ctx, 58, 106, 214, 122, { fill: 'rgba(20, 13, 44, 0.86)', border: '#6a55a0', inner: 'rgba(255, 255, 255, 0.06)' });
   flow.titleItems.forEach((item, i) => {
     const y = 118 + i * 20;
     const selected = i === flow.titleCursor;
@@ -914,6 +914,50 @@ function drawOptions(ctx, game, W, H) {
   font.draw(ctx, texts.footer ?? 'W/S ROW   A/D CHANGE   K BACK', W / 2, 258, { align: 'center', color: '#b9afd2', outline: '#120a28' });
 }
 
+// ---------- how to play ----------
+
+function drawHowTo(ctx, game, W, H) {
+  const flow = game.flow;
+  const texts = game.menus.howto ?? {};
+  const pages = texts.pages ?? [];
+  const total = Math.max(1, pages.length);
+  const pageIndex = clamp(flow.howtoPage, 0, total - 1);
+  const page = pages[pageIndex] ?? { title: '', lines: [] };
+  const font = game.font;
+
+  ctx.fillStyle = '#0d0920';
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#151030';
+  ctx.fillRect(0, 32, W, H - 32);
+  drawStars(ctx, W, flow.time, 24, 70, 0.5);
+  ctx.fillStyle = '#120c28';
+  ctx.fillRect(0, 0, W, 32);
+  ctx.fillStyle = '#ffd45e';
+  ctx.fillRect(0, 31, W, 1);
+  font.draw(ctx, texts.heading ?? 'HOW TO PLAY', 12, 6, { scale: 2, color: '#ffe66b', shadow: '#3a1f5c', shadowOffset: 1 });
+  font.draw(ctx, `${pageIndex + 1} / ${total}`, W - 12, 10, { align: 'right', color: '#cfc6e4' });
+
+  panel(ctx, 26, 42, W - 52, 182, { fill: '#17122e', border: '#6a55a0', inner: 'rgba(255,255,255,0.06)' });
+  font.draw(ctx, page.title ?? '', W / 2, 54, { scale: 2, align: 'center', color: '#ffe66b', shadow: '#3a1f5c', shadowOffset: 1 });
+  ctx.fillStyle = '#55467f';
+  ctx.fillRect(48, 74, W - 96, 1);
+  (page.lines ?? []).forEach((line, i) => {
+    font.draw(ctx, line, W / 2, 86 + i * 17, { align: 'center', color: '#f4efe4' });
+  });
+
+  // Page dots.
+  for (let i = 0; i < total; i++) {
+    const x = W / 2 - (total * 10) / 2 + i * 10 + 3;
+    ctx.fillStyle = i === pageIndex ? '#ffe66b' : '#55467f';
+    ctx.fillRect(x, 206, 5, 5);
+  }
+
+  font.draw(ctx, texts.footer ?? 'A/D: PAGE   J: NEXT   K: BACK', W / 2, 236, { align: 'center', color: '#b9afd2', outline: '#120a2a' });
+  if (texts.padFooter) {
+    font.draw(ctx, texts.padFooter, W / 2, 252, { align: 'center', color: '#b9afd2', outline: '#120a2a' });
+  }
+}
+
 // ---------- ending and credits ----------
 
 function drawEndingArt(ctx, game, W, H, view, art, t) {
@@ -1247,6 +1291,7 @@ export function drawMenuScreens(ctx, game, W, H, view) {
   else if (flow.screen === 'levels') drawLevels(ctx, game, W, H);
   else if (flow.screen === 'files') drawFiles(ctx, game, W, H);
   else if (flow.screen === 'options') drawOptions(ctx, game, W, H);
+  else if (flow.screen === 'howto') drawHowTo(ctx, game, W, H);
   else if (flow.screen === 'ending') drawEnding(ctx, game, W, H, view);
   else if (flow.screen === 'credits') drawCredits(ctx, game, W, H);
   drawTransition(ctx, flow, W, H);

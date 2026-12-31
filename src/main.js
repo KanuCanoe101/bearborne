@@ -229,6 +229,7 @@ async function boot() {
     function frame(now) {
       const elapsed = Math.min((now - last) / 1000, 0.1);
       last = now;
+      input.pollGamepads();
       if (!frozenForTest) {
         accumulator += elapsed;
         let steps = 0;

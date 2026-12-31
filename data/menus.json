@@ -8,7 +8,8 @@
       "continue": "CONTINUE",
       "new": "NEW GAME",
       "files": "LOAD FILE",
-      "options": "OPTIONS"
+      "options": "OPTIONS",
+      "howto": "HOW TO PLAY"
     },
     "disabledNote": {
       "continue": "NO SAVE FILE - START A NEW GAME",
@@ -94,6 +95,49 @@
     "scaleNote": "AUTO FITS THE WINDOW WITH WHOLE-PIXEL SCALING",
     "footer": "W/S ROW   A/D CHANGE   K BACK",
     "savedNote": "CHANGES SAVE AUTOMATICALLY"
+  },
+  "howto": {
+    "heading": "HOW TO PLAY",
+    "footer": "A/D: PAGE   J: NEXT   K: BACK",
+    "padFooter": "GAMEPAD: D-PAD LEFT/RIGHT: PAGE   A: NEXT   B: BACK",
+    "pages": [
+      {
+        "title": "CONTROLS",
+        "lines": [
+          "MOVE: WASD OR D-PAD. JUMP: SPACE OR A.",
+          "DROP THROUGH: S + SPACE. CLIMB: W OR S.",
+          "SHOOT: J OR X. HOLD TO CHARGE, THEN RELEASE.",
+          "SHOOT UP: W + J OR D-PAD UP + X.",
+          "ROLL: K OR B. ROLL UNDER LOW GAPS.",
+          "SHIELD: L OR Y. IT BLOCKS ENEMY SHOTS.",
+          "PAUSE AND SWITCH BEAR: I OR START. OPTIONS: O OR BACK."
+        ]
+      },
+      {
+        "title": "BEARS AND POWERS",
+        "lines": [
+          "KANU: LIGHTNING. CINDER: FIRE. LUMI: ICE. POSEY: PLANTS.",
+          "A BARRIER OPENS WITH ITS MATCHING POWER.",
+          "USE A POWER SHOT OR TOUCH IT WITH THAT SHIELD.",
+          "WRONG POWER? A HINT TELLS YOU WHICH POWER TO USE.",
+          "BEAT A WORLD BOSS TO FREE ITS SISTER BEAR.",
+          "FREE ALL THREE SISTERS TO OPEN THE FINAL BOSS.",
+          "ALL THREE RAINBOW GEMS WEAKEN THE RIFT WARDEN."
+        ]
+      },
+      {
+        "title": "ROOMS AND TIPS",
+        "lines": [
+          "ONE SCREEN IS ONE ROOM. WALK TO AN EDGE TO GO ON.",
+          "PRESS W AT THE STONE DOOR TO ENTER A BOSS ROOM.",
+          "CHECKPOINTS SAVE THE ROOM YOU STAND IN.",
+          "EACH WORLD HIDES ONE RAINBOW GEM IN A SECRET ROOM.",
+          "THE PAUSE SCREEN SHOWS ROOMS YOU HAVE VISITED.",
+          "THE MAZE MAP OPTION TURNS ROOM NAMES ON OR OFF.",
+          "SHOTS USE WEAPON ENERGY. SHIELDS REFILL IN 4 SECONDS."
+        ]
+      }
+    ]
   },
   "gameover": {
     "title": "GAME OVER",

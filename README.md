@@ -13,6 +13,7 @@ This repository holds the game itself: `index.html`, `styles.css`, `src/`, `data
 - Three save files. Saves keep cleared levels, beaten bosses, freed sisters, rainbow gems and settings
 - Options: music volume, sound volume, pixel scale, and a maze map that shows visited rooms on the pause screen with room-name captions
 - A wrong-power cue tells you when a barrier needs a different power
+- HOW TO PLAY on the title menu shows the controls (keyboard and gamepad), the four bear powers, and tips
 - Music and sound effects for every screen, stage, boss, enemy, action and menu
 
 ## Controls
@@ -27,6 +28,10 @@ This repository holds the game itself: `index.html`, `styles.css`, `src/`, `data
 - H: show hitboxes
 - R: reset the stage
 - In menus: W/S moves, A/D changes a value, J/Space/Enter confirms, K/Escape goes back
+
+Gamepad (standard layout): the D-pad or left stick moves. A jumps and confirms. X shoots (hold to charge). B rolls and goes back. Y uses the shield. LB rolls, RB uses the shield, and LT/RT shoot. Back opens options. Start pauses and switches bear. The D-pad moves in menus.
+
+On the title menu, HOW TO PLAY opens the help screen: A/D turns the pages, J goes on, and K goes back.
 
 ## Files
 
@@ -49,4 +54,18 @@ Then open http://127.0.0.1:4173. You can also open `index.html` through any stat
 
 - `bun tools/check-rooms.js`: checks room data, doorways and room fades for every level. Add a level id (for example `bun tools/check-rooms.js w1-2`) to check one level
 - `bun tools/build-world1-rooms.js`, `build-world2-rooms.js`, `build-world3-rooms.js`, `build-final-rooms.js`, `build-test-level-rooms.js`: rebuild the level JSON from the room builders
+- `bun tools/build-final-boss.js`: rebuild the final boss data
 - `bun tools/build-sfx.js`, `bun tools/build-music.js`: rebuild the sound effect and music files from the recipes
+
+## Checks on every push
+
+`.github/workflows/checks.yml` runs on each push and pull request. It runs `bun tools/check-rooms.js`, rebuilds every level, boss, sound and music file from the builders, fails if the rebuilt files differ from the committed files, and test-builds `src/main.js` for the browser.
+
+## Publish checklist
+
+GitHub Pages serves `main` directly. After you push, GitHub rebuilds the site in about a minute.
+
+1. Run `bun tools/check-rooms.js`. All levels must pass.
+2. Run the builders and check `git status`. If a file changed, commit it.
+3. Open https://kanucanoe101.github.io/bearborne/ and check the title screen and the browser console.
+4. If a stage, boss or sound changed, play that part once.

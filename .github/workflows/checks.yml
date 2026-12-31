@@ -1,0 +1,43 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+
+      - name: Check all room levels
+        run: bun tools/check-rooms.js
+
+      - name: Rebuild data and sound files from the builders
+        run: |
+          bun tools/build-world1-rooms.js
+          bun tools/build-world2-rooms.js
+          bun tools/build-world3-rooms.js
+          bun tools/build-final-rooms.js
+          bun tools/build-test-level-rooms.js
+          bun tools/build-final-boss.js
+          bun tools/build-sfx.js
+          bun tools/build-music.js
+
+      - name: Fail if the builders change committed files
+        run: |
+          git status --short
+          if [ -n "$(git status --porcelain)" ]; then
+            git diff
+            echo "::error::The builders changed committed files. Run the builders locally and commit the result."
+            exit 1
+          fi
+
+      - name: Test-build the game for the browser
+        run: bun build src/main.js --target browser --outfile /tmp/bearborne-check.js
