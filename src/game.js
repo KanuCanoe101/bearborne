@@ -202,6 +202,7 @@ export class Game {
     this.camera = new SectionCamera(level, settings.screen);
     this.rooms = new RoomSystem(level);
     this.roomCaption = { name: '', timer: 0 };
+    this.wrongPowerHintTimer = 0;
     this.weapon = new SparkShotWeapon(level, settings, this.weaponsData);
     this.barriers = new BarrierField(this.barriersData, level.barriers ?? []);
     this.stage = new StageFlow(level, settings);
@@ -268,6 +269,7 @@ export class Game {
     this.rooms.reset();
     this.camera.reset(this.player.centerX, this.player.centerY, this.rooms.currentId);
     this.showRoomCaption(this.rooms.current);
+    this.wrongPowerHintTimer = 0;
     this.lastFalls = this.player.falls;
     this.recordedBossDefeats = this.bossSystem.defeats;
     this.finalHandled = false;
@@ -604,8 +606,10 @@ export class Game {
       return;
     }
 
-    // Stage hint timer: the room-name caption fades out.
+    // Stage hints fade out on short timers: the room-name caption and the
+    // wrong-power barrier hint.
     if (this.roomCaption && this.roomCaption.timer > 0) this.roomCaption.timer = Math.max(0, this.roomCaption.timer - dt);
+    if (this.wrongPowerHintTimer > 0) this.wrongPowerHintTimer = Math.max(0, this.wrongPowerHintTimer - dt);
 
     this.updateStageMusic();
 
@@ -693,6 +697,12 @@ export class Game {
       shield: this.shield,
       player: this.player
     });
+    // A shot of the wrong power on a closed power barrier: denied buzz and
+    // the hint bar text. The shot stops at the barrier below.
+    if (this.barriers.wrongEvents.length) {
+      this.wrongPowerHintTimer = 1.8;
+      for (let i = 0; i < this.barriers.wrongEvents.length; i++) this.sfx.play('wrongPower');
+    }
     for (let i = this.weapon.shots.length - 1; i >= 0; i--) {
       if (this.weapon.shots[i].hitBarrier) this.weapon.shots.splice(i, 1);
     }
@@ -850,6 +860,7 @@ export class Game {
       roomSystem: this.rooms ? this.rooms.debugState() : null,
       mazeMap: this.save.options.mazeMap !== false,
       roomCaption: { name: this.roomCaption?.name ?? null, timer: +(this.roomCaption?.timer ?? 0).toFixed(2) },
+      wrongPowerHintTimer: +(this.wrongPowerHintTimer ?? 0).toFixed(2),
       platforms: this.platforms.list.map((p) => ({
         id: p.id,
         x: +p.x.toFixed(2),

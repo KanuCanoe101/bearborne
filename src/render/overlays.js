@@ -144,6 +144,8 @@ export function drawStageOverlays(ctx, game, W, H, palette) {
       drawHintBar(ctx, 'EXIT LOCKED - DEFEAT THE BOSS FIRST', '#ff9b6a', W, palette, stage.exitHintTimer);
     } else if (bossRoom && bossRoom.entryHintTimer > 0) {
       drawHintBar(ctx, 'PRESS W TO ENTER THE BOSS ROOM', '#fff3cf', W, palette, bossRoom.entryHintTimer);
+    } else if (game.wrongPowerHintTimer > 0) {
+      drawHintBar(ctx, 'YOU NEED A DIFFERENT POWER HERE', '#ff9b6a', W, palette, game.wrongPowerHintTimer);
     }
   }
 

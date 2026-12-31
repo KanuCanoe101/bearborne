@@ -1208,6 +1208,16 @@
       "rms": 0.23,
       "bytes": 9042
     },
+    "wrongPower": {
+      "name": "Wrong Power on Barrier",
+      "file": "assets/sfx/wrongPower.wav",
+      "category": "barriers",
+      "volume": 0.7,
+      "throttle": 0.22,
+      "seconds": 0.214,
+      "rms": 0.382,
+      "bytes": 9482
+    },
     "generator": {
       "name": "Kanu Generator Starts",
       "file": "assets/sfx/generator.wav",
