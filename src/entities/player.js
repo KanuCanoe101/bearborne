@@ -244,21 +244,34 @@ export class Player {
       }
     }
 
+    // Roll jump: jump while staying rolled (the low roll body fits tight
+    // spaces). Space works on the ground or in the short coyote window.
+    const jumpHeld = input.isDown('jump');
+    if (this.hurtStunTimer <= 0 && this.jumpBuffer > 0 && (this.onGround || this.coyote > 0)) {
+      this.vy = c.jumpVelocity;
+      this.onGround = false;
+      this.support = null;
+      this.supportType = null;
+      this.coyote = 0;
+      this.jumpBuffer = 0;
+      this.jumpCutAvailable = true;
+      this.landTimer = 0;
+    }
+    // Let go of jump early for a short hop, as in a standing jump.
+    if (this.jumpCutAvailable && !jumpHeld && this.vy < 0) {
+      this.vy *= c.jumpCutMultiplier;
+      this.jumpCutAvailable = false;
+    }
+
     if (this.rollTimer > 0) this.rollTimer = Math.max(0, this.rollTimer - dt);
     const lowGap = !this.canStand();
-    const moving = this.rollTimer > 0 || lowGap;
+    // The dash carries on under a low ceiling and through the air (a roll
+    // jump). It ends only on the ground, once there is room to stand up.
+    const moving = this.rollTimer > 0 || lowGap || !this.onGround;
     this.vx = moving ? this.rollDir * rc.speed : 0;
     this.moveX(dt);
 
-    if (!moving) {
-      if (this.canStand()) {
-        this.finishRoll();
-        this.updateAnimation(dt);
-        return;
-      }
-    } else if (this.rollTimer <= 0 && lowGap && this.canStand()) {
-      // The dash timer ran out under a low ceiling. Keep rolling until there
-      // is room to stand, then stand up at the end of this tick.
+    if (!moving && this.canStand()) {
       this.finishRoll();
       this.updateAnimation(dt);
       return;
@@ -275,6 +288,11 @@ export class Player {
       this.falls++;
       this.reset();
       return;
+    }
+
+    // Just landed and the dash is over: stand up now if there is room.
+    if (this.onGround && this.rollTimer <= 0 && this.canStand()) {
+      this.finishRoll();
     }
     this.updateAnimation(dt);
   }
