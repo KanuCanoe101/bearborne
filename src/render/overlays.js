@@ -117,7 +117,7 @@ export function drawStageOverlays(ctx, game, W, H, palette) {
 
   // Maze aid: short room-name caption at the top of the screen on room entry.
   const cap = game.roomCaption;
-  if (stage.status === 'playing' && cap && cap.timer > 0 && cap.name && game.rooms?.roomMode && game.save?.options?.mazeMap !== false) {
+  if (stage.status === 'playing' && cap && cap.timer > 0 && cap.name && game.rooms?.roomMode && game.mazeAid) {
     const fade = Math.min(1, cap.timer / 0.3);
     const font = `bold 10px ${FONT}`;
     ctx.save();
@@ -169,7 +169,7 @@ function drawSwitchScreen(ctx, game, W, H, palette) {
   // Maze aid option: when on (and the stage is a room maze) the visited-rooms
   // map sits on the right and the sister cards shift left to make room. The
   // cards stay wide enough for the longest power / weapon / shield line.
-  const mapOn = game.save?.options?.mazeMap !== false && Boolean(game.rooms?.roomMode);
+  const mapOn = Boolean(game.mazeAid) && Boolean(game.rooms?.roomMode);
   const cardW = mapOn ? 296 : 300;
   const cardH = 34;
   const gap = 5;

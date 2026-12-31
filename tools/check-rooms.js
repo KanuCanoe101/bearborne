@@ -12,7 +12,7 @@
 //           sits on one room origin and never shows two rooms at once
 // Exits 1 when any check fails; prints each failure under its level.
 import { readFileSync } from 'node:fs';
-import { validateRoomLevel } from './room-kit.js';
+import { SIDES, ROOM_W, ROOM_H, validateRoomLevel } from './room-kit.js';
 import { SectionCamera } from '../src/camera/camera.js';
 import { GROUND_TYPES as W1_GROUND_TYPES } from './build-world1-rooms.js';
 import { GROUND_TYPES as W2_GROUND_TYPES } from './build-world2-rooms.js';
@@ -20,12 +20,8 @@ import { GROUND_TYPES as W3_GROUND_TYPES } from './build-world3-rooms.js';
 import { GROUND_TYPES as TEST_GROUND_TYPES } from './build-test-level-rooms.js';
 
 const GROUND_TYPES = [...W1_GROUND_TYPES, ...W2_GROUND_TYPES, ...W3_GROUND_TYPES, ...TEST_GROUND_TYPES];
-const ROOM_W = 480;
-const ROOM_H = 272;
 const SCREEN = { width: ROOM_W, height: ROOM_H };
 const FLOOR = 14;
-const SIDES = ['left', 'right', 'up', 'down'];
-const OPPOSITE = { left: 'right', right: 'left', up: 'down', down: 'up' };
 const DT = 1 / 120; // fixed game step
 const wall = (ch) => ch === '#'; // '=' one-way platforms never block a walking body
 
@@ -78,7 +74,7 @@ function checkDoors(lv, loaded, problems) {
 // one room origin (never between rooms, so never two rooms at once), the cut
 // to the target room must happen at full black, and the whole fade must end
 // on the target room within the expected time.
-function checkCamera(lv, loaded, problems) {
+function checkCamera(loaded, problems) {
   const camera = new SectionCamera(loaded, SCREEN);
   const fadeDur = loaded.camera.roomFadeSeconds;
   let fades = 0;
@@ -189,7 +185,7 @@ for (const entry of entries) {
   let cam = null;
   if (res.loaded) {
     walks = checkDoors(lv, res.loaded, doorProblems);
-    cam = checkCamera(lv, res.loaded, camProblems);
+    cam = checkCamera(res.loaded, camProblems);
   } else {
     doorProblems.push('skipped: level did not load');
     camProblems.push('skipped: level did not load');

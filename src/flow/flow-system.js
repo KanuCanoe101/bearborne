@@ -7,6 +7,7 @@
 // moves, J/Space/Enter confirms, K/Escape goes back.
 
 const MENU_SCREENS = ['title', 'intro', 'select', 'levels', 'files', 'options', 'ending', 'credits'];
+export const OPTION_ROWS = ['music', 'sfx', 'scale', 'map'];
 const SCREEN_MUSIC = {
   title: 'title',
   intro: 'title',
@@ -617,7 +618,7 @@ export class FlowSystem {
   }
 
   updateOptions(input) {
-    const rows = ['music', 'sfx', 'scale', 'map'];
+    const rows = OPTION_ROWS;
     if (input.wasPressed('cancel') || input.wasPressed('options')) {
       this.sfx.play('menuCancel');
       this.goTo(this.optionsReturn, {

@@ -90,6 +90,13 @@ export class BarrierField {
     return Boolean(b.def?.powers && power && b.def.powers[power]);
   }
 
+  // True when a closed, blocking barrier is waiting for a different power:
+  // wrong-power hits get the cue instead of opening it.
+  refuses(b, power) {
+    if (b.zone || b.active || !this.isBlocking(b) || this.accepts(b, power)) return false;
+    return Object.keys(b.def?.powers ?? {}).length > 0;
+  }
+
   activate(b, power) {
     if (b.active || !this.accepts(b, power)) return false;
     const entry = b.def.powers[power];
@@ -119,14 +126,11 @@ export class BarrierField {
       for (const shot of ctx.shots) {
         for (const b of this.instances) {
           if (!overlap(shot, b)) continue;
-          // A closed barrier that takes another power: the shot stops here
-          // (game.js removes it) and the player gets a wrong-power cue.
-          if (!b.zone && !b.active && this.isBlocking(b) && !this.accepts(b, power)) {
-            const opens = Object.keys(b.def?.powers ?? {}).length > 0;
-            if (opens) this.wrongEvents.push({ id: b.id, type: b.type, power });
+          if (b.active || !this.accepts(b, power)) {
+            // The shot stops here (game.js removes it); a wrong power adds a cue.
+            if (this.refuses(b, power)) this.wrongEvents.push({ id: b.id, type: b.type, power });
             continue;
           }
-          if (b.active || !this.accepts(b, power)) continue;
           if (this.activate(b, power)) shot.hitBarrier = true;
         }
       }
@@ -139,9 +143,8 @@ export class BarrierField {
       for (const b of this.instances) {
         if (!overlap(box, b)) continue;
         if (b.active || !this.accepts(b, power)) {
-          // Wrong power: same cue as a wrong-power shot, with a cooldown.
-          const opens = Object.keys(b.def?.powers ?? {}).length > 0;
-          if (!b.zone && !b.active && this.isBlocking(b) && opens && b.wrongShieldCooldown <= 0) {
+          // Same cue as a wrong-power shot, with a cooldown.
+          if (this.refuses(b, power) && b.wrongShieldCooldown <= 0) {
             b.wrongShieldCooldown = SHIELD_WRONG_COOLDOWN;
             this.wrongEvents.push({ id: b.id, type: b.type, power, source: 'shield' });
           }

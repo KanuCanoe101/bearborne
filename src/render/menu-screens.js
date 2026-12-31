@@ -2,6 +2,7 @@
 // options, ending, credits, game over, stage clear, and pixel-wipe
 // transitions. Menus use the bitmap font from data/pixel-font.json; character
 // art is always the copied bear sprite sheets.
+import { OPTION_ROWS } from '../flow/flow-system.js';
 
 const RAINBOW = ['#ff6b6b', '#ffb347', '#ffe14a', '#6fd85a', '#39e6ff', '#b07cff'];
 const GEM_ROWS = [
@@ -845,7 +846,7 @@ function drawOptions(ctx, game, W, H) {
   const texts = game.menus.options ?? {};
   const font = game.font;
   const opts = flow.save.options;
-  const rows = ['music', 'sfx', 'scale', 'map'];
+  const rows = OPTION_ROWS;
 
   ctx.fillStyle = '#0d0920';
   ctx.fillRect(0, 0, W, H);
@@ -871,13 +872,10 @@ function drawOptions(ctx, game, W, H) {
     const label = texts.rows?.[row] ?? row.toUpperCase();
     font.draw(ctx, label, 70, y, { scale: 2, color: selected ? '#ffe66b' : '#fff3cf', shadow: '#120a2a', shadowOffset: 1 });
 
-    if (row === 'scale') {
-      const val = opts.pixelScale === 'auto' ? (texts.scaleAuto ?? 'AUTO') : `${opts.pixelScale}X`;
-      font.draw(ctx, '<', 320, y, { scale: 2, color: selected ? '#39e6ff' : '#756c94' });
-      font.draw(ctx, val, 372, y, { scale: 2, align: 'center', color: selected ? '#39e6ff' : '#cfc6e4' });
-      font.draw(ctx, '>', 420, y, { scale: 2, color: selected ? '#39e6ff' : '#756c94' });
-    } else if (row === 'map') {
-      const val = opts.mazeMap !== false ? (texts.mapOn ?? 'ON') : (texts.mapOff ?? 'OFF');
+    if (row === 'scale' || row === 'map') {
+      const val = row === 'scale'
+        ? (opts.pixelScale === 'auto' ? (texts.scaleAuto ?? 'AUTO') : `${opts.pixelScale}X`)
+        : (opts.mazeMap !== false ? (texts.mapOn ?? 'ON') : (texts.mapOff ?? 'OFF'));
       font.draw(ctx, '<', 320, y, { scale: 2, color: selected ? '#39e6ff' : '#756c94' });
       font.draw(ctx, val, 372, y, { scale: 2, align: 'center', color: selected ? '#39e6ff' : '#cfc6e4' });
       font.draw(ctx, '>', 420, y, { scale: 2, color: selected ? '#39e6ff' : '#756c94' });

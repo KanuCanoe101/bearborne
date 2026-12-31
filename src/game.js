@@ -121,6 +121,11 @@ export class Game {
     return this.shieldBank.current;
   }
 
+  // Maze aid option: visited-rooms map on the pause screen and room captions.
+  get mazeAid() {
+    return this.save.options.mazeMap !== false;
+  }
+
   // ---------- Step 7: options, progress, stage entry ----------
 
   // Push saved options into the live audio and video settings. main.js listens
@@ -858,7 +863,7 @@ export class Game {
       playerScreenX: +(this.player.centerX - this.camera.viewX).toFixed(2),
       camera: this.camera.debugState(),
       roomSystem: this.rooms ? this.rooms.debugState() : null,
-      mazeMap: this.save.options.mazeMap !== false,
+      mazeMap: this.mazeAid,
       roomCaption: { name: this.roomCaption?.name ?? null, timer: +(this.roomCaption?.timer ?? 0).toFixed(2) },
       wrongPowerHintTimer: +(this.wrongPowerHintTimer ?? 0).toFixed(2),
       platforms: this.platforms.list.map((p) => ({
