@@ -1,19 +1,53 @@
-// Section camera. It never follows the player freely.
+// Stage camera. It never follows the player freely.
 //
-// A stage is a grid of screens: 240 px wide (half of the 480 px view) and
-// 272 px tall (one full view). The camera centers one screen column and shows
-// one screen row. Focus changes only when the player's center reaches the
-// midpoint of the next or previous section column, or leaves the current
-// screen row (top or bottom edge) while another screen row exists above or
-// below. That hysteresis stops jitter at a trigger line, and the player stays
-// visible while it waits.
+// Rooms (maze levels, `level.roomMode`): one room is exactly one screen
+// (480 x 272 px). The camera always shows one whole room. When the player
+// leaves the current room through an edge opening, RoomSystem switches the
+// current room and calls showRoom(): the camera moves to the new room in one
+// quick slide (level.camera.roomSlideSeconds) and stays locked to that room
+// until the next room change. There is no 50% crossing rule.
 //
-// Row 0 is the ground screen (world y 0..272). Row 1 is the screen above it
-// (world y -272..0), and so on: the camera y for row r is -r * viewHeight.
+// Sections (older levels): a stage is a grid of screens 240 px wide and
+// 272 px tall. The camera centers one screen column and shows one screen row.
+// Focus changes only when the player's center reaches the midpoint of the
+// next or previous section column, or leaves the current screen row. Row 0 is
+// the ground screen (world y 0..272). Row 1 is the screen above it (world y
+// -272..0), and so on: the camera y for row r is -r * viewHeight.
+//
+// Boss rooms hold one fixed view while active (lockAt / unlock) in both
+// layouts.
 export class SectionCamera {
   constructor(level, screen) {
     this.viewWidth = screen.width;
     this.viewHeight = screen.height;
+    this.roomMode = Boolean(level.roomMode && Array.isArray(level.rooms) && level.rooms.length > 0);
+
+    if (this.roomMode) {
+      this.rooms = level.rooms;
+      this.roomById = level.roomById ?? new Map(level.rooms.map((r) => [r.id, r]));
+      this.findRoomAt = level.roomAtPoint ?? (() => null);
+      this.roomWidth = level.roomWidth ?? screen.width;
+      this.roomHeight = level.roomHeight ?? screen.height;
+      this.sectionWidth = this.roomWidth;
+      this.sectionCount = this.rooms.length;
+      this.sections = this.rooms;
+      this.screenAt = null;
+      this.maxRow = Math.max(0, ...this.rooms.map((r) => r.row));
+      this.fullMaxX = Math.max(0, level.pixelWidth - screen.width);
+      this.maxX = this.fullMaxX;
+      this.triggerPercent = 0;
+      this.duration = Math.max(0, level.camera.roomSlideSeconds ?? 0.12);
+      this.rowEdge = 0;
+      this.startRoomId = level.startRoomId ?? this.rooms[0].id;
+      this.locked = false;
+      this.lockX = null;
+      this.lockY = null;
+      this.lockName = null;
+      this.room = null;
+      this.reset();
+      return;
+    }
+
     this.fullMaxX = Math.max(0, level.pixelWidth - screen.width);
     // The stage can keep its normal camera limit when extra boss sections are
     // added at the end of the map. lockAt() may still move past this limit.
@@ -69,11 +103,76 @@ export class SectionCamera {
     return section;
   }
 
-  reset(worldX = 0, worldY = null) {
+  // Rooms: put the view on one room. The quick slide runs unless `instant`
+  // is true. A locked view keeps its position (boss room) but follows the
+  // room in the HUD.
+  focusRoom(room, instant = false) {
+    if (!room) return;
+    this.room = room;
+    this.section = room.index;
+    this.row = room.row;
+    if (this.locked) return;
+    const toX = room.x;
+    const toY = room.y;
+    if (instant || (this.x === toX && this.y === toY)) {
+      this.x = toX;
+      this.y = toY;
+      this.fromX = toX;
+      this.toX = toX;
+      this.fromY = toY;
+      this.toY = toY;
+      this.elapsed = 0;
+      this.moving = false;
+      return;
+    }
+    this.fromX = this.x;
+    this.fromY = this.y;
+    this.toX = toX;
+    this.toY = toY;
+    this.elapsed = 0;
+    this.moving = this.duration > 0;
+    if (!this.moving) {
+      this.x = toX;
+      this.y = toY;
+    }
+  }
+
+  // Called by the game when the player enters another room.
+  showRoom(room) {
+    if (!this.roomMode || !room) return;
+    if (this.locked) {
+      this.room = room;
+      this.section = room.index;
+      this.row = room.row;
+      return;
+    }
+    this.focusRoom(room, false);
+  }
+
+  reset(worldX = 0, worldY = null, roomId = null) {
     this.locked = false;
     this.lockX = null;
     this.lockY = null;
     this.lockName = null;
+
+    if (this.roomMode) {
+      let room = roomId ? (this.roomById.get(roomId) ?? null) : null;
+      if (!room && worldY != null) room = this.findRoomAt(worldX, worldY);
+      if (!room) room = this.roomById.get(this.startRoomId) ?? this.rooms[0];
+      this.room = room;
+      this.section = room.index;
+      this.row = room.row;
+      this.x = room.x;
+      this.y = room.y;
+      this.fromX = this.x;
+      this.toX = this.x;
+      this.fromY = this.y;
+      this.toY = this.y;
+      this.elapsed = 0;
+      this.moving = false;
+      return;
+    }
+
     this.section = this.sectionForX(worldX);
     this.row = worldY == null ? 0 : this.rowForY(worldY);
     this.x = this.desiredX(this.section);
@@ -87,15 +186,31 @@ export class SectionCamera {
   }
 
   // Boss rooms hold one fixed screen view while active. `worldRow` defaults
-  // to 0: boss chambers live on the ground screen row.
+  // to 0: boss chambers live on the ground screen row. In room levels the
+  // room under the locked view gives the room index and name.
   lockAt(worldX, section = null, name = null, worldRow = 0) {
     this.locked = true;
     this.lockX = Math.max(0, Math.min(this.fullMaxX, Math.round(worldX)));
-    this.row = Math.max(0, Math.min(this.maxRow, worldRow));
-    this.lockY = this.desiredY(this.row);
+    const row = Math.max(0, Math.min(this.maxRow, worldRow));
+    this.lockY = -row * this.viewHeight;
     this.lockName = name;
-    if (Number.isInteger(section)) {
-      this.section = Math.max(0, Math.min(this.sectionCount - 1, section));
+    if (this.roomMode) {
+      const room = this.findRoomAt(this.lockX + this.roomWidth - 1, this.lockY + this.roomHeight - 1);
+      if (room) {
+        this.room = room;
+        this.section = room.index;
+        this.row = room.row;
+      } else {
+        this.row = row;
+        if (Number.isInteger(section)) {
+          this.section = Math.max(0, Math.min(this.sectionCount - 1, section));
+        }
+      }
+    } else {
+      this.row = row;
+      if (Number.isInteger(section)) {
+        this.section = Math.max(0, Math.min(this.sectionCount - 1, section));
+      }
     }
     this.x = this.lockX;
     this.y = this.lockY;
@@ -114,6 +229,27 @@ export class SectionCamera {
     this.lockName = null;
   }
 
+  advanceSlide(dt) {
+    if (!this.moving) return;
+    if (this.duration <= 0) {
+      this.x = this.toX;
+      this.y = this.toY;
+      this.moving = false;
+      return;
+    }
+    this.elapsed += dt;
+    const t = Math.min(1, this.elapsed / this.duration);
+    const eased = 1 - Math.pow(1 - t, 3); // quick ease-out
+    this.x = this.fromX + (this.toX - this.fromX) * eased;
+    this.y = this.fromY + (this.toY - this.fromY) * eased;
+    // Small tolerance: 24 steps of 1/120 s must finish on time, not one tick late.
+    if (this.elapsed >= this.duration - 1e-9) {
+      this.x = this.toX;
+      this.y = this.toY;
+      this.moving = false;
+    }
+  }
+
   update(dt, playerCenterX, playerCenterY = null) {
     if (this.locked) {
       this.x = this.lockX;
@@ -121,6 +257,14 @@ export class SectionCamera {
       this.moving = false;
       return;
     }
+
+    if (this.roomMode) {
+      // Room levels: the camera only moves when showRoom() starts a slide to
+      // the new room. It never follows the player.
+      this.advanceSlide(dt);
+      return;
+    }
+
     const S = this.sectionWidth;
     const threshold = this.triggerPercent * S;
 
@@ -165,24 +309,7 @@ export class SectionCamera {
       }
     }
 
-    if (!this.moving) return;
-    if (this.duration <= 0) {
-      this.x = this.toX;
-      this.y = this.toY;
-      this.moving = false;
-      return;
-    }
-    this.elapsed += dt;
-    const t = Math.min(1, this.elapsed / this.duration);
-    const eased = 1 - Math.pow(1 - t, 3); // quick ease-out
-    this.x = this.fromX + (this.toX - this.fromX) * eased;
-    this.y = this.fromY + (this.toY - this.fromY) * eased;
-    // Small tolerance: 24 steps of 1/120 s must finish on time, not one tick late.
-    if (this.elapsed >= this.duration - 1e-9) {
-      this.x = this.toX;
-      this.y = this.toY;
-      this.moving = false;
-    }
+    this.advanceSlide(dt);
   }
 
   // Integer world x used by the renderer so every pixel stays aligned.
@@ -198,11 +325,12 @@ export class SectionCamera {
 
   get sectionName() {
     if (this.locked && this.lockName) return this.lockName;
+    if (this.roomMode) return this.room?.name ?? this.rooms[0]?.name ?? 'Room';
     return this.screenName(this.section, this.row);
   }
 
   debugState() {
-    return {
+    const state = {
       section: this.section,
       sectionCount: this.sectionCount,
       sectionName: this.sectionName,
@@ -221,7 +349,19 @@ export class SectionCamera {
       lockX: this.lockX,
       lockY: this.lockY,
       bounds: [0, this.maxX],
-      fullBounds: [0, this.fullMaxX]
+      fullBounds: [0, this.fullMaxX],
+      roomMode: this.roomMode
     };
+    if (this.roomMode) {
+      state.roomId = this.room?.id ?? null;
+      state.roomCol = this.room?.col ?? null;
+      state.roomRow = this.room?.row ?? null;
+      state.roomOriginX = this.room?.x ?? null;
+      state.roomOriginY = this.room?.y ?? null;
+      state.roomWidth = this.roomWidth;
+      state.roomHeight = this.roomHeight;
+      state.slideSeconds = this.duration;
+    }
+    return state;
   }
 }

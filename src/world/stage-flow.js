@@ -25,6 +25,8 @@ export class StageFlow {
         x,
         y,
         respawnX: def.respawnX ?? def.x,
+        // Room mazes store the current room with the checkpoint position.
+        roomId: null,
         active: false,
         flash: 0,
         box: { x, y, w, h },
@@ -77,6 +79,7 @@ export class StageFlow {
     this.deathReason = null;
     for (const cp of this.checkpoints) {
       cp.active = false;
+      cp.roomId = null;
       cp.flash = 0;
     }
     for (const gate of this.gates) {
@@ -128,11 +131,12 @@ export class StageFlow {
     return this.checkpoints.find((cp) => cp.id === this.activeCheckpointId) ?? null;
   }
 
-  activateCheckpoint(cp) {
+  activateCheckpoint(cp, roomId = null) {
     const active = this.activeCheckpoint();
     if (active && cp.index <= active.index) return;
     for (const other of this.checkpoints) other.active = false;
     cp.active = true;
+    cp.roomId = roomId ?? null;
     cp.flash = this.cfg.checkpointFlashSeconds;
     this.activeCheckpointId = cp.id;
   }
@@ -194,7 +198,7 @@ export class StageFlow {
       if (cp.active) continue;
       const active = this.activeCheckpoint();
       if (active && cp.index < active.index) continue;
-      if (overlap(body, cp.trigger)) this.activateCheckpoint(cp);
+      if (overlap(body, cp.trigger)) this.activateCheckpoint(cp, opts.roomId ?? null);
     }
 
     // The exit zone can be locked by the game (for example, until the world
@@ -227,6 +231,7 @@ export class StageFlow {
         w: cp.w,
         h: cp.h,
         respawnX: cp.respawnX,
+        roomId: cp.roomId ?? null,
         feetY: cp.feetY,
         active: cp.active,
         flash: +cp.flash.toFixed(3),

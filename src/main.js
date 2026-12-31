@@ -49,7 +49,7 @@ async function boot() {
       loadJson('data/sfx.json'),
       loadJson('data/pixel-font.json')
     ]);
-    const level = loadSectionLevel(rawLevel, settings.camera);
+    const level = loadSectionLevel(rawLevel, settings.camera, settings.room);
 
     // Step 8A: preload every world level listed in worlds.json into a bank so
     // stage select can enter any level without loading mid-game.
@@ -63,7 +63,7 @@ async function boot() {
     const finalLevel = worlds.finalBoss?.level;
     if (finalLevel?.levelData && !levelPaths.includes(finalLevel.levelData)) levelPaths.push(finalLevel.levelData);
     const rawWorldLevels = await Promise.all(levelPaths.map((p) => loadJson(p)));
-    const levelBank = new Map(levelPaths.map((p, i) => [p, loadSectionLevel(rawWorldLevels[i], settings.camera)]));
+    const levelBank = new Map(levelPaths.map((p, i) => [p, loadSectionLevel(rawWorldLevels[i], settings.camera, settings.room)]));
 
     const assets = new AssetStore(animations);
     // Load all four copied bear packs for the shared character system.
@@ -164,6 +164,7 @@ async function boot() {
       anim: document.getElementById('status-anim'),
       pos: document.getElementById('status-pos'),
       cam: document.getElementById('status-cam'),
+      camLabel: document.getElementById('status-cam-label'),
       view: document.getElementById('status-view')
     };
 
@@ -181,7 +182,10 @@ async function boot() {
       setText(els.anim, `${p.anim} ${p.currentFrame() + 1}/${meta.frames}`);
       setText(els.pos, `${Math.round(p.x)}, ${Math.round(p.y)}`);
       const rowNote = cam.maxRow > 0 ? (cam.row > 0 ? ` ↑${cam.row}` : ' ↓0') : '';
-      setText(els.cam, `${cam.section + 1}/${cam.sectionCount}${rowNote} · ${cam.sectionName}`);
+      setText(els.camLabel, cam.roomMode ? 'ROOM' : 'SECTION');
+      setText(els.cam, cam.roomMode
+        ? `${cam.section + 1}/${cam.sectionCount} · ${cam.sectionName}`
+        : `${cam.section + 1}/${cam.sectionCount}${rowNote} · ${cam.sectionName}`);
       const scaleText = displayInfo.integer
         ? `${displayInfo.scale}×`
         : `${displayInfo.scale.toFixed(2)}× fit`;
@@ -258,8 +262,13 @@ async function boot() {
         // Keep the boss-room camera locked when teleporting inside it, so
         // debug jumps behave like walking to that spot.
         const roomCam = game.bossSystem.inRoom ? game.bossSystem.room?.camera : null;
-        if (roomCam) game.camera.lockAt(roomCam.x, roomCam.section, roomCam.name);
-        else game.camera.reset(game.player.centerX, game.player.centerY);
+        if (roomCam) {
+          game.rooms?.syncTo(game.player.centerX, game.player.centerY);
+          game.camera.lockAt(roomCam.x, roomCam.section, roomCam.name);
+        } else {
+          game.rooms?.syncTo(game.player.centerX, game.player.centerY);
+          game.camera.reset(game.player.centerX, game.player.centerY, game.rooms?.currentId ?? null);
+        }
         game.render();
         return game.debugState();
       },

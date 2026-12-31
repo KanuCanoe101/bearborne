@@ -1,6 +1,7 @@
 import { Player } from './entities/player.js';
 import { MovingPlatforms } from './world/moving-platforms.js';
 import { SectionCamera } from './camera/camera.js';
+import { RoomSystem } from './world/room-system.js';
 import { TestRenderer } from './render/test-renderer.js';
 import { SparkShotWeapon } from './combat/weapon.js';
 import { ShieldBank } from './combat/shield.js';
@@ -199,6 +200,7 @@ export class Game {
     this.player = new Player(level, settings, this.animations);
     this.platforms = new MovingPlatforms(level.movingPlatforms);
     this.camera = new SectionCamera(level, settings.screen);
+    this.rooms = new RoomSystem(level);
     this.weapon = new SparkShotWeapon(level, settings, this.weaponsData);
     this.barriers = new BarrierField(this.barriersData, level.barriers ?? []);
     this.stage = new StageFlow(level, settings);
@@ -262,7 +264,8 @@ export class Game {
     this.barriers.reset();
     this.testRange.reset();
     this.syncGemPickups();
-    this.camera.reset(this.player.centerX, this.player.centerY);
+    this.rooms.reset();
+    this.camera.reset(this.player.centerX, this.player.centerY, this.rooms.currentId);
     this.lastFalls = this.player.falls;
     this.recordedBossDefeats = this.bossSystem.defeats;
     this.finalHandled = false;
@@ -280,6 +283,7 @@ export class Game {
     const x = cp ? cp.respawnX : this.player.spawn.x;
     const y = cp ? cp.feetY - standH : this.player.spawn.y;
     const facing = cp ? 1 : (this.player.spawn.facing ?? 1);
+    const cpRoomId = cp?.roomId ?? null;
     this.player.reviveAt(x, y, facing, this.settings.lives.respawnInvincibleSeconds);
     this.enemySystem.reset();
     this.platforms.reset();
@@ -292,11 +296,22 @@ export class Game {
     this.hazards.reset();
     this.player.shielded = false;
     this.stage.resetAfterRespawn();
-    this.camera.reset(this.player.centerX, this.player.centerY);
+    this.rooms.syncTo(this.player.centerX, this.player.centerY, cpRoomId);
+    this.camera.reset(this.player.centerX, this.player.centerY, cpRoomId);
     this.lastFalls = this.player.falls;
     this.recordedBossDefeats = this.bossSystem.defeats;
     this.sfx.chargeStop();
     this.snapshotSfx();
+  }
+
+  // Keep the room system and the camera in step after a move that is not a
+  // doorway crossing (boss door, boss exit, debug teleport).
+  syncRoom(roomId = null) {
+    if (!this.rooms) return null;
+    const before = this.rooms.currentId;
+    const room = this.rooms.syncTo(this.player.centerX, this.player.centerY, roomId);
+    if (room && room.id !== before) this.camera.showRoom(room);
+    return room;
   }
 
   // GAME OVER -> CONTINUE: 3 lives again, respawn at the last checkpoint.
@@ -597,6 +612,7 @@ export class Game {
         camera: this.camera,
         stage: this.stage
       });
+      this.syncRoom();
       this.syncBossProgress();
       const finalEnding = this.checkFinalVictory();
       this.syncHurtSound();
@@ -632,6 +648,11 @@ export class Game {
     if (!wasOnGround && this.player.onGround) this.sfx.play('land');
     else if (wasOnGround && !this.player.onGround && this.player.vy < 0) this.sfx.play('jump');
     this.shieldBank.update(dt, this.input, this.player);
+
+    // Room mazes: leaving the current room through an edge opening switches
+    // the current room and moves the camera to it.
+    const roomMove = this.rooms.update(this.player);
+    if (roomMove) this.camera.showRoom(this.rooms.current);
 
     // Snapshots for combat feedback sounds this tick. Pickups, checkpoints
     // and gates are handled by the sound director.
@@ -692,13 +713,17 @@ export class Game {
     this.hazards.update(dt, { player: this.player });
     this.collectGems();
     this.player.shielded = this.shield.active;
-    this.stage.update(dt, this.player, this.enemySystem.enemies, { exitOpen: this.exitOpen() });
+    this.stage.update(dt, this.player, this.enemySystem.enemies, { exitOpen: this.exitOpen(), roomId: this.rooms.currentId });
+    const bossWasInRoom = this.bossSystem.inRoom;
     this.bossSystem.update(dt, {
       player: this.player,
       shield: this.shield,
       camera: this.camera,
       stage: this.stage
     });
+    // Only a boss door move (into or out of the boss room) syncs the room.
+    // Normal walking is handled by RoomSystem's edge rule alone.
+    if (this.bossSystem.inRoom || bossWasInRoom) this.syncRoom();
     this.syncBossProgress();
     if (this.checkFinalVictory()) {
       this.input.endFrame();
@@ -804,6 +829,7 @@ export class Game {
       player: this.player.debugState(),
       playerScreenX: +(this.player.centerX - this.camera.viewX).toFixed(2),
       camera: this.camera.debugState(),
+      roomSystem: this.rooms ? this.rooms.debugState() : null,
       platforms: this.platforms.list.map((p) => ({
         id: p.id,
         x: +p.x.toFixed(2),

@@ -3,7 +3,17 @@
     "width": 480,
     "height": 272
   },
+  "room": {
+    "description": "One room is exactly one screen: 480 x 272 px = 30 x 17 tiles of 16 px. The camera shows one whole room at a time and never scrolls or follows the player. Linked rooms move the view in one short slide (slideSeconds) and the player appears at the matching edge of the new room.",
+    "width": 480,
+    "height": 272,
+    "tileSize": 16,
+    "tilesWide": 30,
+    "tilesHigh": 17,
+    "slideSeconds": 0.12
+  },
   "camera": {
+    "description": "Old section camera for levels without rooms (the 12 world levels and the final level until they are converted). trigger is the 50% crossing point and transitionSeconds is the slide time. Room levels use room.slideSeconds instead.",
     "trigger": 0.5,
     "transitionSeconds": 0.2
   },
