@@ -13,7 +13,7 @@
     "slideSeconds": 0.12
   },
   "camera": {
-    "description": "Old section camera for levels without rooms (the 12 world levels and the final level until they are converted). trigger is the 50% crossing point and transitionSeconds is the slide time. Room levels use room.slideSeconds instead.",
+    "description": "Section camera for older levels stored as half-screen sections (kept for legacy section data; every stage now uses rooms). trigger is the 50% crossing point and transitionSeconds is the slide time. Room levels use room.slideSeconds instead.",
     "trigger": 0.5,
     "transitionSeconds": 0.2
   },
