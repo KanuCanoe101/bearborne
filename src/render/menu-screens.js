@@ -332,9 +332,6 @@ function drawTitle(ctx, game, W, H, view) {
   font.draw(ctx, menus.footer ?? 'W/S SELECT   J CONFIRM', W / 2, 252, {
     align: 'center', color: '#b9afd2', outline: '#120a2a'
   });
-  font.draw(ctx, menus.version ?? '', W / 2, 263, {
-    align: 'center', color: '#756c94', outline: '#120a2a'
-  });
 }
 
 // ---------- intro ----------

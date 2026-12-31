@@ -57,7 +57,7 @@
     "optionSteps": { "volume": 5, "scales": ["auto", 1, 2, 3, 4, 5, 6] }
   },
   "characters": {
-    "testUnlockAll": true,
+    "testUnlockAll": false,
     "startingCharacter": "kanu"
   },
   "gems": {

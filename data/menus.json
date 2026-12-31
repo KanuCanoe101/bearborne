@@ -15,8 +15,7 @@
       "continue": "NO SAVE FILE - START A NEW GAME",
       "files": "NO SAVE FILE TO LOAD"
     },
-    "footer": "W/S SELECT   J / SPACE CONFIRM",
-    "version": "STEP 9B - SOUND EFFECTS"
+    "footer": "W/S SELECT   J / SPACE CONFIRM"
   },
   "intro": {
     "skipHint": "J / SPACE: NEXT   K: SKIP",
@@ -55,7 +54,7 @@
     "sistersLabel": "SISTERS",
     "gemsLabel": "GEMS",
     "cleared": "CLEARED",
-    "open": "OPEN - PLAY TEST STAGE",
+    "open": "OPEN - PLAY STAGE",
     "finalLocked": "LOCKED - FREE ALL 3 SISTERS",
     "finalOpen": "OPEN - ALL SISTERS FREE",
     "footer": "WASD MOVE  J OPEN  I SAVE FILES  O OPTIONS  K TITLE",

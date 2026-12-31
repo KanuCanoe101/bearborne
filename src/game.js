@@ -222,11 +222,11 @@ export class Game {
   }
 
   // Enter the stage picked on the stage select screen. World levels carry a
-  // levelData key into the preloaded level bank; the test stage has none and
-  // keeps the already-loaded test level.
+  // levelData key into the preloaded level bank. Load the picked level every
+  // time so all level-bound systems (including rooms) start fresh.
   startStage(world, level) {
     const loaded = level?.levelData ? this.levelBank.get(level.levelData) : null;
-    if (loaded && loaded !== this.level) this.loadLevel(loaded);
+    if (loaded) this.loadLevel(loaded);
     this.flow.activeWorldId = world?.id ?? null;
     this.flow.activeLevel = level ?? null;
     this.resetStage();

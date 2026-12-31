@@ -7,7 +7,7 @@ A 16-bit bear action platformer that runs in your browser.
 This repository holds the game itself: `index.html`, `styles.css`, `src/`, `data/` and `assets/`. GitHub Pages serves these files directly, so there is no build step for the site. To update the game, change the files and push to `main`; GitHub Pages rebuilds the site by itself in about a minute.
 
 - Four bears with their own shot and shield: Kanu (lightning), Cinder (fire), Lumi (ice) and Posey (plants)
-- Three worlds of four levels each (Lumi's World, Cinder's World, Posey's World), the Dunes Dojo test stage, and the final boss, Rift Warden
+- Three worlds of four levels each (Lumi's World, Cinder's World, Posey's World) and the final boss, Rift Warden
 - Every level is a maze of screen-sized rooms. Each room change fades to black, cuts to the next room, and fades back in
 - Roll under low gaps, climb ladders, charge shots, and use the right power on barriers, vines, ice and more
 - Three save files. Saves keep cleared levels, beaten bosses, freed sisters, rainbow gems and settings

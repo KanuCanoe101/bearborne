@@ -1,6 +1,6 @@
 // Debug helper: reachability report for one room level, read from data/.
 //   bun tools/debug-reach.js w1-2 [fromCol] [toCol]
-// Any level id from data/worlds.json works (w1-1..w1-4, w1-test, w2-1..w2-4,
+// Any level id from data/worlds.json works (w1-1..w1-4, w2-1..w2-4,
 // w3-1..w3-4, w4-final). Prints the stats, the problems, then one line per
 // world tile column: X marks a reachable standing spot.
 import { readFileSync } from 'node:fs';
