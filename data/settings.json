@@ -105,6 +105,7 @@
   "weapon": {
     "id": "spark-shot",
     "energyMax": 20,
+    "energySegments": 3,
     "maxShots": 3,
     "costs": { "normal": 1, "charge1": 2, "charge2": 3 },
     "damage": { "normal": 10, "charge1": 25, "charge2": 40 },

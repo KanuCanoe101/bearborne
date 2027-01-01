@@ -59,11 +59,29 @@ export function drawHud(ctx, game, palette) {
   const hpFrac = player.health / player.maxHealth;
   row('HP', 14, 7, hpFrac, hpFrac > 0.3 ? COLORS.health : COLORS.healthLow);
 
-  // Weapon energy.
-  const weFrac = weapon.energy / weapon.maxEnergy;
+  // Weapon energy: one segment per full bar. The main bar is full at start;
+  // extra bars fill from pickups when the earlier bars are full.
+  const weSegments = Math.max(1, Math.round(weapon.energySegments ?? 3));
+  const weBarEnergy = weapon.barEnergy ?? weapon.maxEnergy / weSegments;
+  const weGap = 2;
+  const weSegW = Math.max(4, Math.floor((barW - weGap * (weSegments - 1)) / weSegments));
   const blinkLow = weapon.emptyFlash > 0 && Math.floor(weapon.emptyFlash * 24) % 2 === 0;
   const weColor = (blinkLow || weapon.energy <= 0) ? COLORS.energyLow : theme.primary;
-  row('WE', 25, 6, weFrac, weColor);
+  ctx.fillStyle = COLORS.text;
+  ctx.fillText('WE', labelX, 24);
+  for (let i = 0; i < weSegments; i++) {
+    const sx = barX + i * (weSegW + weGap);
+    ctx.fillStyle = COLORS.trackEdge;
+    ctx.fillRect(sx - 1, 24, weSegW + 2, 8);
+    ctx.fillStyle = COLORS.track;
+    ctx.fillRect(sx, 25, weSegW, 6);
+    const frac = Math.max(0, Math.min(1, (weapon.energy - i * weBarEnergy) / weBarEnergy));
+    const fill = Math.round(frac * weSegW);
+    if (fill > 0) {
+      ctx.fillStyle = weColor;
+      ctx.fillRect(sx, 25, fill, 6);
+    }
+  }
 
   // Shield meter and hit pips.
   const broken = shield.brokenTimer > 0;

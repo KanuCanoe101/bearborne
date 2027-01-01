@@ -61,17 +61,20 @@ export class SparkShotWeapon {
     this.chargeLevel = 0;
     this.pending = null;
     if (!preserveState) {
-      this.energy = this.maxEnergy;
+      this.energy = this.barEnergy;
       this.shots = [];
       this.fired = 0;
       this.emptyFlash = 0;
     }
   }
 
-  get maxEnergy() { return this.cfg.energyMax; }
+  // Each segment is one full bar. Only the first bar is full on start and death.
+  get barEnergy() { return this.cfg.energyMax; }
+  get energySegments() { return Math.max(1, Math.round(this.cfg.energySegments ?? 3)); }
+  get maxEnergy() { return this.barEnergy * this.energySegments; }
 
   reset() {
-    this.energy = this.maxEnergy;
+    this.energy = this.barEnergy;
     this.charging = false;
     this.chargeTime = 0;
     this.chargeLevel = 0;
@@ -420,6 +423,8 @@ export class SparkShotWeapon {
       shape: this.def.shape ?? 'bolt',
       lastLaunch: this.lastLaunch,
       energy: this.energy,
+      barEnergy: this.barEnergy,
+      energySegments: this.energySegments,
       maxEnergy: this.maxEnergy,
       charging: this.charging,
       chargeTime: +this.chargeTime.toFixed(3),
