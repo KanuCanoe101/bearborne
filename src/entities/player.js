@@ -840,7 +840,6 @@ export class Player {
       if (this.shootPoseTimer > 0 && this.shootPoseSuffix) {
         // The wall-slide shoot sheets show the bear firing away from the wall.
         if (this.shootPoseSuffix === 'up' || this.shootPoseSuffix === '45') next = 'wall-slide-shoot-up-45';
-        else if (this.shootPoseSuffix === 'down-45') next = 'wall-slide-shoot-down-45';
         else next = 'wall-slide-shoot-straight';
       } else {
         next = 'wall-slide';

@@ -8,7 +8,7 @@ import { Game } from './game.js';
 // data/animations.json and load on demand in later steps.
 const STEP_ACTIONS = [
   'idle-front', 'walk', 'run', 'jump', 'land', 'climb', 'wall-slide',
-  'wall-slide-shoot-up-45', 'wall-slide-shoot-straight', 'wall-slide-shoot-down-45',
+  'wall-slide-shoot-up-45', 'wall-slide-shoot-straight',
   'roll', 'duck', 'hurt', 'shield',
   'shoot-forward', 'shoot-up', 'shoot-45',
   'walk-shoot-forward', 'walk-shoot-up', 'walk-shoot-45',
