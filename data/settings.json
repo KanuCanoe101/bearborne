@@ -510,11 +510,20 @@
     "chargedPlatform": { "w": 48, "h": 8 }
   },
   "pickups": {
-    "weaponEnergyAmount": 10,
-    "healthAmount": 25,
+    "description": "Level drops are limited to extra lives and rainbow gems. Defeated regular enemies have a dropChance to drop a small health or weapon refill, and a largeDropChance to make that drop a large refill that restores both. Boss hits use bossDropChance, start each fight phase with a large supply, and guarantee a weapon refill after bossPityHits hits without a weapon or large drop.",
+    "weaponEnergyAmount": 4,
+    "healthAmount": 10,
+    "largeHealthAmount": 40,
+    "largeWeaponEnergyAmount": 10,
+    "dropChance": 0.4,
+    "bossDropChance": 0.1,
+    "largeDropChance": 0.15,
+    "bossPityHits": 3,
     "lifeAmount": 1,
     "width": 10,
     "height": 14,
+    "largeWidth": 16,
+    "largeHeight": 20,
     "gemWidth": 16,
     "gemHeight": 22
   },

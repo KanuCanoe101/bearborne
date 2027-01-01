@@ -138,46 +138,10 @@
   },
   "pickups": [
     {
-      "id": "energy-a",
-      "kind": "weapon",
-      "x": 1104,
-      "feetY": 224,
-      "respawnSeconds": 5
-    },
-    {
-      "id": "boss-energy-a",
-      "kind": "weapon",
-      "x": 2008,
-      "feetY": 224,
-      "respawnSeconds": 2
-    },
-    {
-      "id": "boss-energy-b",
-      "kind": "weapon",
-      "x": 2320,
-      "feetY": 224,
-      "respawnSeconds": 2
-    },
-    {
-      "id": "health-a",
-      "kind": "health",
-      "x": 690,
-      "feetY": 224,
-      "respawnSeconds": 5
-    },
-    {
       "id": "life-a",
       "kind": "life",
       "x": 1240,
-      "feetY": 176,
-      "respawnSeconds": 0
-    },
-    {
-      "id": "loft-energy",
-      "kind": "weapon",
-      "x": 1312,
-      "feetY": -96,
-      "respawnSeconds": 5
+      "feetY": 176
     }
   ],
   "palette": {

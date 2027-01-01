@@ -81,6 +81,7 @@ export class Game {
     this.enemySystem = new EnemySystem(level, settings);
     this.bossSystem = new BossSystem(level, settings, bosses, weaknessTable);
     this.testRange = new TestRange(level, settings);
+    this.enemySystem.onDrop = (drop) => this.testRange.pickupField.spawnDrop(drop.kind, drop.x, drop.feetY);
     this.gadgets = new GadgetSystem(level, settings);
     this.hazards = new HazardSystem(level, settings);
     this.renderer = new TestRenderer(canvas, level, assets, animations, settings, bosses);
@@ -89,6 +90,9 @@ export class Game {
     this.lastFalls = this.player.falls;
     this.recordedBossDefeats = 0;
     this.finalHandled = false;
+    this.bossSupplyPhase = -1;
+    this.bossWeaponPity = 0;
+    this.bossDropSide = 0;
 
     // Step 7: three save files plus player options (music, sound, pixel scale).
     const worldList = this.worlds.worlds ?? [];
@@ -214,6 +218,7 @@ export class Game {
     this.enemySystem = new EnemySystem(level, settings);
     this.bossSystem = new BossSystem(level, settings, this.bossesData, this.weaknessTable);
     this.testRange = new TestRange(level, settings);
+    this.enemySystem.onDrop = (drop) => this.testRange.pickupField.spawnDrop(drop.kind, drop.x, drop.feetY);
     this.gadgets = new GadgetSystem(level, settings);
     this.hazards = new HazardSystem(level, settings);
     this.renderer = new TestRenderer(this.canvas, level, this.assetsData, this.animations, settings, this.bossesData);
@@ -278,6 +283,9 @@ export class Game {
     this.lastFalls = this.player.falls;
     this.recordedBossDefeats = this.bossSystem.defeats;
     this.finalHandled = false;
+    this.bossSupplyPhase = -1;
+    this.bossWeaponPity = 0;
+    this.bossDropSide = 0;
     this.snapshotSfx();
     this.sfx.chargeStop();
     if (this.sfxDirector) this.sfxDirector.reset();
@@ -309,6 +317,9 @@ export class Game {
     this.camera.reset(this.player.centerX, this.player.centerY, cpRoomId);
     this.lastFalls = this.player.falls;
     this.recordedBossDefeats = this.bossSystem.defeats;
+    this.bossSupplyPhase = -1;
+    this.bossWeaponPity = 0;
+    this.bossDropSide = 0;
     this.sfx.chargeStop();
     this.snapshotSfx();
   }
@@ -491,6 +502,53 @@ export class Game {
         });
       }
     }
+  }
+
+  // Boss rooms have no level pickups. Every boss phase starts with a large
+  // supply at the arena side, and boss hits that do not roll a weapon or large
+  // drop build pity until a weapon refill is guaranteed. Normal shots stay
+  // sustainable even when every random roll misses.
+  bossDropSpot() {
+    const arena = this.bossSystem.room?.arena;
+    if (!arena) return null;
+    const inset = 56;
+    const cx = this.bossDropSide % 2 === 0 ? arena.left + inset : arena.right - inset;
+    this.bossDropSide += 1;
+    return { cx, feetY: arena.floorY };
+  }
+
+  dropBossSupply(kind) {
+    const spot = this.bossDropSpot();
+    if (!spot) return null;
+    return this.enemySystem.placeDrop(kind, spot.cx, spot.feetY);
+  }
+
+  updateBossSupplyPhase() {
+    const bs = this.bossSystem;
+    const boss = bs.boss;
+    if (bs.phase !== 'fight' || !boss || boss.defeated) return;
+    if (this.bossSupplyPhase === boss.phase) return;
+    this.bossSupplyPhase = boss.phase;
+    this.bossWeaponPity = 0;
+    this.dropBossSupply('large');
+  }
+
+  handleBossHitDrop() {
+    const boss = this.bossSystem.boss;
+    const arena = this.bossSystem.room?.arena;
+    if (!boss || !arena) return;
+    const cfg = this.settings.pickups;
+    const chance = cfg.bossDropChance ?? cfg.dropChance;
+    const drop = this.enemySystem.rollDrop(boss.centerX, arena.floorY, chance);
+    if (drop && (drop.kind === 'weapon' || drop.kind === 'large')) {
+      this.bossWeaponPity = 0;
+      return;
+    }
+    this.bossWeaponPity += 1;
+    const limit = Math.max(1, Number(this.settings.pickups.bossPityHits ?? 3));
+    if (this.bossWeaponPity < limit) return;
+    this.bossWeaponPity = 0;
+    this.dropBossSupply('weapon');
   }
 
   // Step 9A: the stage track for the active level, or the boss track while
@@ -689,10 +747,17 @@ export class Game {
     const targets = [...this.testRange.targets, ...this.enemySystem.enemies];
     if (this.bossSystem.target) targets.push(this.bossSystem.target);
     const firedBefore = this.weapon.fired;
+    const impactEventsBefore = this.weapon.impactEvents.length;
     this.weapon.update(dt, this.player, this.input, targets, this.camera, shotBlockers);
     if (this.weapon.fired !== firedBefore && this.weapon.lastLaunch) {
       const sound = this.weapon.lastLaunch.level === 0 ? 'shoot' : 'charged';
       this.sfx.play(sound, this.characters.activeDef);
+    }
+    // Boss hits use the shared drop roll plus a pity weapon refill, so boss
+    // fights stay supplied after the level refills were removed.
+    for (const ev of this.weapon.impactEvents.slice(impactEventsBefore)) {
+      if (ev.impact !== 'hit' || !ev.boss) continue;
+      this.handleBossHitDrop();
     }
 
     // Reusable power barriers: matching shots or the active shield trigger them.
@@ -758,6 +823,7 @@ export class Game {
     // Normal walking is handled by RoomSystem's edge rule alone.
     if (this.bossSystem.inRoom || bossWasInRoom) this.syncRoom();
     this.syncBossProgress();
+    this.updateBossSupplyPhase();
     if (this.checkFinalVictory()) {
       this.input.endFrame();
       return;

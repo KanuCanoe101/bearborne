@@ -1,4 +1,4 @@
-import { isSolid, overlap } from '../core/collision.js';
+import { isSolid, overlap, tileAt, TILE } from '../core/collision.js';
 import { createEnemy } from '../entities/enemy.js';
 import { createWorldEnemy } from '../entities/world-enemies.js';
 import { createWinterEnemy } from '../entities/winter-enemies.js';
@@ -12,6 +12,8 @@ export class EnemySystem {
   constructor(level, settings) {
     this.level = level;
     this.cfg = settings.enemies;
+    this.pickupCfg = settings.pickups;
+    this.onDrop = null;
     this.screenW = settings.screen.width;
     this.screenH = settings.screen.height;
     this.enemies = (level.enemies ?? []).map((def) => createWorldEnemy(def, this.cfg) ?? createWinterEnemy(def, this.cfg) ?? createUrbanEnemy(def, this.cfg) ?? createEnemy(def, this.cfg));
@@ -29,6 +31,48 @@ export class EnemySystem {
     for (const enemy of this.enemies) enemy.resetForRespawn();
     this.projectiles = [];
     this.nextProjectileId = 1;
+  }
+
+  // Place a chosen pickup kind below a point, on the first floor or one-way
+  // platform. Used by the random roll and by guaranteed boss drops.
+  placeDrop(kind, cx, bottomY) {
+    const cfg = this.pickupCfg;
+    if (!cfg || typeof this.onDrop !== 'function') return null;
+    const w = kind === 'large' ? (cfg.largeWidth ?? 16) : cfg.width;
+    const T = this.level.tileSize;
+    const clampedX = Math.max(w / 2 + 2, Math.min(this.level.pixelWidth - w / 2 - 2, cx));
+    const col = Math.max(0, Math.min(this.level.cols - 1, Math.floor(clampedX / T)));
+    const startRow = Math.max(this.level.topRow ?? 0, Math.floor((bottomY - 0.01) / T));
+    let feetY = null;
+    for (let r = startRow; r <= this.level.bottomRow; r++) {
+      const tile = tileAt(this.level, col, r);
+      if (tile === TILE.SOLID || tile === TILE.ONEWAY) { feetY = r * T; break; }
+    }
+    if (feetY == null) return null;
+    const drop = {
+      kind,
+      x: Math.max(2, Math.min(this.level.pixelWidth - w - 2, clampedX - w / 2)),
+      feetY
+    };
+    this.onDrop(drop);
+    return drop;
+  }
+
+  // Roll an enemy drop: a small chance for a small health or weapon pack, and
+  // a smaller chance for a large supply that restores both. The drop lands on
+  // the first floor or one-way platform below the drop point.
+  rollDrop(cx, bottomY, chance = null) {
+    const cfg = this.pickupCfg;
+    if (!cfg || typeof this.onDrop !== 'function') return null;
+    const dropChance = Number(chance ?? cfg.dropChance ?? 0);
+    if (!(dropChance > 0) || Math.random() >= dropChance) return null;
+    const largeChance = Number(cfg.largeDropChance ?? 0);
+    const kind = Math.random() < largeChance ? 'large' : (Math.random() < 0.5 ? 'health' : 'weapon');
+    return this.placeDrop(kind, cx, bottomY);
+  }
+
+  onEnemyDefeated(enemy) {
+    return this.rollDrop(enemy.centerX, enemy.y + enemy.h);
   }
 
   // Runtime helpers used by split enemies (Sludge Blob).

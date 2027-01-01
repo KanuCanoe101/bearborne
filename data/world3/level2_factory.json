@@ -186,61 +186,17 @@
   ],
   "pickups": [
     {
-      "id": "energy-1",
-      "kind": "weapon",
-      "x": 163,
-      "feetY": 224,
-      "respawnSeconds": 5
-    },
-    {
-      "id": "health-1",
-      "kind": "health",
-      "x": 1651,
-      "feetY": 224,
-      "respawnSeconds": 5
-    },
-    {
       "id": "life-1",
       "kind": "life",
       "x": 2611,
-      "feetY": 176,
-      "respawnSeconds": 0
-    },
-    {
-      "id": "energy-2",
-      "kind": "weapon",
-      "x": 2147,
-      "feetY": -48,
-      "respawnSeconds": 5
-    },
-    {
-      "id": "health-dark-factory",
-      "kind": "health",
-      "x": 2952,
-      "feetY": -48,
-      "respawnSeconds": 5
-    },
-    {
-      "id": "health-nook-factory",
-      "kind": "health",
-      "x": 4996,
-      "feetY": -64,
-      "respawnSeconds": 5
-    },
-    {
-      "id": "energy-nook-factory",
-      "kind": "weapon",
-      "x": 5046,
-      "feetY": -64,
-      "respawnSeconds": 5
+      "feetY": 176
     },
     {
       "id": "gem-7",
       "kind": "gem",
       "gemId": "w3",
       "x": 4068,
-      "feetY": -64,
-      "respawnSeconds": 0
+      "feetY": -64
     }
   ],
   "checkpoints": [

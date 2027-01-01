@@ -109,8 +109,8 @@ export function foe(id, type, x, feetY, extra = {}) {
   return def;
 }
 
-export const pickup = (id, kind, x, feetY, extra = {}) => ({ id, kind, x, feetY, respawnSeconds: 5, ...extra });
-export const gemPickup = (id, gemId, x, feetY) => ({ id, kind: 'gem', gemId, x, feetY, respawnSeconds: 0 });
+export const pickup = (id, kind, x, feetY, extra = {}) => ({ id, kind, x, feetY, ...extra });
+export const gemPickup = (id, gemId, x, feetY) => ({ id, kind: 'gem', gemId, x, feetY });
 export const checkpoint = (id, x, feetY) => ({ id, x, feetY, respawnX: x });
 
 // Power barrier in the doorway edge of the room that leads to the secret
@@ -180,8 +180,8 @@ function overlapRect(a, b) {
 }
 
 // Validate a room level: structure, links, doorways, entity placement, the maze
-// rules (main path, another path, gem in a secret room, dead-end rooms with
-// pickups or enemies), and reachability with the real movement limits:
+// rules (main path, another path, gem in a secret room), and reachability with
+// the real movement limits:
 //   jump up to 3 tiles high (2 across at 3 high, 3 at 2 high, 4 at 1)
 //   same-level jumps up to 4 tiles across, drops up to 4 tiles across
 //   drop through a one-way platform (S + Space), ladders
@@ -564,12 +564,6 @@ export function validateRoomLevel(lv, { groundTypes = [] } = {}) {
   const gemPickups = (lv.pickups ?? []).filter((p) => p.kind === 'gem');
   const gemRooms = gemPickups.map((p) => roomAtPoint(p.x + 4, p.feetY - 4)).filter(Boolean);
   const bossRoom = boss && boss.camera ? rooms.find((r) => r.x <= boss.camera.x && boss.camera.x < r.right && r.row === (boss.camera.row ?? 0)) : null;
-  const hasPickup = (r) => (lv.pickups ?? []).some((p) => { const pr = roomAtPoint(p.x + 4, p.feetY - 4); return pr === r; });
-  const hasEnemy = (r) => (lv.enemies ?? []).some((e) => {
-    const y = e.feetY != null ? e.feetY - 8 : (e.y ?? 0) + 8;
-    return roomAtPoint(e.x + 8, y) === r;
-  });
-
   let mainPath = null;
   if (!startRoom) fail(`startRoom ${lv.startRoom} is not a room`);
   if (exitRoom) {
@@ -613,12 +607,6 @@ export function validateRoomLevel(lv, { groundTypes = [] } = {}) {
       if (comp.filter((id) => mainSet.has(id)).length >= 2) alt = true;
     }
     if (!alt) fail('no other path: every route follows the main path only');
-  }
-  for (const r of rooms) {
-    if (linkCount(r) === 1) {
-      const exempt = r === exitRoom || r === bossRoom;
-      if (!exempt && !hasPickup(r) && !hasEnemy(r)) fail(`dead-end room ${r.id} has no pickup or enemy`);
-    }
   }
   for (const gr of gemRooms) {
     if (linkCount(gr) !== 1) fail(`gem room ${gr.id} is not a secret (dead-end) room`);

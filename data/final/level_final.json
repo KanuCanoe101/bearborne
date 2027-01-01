@@ -18,29 +18,7 @@
   "hazards": [],
   "gadgets": [],
   "barriers": [],
-  "pickups": [
-    {
-      "id": "energy-1",
-      "kind": "weapon",
-      "x": 88,
-      "feetY": 224,
-      "respawnSeconds": 4
-    },
-    {
-      "id": "boss-energy-a",
-      "kind": "weapon",
-      "x": 2968,
-      "feetY": 224,
-      "respawnSeconds": 2
-    },
-    {
-      "id": "boss-energy-b",
-      "kind": "weapon",
-      "x": 3280,
-      "feetY": 224,
-      "respawnSeconds": 2
-    }
-  ],
+  "pickups": [],
   "checkpoints": [
     {
       "id": "cp-final",

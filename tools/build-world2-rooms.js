@@ -131,10 +131,7 @@ const L1 = makeRoomLevel({
   gadgets: [],
   barriers: [doorBarrier('barrier-pines', 'frost-vines', L1R.u4, 'left')],
   pickups: [
-    pickup('energy-1', 'weapon', RX(L1R.r0, 11) + 3, G),
-    pickup('health-1', 'health', RX(L1R.r4, 11) + 3, G),
-    pickup('life-1', 'life', RX(L1R.u5, 8), RY(L1R.u5, 160), { respawnSeconds: 0 }),
-    pickup('energy-2', 'weapon', RX(L1R.u6, 12) + 3, RY(L1R.u6, 192)),
+    pickup('life-1', 'life', RX(L1R.u5, 8), RY(L1R.u5, 160)),
     gemPickup('gem-4', 'w2', RX(L1R.u3, 14) + 4, RY(L1R.u3, 208))
   ],
   checkpoints: [
@@ -204,11 +201,7 @@ const L2 = makeRoomLevel({
   ],
   barriers: [doorBarrier('barrier-cavern', 'ice-wall', L2R.u5, 'left')],
   pickups: [
-    pickup('energy-1', 'weapon', RX(L2R.r0, 10) + 3, G),
-    pickup('health-1', 'health', RX(L2R.r5, 13) + 3, G),
-    pickup('life-1', 'life', RX(L2R.r3, 8), RY(L2R.r3, 160), { respawnSeconds: 0 }),
-    pickup('energy-2', 'weapon', RX(L2R.u5, 5) + 3, RY(L2R.u5, 160)),
-    pickup('health-dark-cavern', 'health', RX(L2R.r8, 4) + 8, G),
+    pickup('life-1', 'life', RX(L2R.r3, 8), RY(L2R.r3, 160)),
     gemPickup('gem-8', 'w2', RX(L2R.u4, 14) + 4, RY(L2R.u4, 208))
   ],
   checkpoints: [
@@ -279,12 +272,7 @@ const L3 = makeRoomLevel({
   ],
   barriers: [doorBarrier('barrier-pass', 'frost-vines', L3R.u5, 'left')],
   pickups: [
-    pickup('energy-1', 'weapon', RX(L3R.r0, 10) + 3, G),
-    pickup('health-1', 'health', RX(L3R.r2, 15) + 3, G),
-    pickup('energy-2', 'weapon', RX(L3R.r5, 16) + 3, G),
-    pickup('life-1', 'life', RX(L3R.u6, 7), RY(L3R.u6, 160), { respawnSeconds: 0 }),
-    pickup('health-dark-blizzard', 'health', RX(L3R.u7, 4) + 8, RF(L3R.u7)),
-    pickup('energy-3', 'weapon', RX(L3R.r8, 13) + 3, G),
+    pickup('life-1', 'life', RX(L3R.u6, 7), RY(L3R.u6, 160)),
     gemPickup('gem-8', 'w2', RX(L3R.u4, 14) + 4, RY(L3R.u4, 208))
   ],
   checkpoints: [
@@ -364,13 +352,7 @@ const L4 = makeRoomLevel({
   ],
   barriers: [doorBarrier('barrier-glacier', 'ice-wall', L4R.u7, 'right')],
   pickups: [
-    pickup('energy-1', 'weapon', RX(L4R.r0, 10) + 3, G),
-    pickup('life-1', 'life', RX(L4R.r2, 11), RY(L4R.r2, 128), { respawnSeconds: 0 }),
-    pickup('energy-2', 'weapon', RX(L4R.r5, 13) + 3, G),
-    pickup('health-dark-glacier', 'health', RX(L4R.u6, 4) + 8, RF(L4R.u6)),
-    pickup('health-1', 'health', RX(L4R.r7, 10) + 3, G),
-    pickup('boss-energy-a', 'weapon', RX(L4R.r9, 5) + 8, G, { respawnSeconds: 2 }),
-    pickup('boss-energy-b', 'weapon', RX(L4R.r9, 25), G, { respawnSeconds: 2 }),
+    pickup('life-1', 'life', RX(L4R.r2, 11), RY(L4R.r2, 128)),
     gemPickup('gem-9', 'w2', RX(L4R.u8, 14) + 4, RY(L4R.u8, 208))
   ],
   checkpoints: [

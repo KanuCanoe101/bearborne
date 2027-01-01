@@ -227,68 +227,17 @@
   ],
   "pickups": [
     {
-      "id": "energy-1",
-      "kind": "weapon",
-      "x": 163,
-      "feetY": 224,
-      "respawnSeconds": 5
-    },
-    {
-      "id": "energy-gate",
-      "kind": "weapon",
-      "x": 707,
-      "feetY": -320,
-      "respawnSeconds": 5
-    },
-    {
-      "id": "health-1",
-      "kind": "health",
-      "x": 2611,
-      "feetY": 224,
-      "respawnSeconds": 5
-    },
-    {
-      "id": "energy-2",
-      "kind": "weapon",
-      "x": 3139,
-      "feetY": 224,
-      "respawnSeconds": 5
-    },
-    {
-      "id": "health-dark-toxic",
-      "kind": "health",
-      "x": 3416,
-      "feetY": -48,
-      "respawnSeconds": 5
-    },
-    {
       "id": "life-1",
       "kind": "life",
       "x": 4016,
-      "feetY": 128,
-      "respawnSeconds": 0
-    },
-    {
-      "id": "boss-energy-a",
-      "kind": "weapon",
-      "x": 5848,
-      "feetY": 224,
-      "respawnSeconds": 2
-    },
-    {
-      "id": "boss-energy-b",
-      "kind": "weapon",
-      "x": 6160,
-      "feetY": 224,
-      "respawnSeconds": 2
+      "feetY": 128
     },
     {
       "id": "gem-9",
       "kind": "gem",
       "gemId": "w3",
       "x": 4068,
-      "feetY": -64,
-      "respawnSeconds": 0
+      "feetY": -64
     }
   ],
   "checkpoints": [

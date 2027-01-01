@@ -144,10 +144,7 @@ const L1 = makeRoomLevel({
     doorBarrier('nook-city', 'sludge-block', L1R.u6, 'left')
   ],
   pickups: [
-    pickup('energy-1', 'weapon', RX(L1R.r0, 11) + 3, G),
-    pickup('health-1', 'health', RX(L1R.r1, 13) + 3, G),
-    pickup('life-1', 'life', RX(L1R.u5, 14) + 3, RY(L1R.u5, 208), { respawnSeconds: 0 }),
-    pickup('energy-2', 'weapon', RX(L1R.r4, 14) + 3, G),
+    pickup('life-1', 'life', RX(L1R.u5, 14) + 3, RY(L1R.u5, 208)),
     gemPickup('gem-4', 'w3', RX(L1R.u1, 14) + 4, RY(L1R.u1, 208))
   ],
   checkpoints: [
@@ -225,13 +222,7 @@ const L2 = makeRoomLevel({
     doorBarrier('nook-factory', 'sludge-block', L2R.u9, 'right')
   ],
   pickups: [
-    pickup('energy-1', 'weapon', RX(L2R.r0, 10) + 3, G),
-    pickup('health-1', 'health', RX(L2R.r3, 13) + 3, G),
-    pickup('life-1', 'life', RX(L2R.r5, 13) + 3, RY(L2R.r5, 176), { respawnSeconds: 0 }),
-    pickup('energy-2', 'weapon', RX(L2R.u4, 14) + 3, RF(L2R.u4)),
-    pickup('health-dark-factory', 'health', RX(L2R.u6, 4) + 8, RF(L2R.u6)),
-    pickup('health-nook-factory', 'health', RX(L2R.u10, 12) + 4, RY(L2R.u10, 208)),
-    pickup('energy-nook-factory', 'weapon', RX(L2R.u10, 15) + 6, RY(L2R.u10, 208)),
+    pickup('life-1', 'life', RX(L2R.r5, 13) + 3, RY(L2R.r5, 176)),
     gemPickup('gem-7', 'w3', RX(L2R.u8, 14) + 4, RY(L2R.u8, 208))
   ],
   checkpoints: [
@@ -308,13 +299,6 @@ const L3 = makeRoomLevel({
     doorBarrier('nook-chem', 'sludge-block', L3R.u7, 'right')
   ],
   pickups: [
-    pickup('energy-1', 'weapon', RX(L3R.r0, 10) + 3, G),
-    pickup('health-1', 'health', RX(L3R.r1, 13) + 3, G),
-    pickup('energy-2', 'weapon', RX(L3R.r5, 13) + 3, G),
-    pickup('health-dark-chem', 'health', RX(L3R.u6, 3) + 8, RF(L3R.u6)),
-    pickup('health-nook-chem', 'health', RX(L3R.u8, 12) + 4, RY(L3R.u8, 208)),
-    pickup('energy-nook-chem', 'weapon', RX(L3R.u8, 15) + 6, RY(L3R.u8, 208)),
-    pickup('energy-3', 'weapon', RX(L3R.r9, 13) + 3, G),
     gemPickup('gem-6', 'w3', RX(L3R.u3, 14) + 4, RY(L3R.u3, 208))
   ],
   checkpoints: [
@@ -400,14 +384,7 @@ const L4 = makeRoomLevel({
   ],
   barriers: [doorBarrier('barrier-toxic', 'chem-tank', L4R.u7, 'right')],
   pickups: [
-    pickup('energy-1', 'weapon', RX(L4R.r0, 10) + 3, G),
-    pickup('energy-gate', 'weapon', RX(L4R.u1b, 14) + 3, RF(L4R.u1b)),
-    pickup('health-1', 'health', RX(L4R.r5, 13) + 3, G),
-    pickup('energy-2', 'weapon', RX(L4R.r6, 16) + 3, G),
-    pickup('health-dark-toxic', 'health', RX(L4R.u7, 3) + 8, RF(L4R.u7)),
-    pickup('life-1', 'life', RX(L4R.r8, 11), RY(L4R.r8, 128), { respawnSeconds: 0 }),
-    pickup('boss-energy-a', 'weapon', RX(L4R.r12, 5) + 8, G, { respawnSeconds: 2 }),
-    pickup('boss-energy-b', 'weapon', RX(L4R.r12, 25), G, { respawnSeconds: 2 }),
+    pickup('life-1', 'life', RX(L4R.r8, 11), RY(L4R.r8, 128)),
     gemPickup('gem-9', 'w3', RX(L4R.u8, 14) + 4, RY(L4R.u8, 208))
   ],
   checkpoints: [

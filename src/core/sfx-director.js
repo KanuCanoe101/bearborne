@@ -158,8 +158,13 @@ export class SfxDirector {
     for (const pk of g.testRange.pickups) {
       const was = prev.pickups.get(pk.id);
       if (was && !pk.active) {
-        const id = pk.kind === 'health' ? 'pickupHealth' : pk.kind === 'life' ? 'pickupLife' : pk.kind === 'weapon' ? 'pickupWeapon' : null;
-        if (id) sfx.play(id);
+        if (pk.kind === 'large') {
+          sfx.play('pickupHealth');
+          sfx.play('pickupWeapon');
+        } else {
+          const id = pk.kind === 'health' ? 'pickupHealth' : pk.kind === 'life' ? 'pickupLife' : pk.kind === 'weapon' ? 'pickupWeapon' : null;
+          if (id) sfx.play(id);
+        }
       }
       prev.pickups.set(pk.id, pk.active);
     }

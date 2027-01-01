@@ -776,7 +776,7 @@ export class SludgeBlob extends UrbanEnemy {
     if (!this.child && this.p.split && this.health - dmg <= 0) {
       this.health = 1;
       this.split();
-      this.defeat();
+      this.defeat(false);
       return true;
     }
     return super.takeDamage(amount);

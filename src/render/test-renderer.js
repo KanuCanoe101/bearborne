@@ -727,9 +727,13 @@ export class TestRenderer {
       } else if (kind === 'life') {
         body = p.lifeBody; light = p.lifeLight; core = p.lifeCore;
         glow = 'rgba(232, 185, 58, 0.22)';
+      } else if (kind === 'large') {
+        body = p.largeBody; light = p.largeLight; core = p.largeCore;
+        glow = 'rgba(255, 212, 94, 0.26)';
       }
+      const pad = kind === 'large' ? 4 : 2;
       ctx.fillStyle = glow;
-      ctx.fillRect(x - 2, y - 2, w + 4, h + 4);
+      ctx.fillRect(x - pad, y - pad, w + pad * 2, h + pad * 2);
       // Colored capsule with a kind-specific icon.
       ctx.fillStyle = body;
       ctx.fillRect(x + 1, y, w - 2, h);
@@ -753,6 +757,24 @@ export class TestRenderer {
         ctx.fillRect(mx - 1, y + 10, 2, 2);
         ctx.fillStyle = light;
         ctx.fillRect(mx - 2, y + 5, 1, 1);
+      } else if (kind === 'large') {
+        // Large supply: gold frame with a green health panel, a blue weapon
+        // panel, a medical cross, and a lightning bolt.
+        ctx.fillStyle = p.healthBody;
+        ctx.fillRect(x + 2, y + 2, w - 4, 7);
+        ctx.fillStyle = p.healthLight;
+        ctx.fillRect(x + 2, y + 2, w - 4, 1);
+        ctx.fillStyle = p.pickupBody;
+        ctx.fillRect(x + 2, y + 11, w - 4, 6);
+        ctx.fillStyle = p.pickupLight;
+        ctx.fillRect(x + 2, y + 11, w - 4, 1);
+        ctx.fillStyle = p.healthCore;
+        ctx.fillRect(mx - 1, y + 3, 2, 5);
+        ctx.fillRect(mx - 3, y + 5, 6, 2);
+        ctx.fillStyle = p.pickupCore;
+        ctx.fillRect(mx, y + 12, 2, 2);
+        ctx.fillRect(mx - 1, y + 14, 2, 2);
+        ctx.fillRect(mx - 2, y + 16, 2, 1);
       } else {
         // Lightning bolt for weapon energy.
         ctx.fillStyle = core;

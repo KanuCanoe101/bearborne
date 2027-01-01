@@ -15,7 +15,7 @@
 // Run: bun tools/build-final-rooms.js
 import {
   room, rect, plat, ladderUp, ladderTop, hole, RX,
-  pickup, checkpoint, byId, makeRoomLevel, bossRoomDef, writeRoomLevels
+  checkpoint, byId, makeRoomLevel, bossRoomDef, writeRoomLevels
 } from './room-kit.js';
 
 const G = 224; // ground floor feet y (world)
@@ -76,11 +76,6 @@ const level = makeRoomLevel({
   backdrop: 'rift',
   palette: RIFT_PALETTE,
   rooms: ROOMS,
-  pickups: [
-    pickup('energy-1', 'weapon', RX(R.r0, 5) + 8, G, { respawnSeconds: 4 }),
-    pickup('boss-energy-a', 'weapon', RX(R.r6, 5) + 8, G, { respawnSeconds: 2 }),
-    pickup('boss-energy-b', 'weapon', RX(R.r6, 25), G, { respawnSeconds: 2 })
-  ],
   checkpoints: [checkpoint('cp-final', RX(R.r0, 6) + 4, G)],
   exit: { id: 'exit-final', x: RX(R.r5, 28) + 8, y: 176, w: 24, h: 48 },
   bossRoom: bossRoomDef(R.r6, R.r5, { bossId: 'final-boss', theme: 'rift', name: 'Rift Chamber' })

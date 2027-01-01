@@ -115,7 +115,8 @@ export class BaseEnemy {
     return true;
   }
 
-  defeat() {
+  defeat(drop = true) {
+    if (this.defeated) return;
     this.defeated = true;
     this.defeatFlash = this.global.defeatFlashSeconds;
     this.hitFlashTimer = 0;
@@ -127,6 +128,7 @@ export class BaseEnemy {
     this.slowFactor = 1;
     this.burnTimer = 0;
     this.mode = 'dead';
+    if (drop && typeof this.system?.onEnemyDefeated === 'function') this.system.onEnemyDefeated(this);
   }
 
   stun(seconds) {

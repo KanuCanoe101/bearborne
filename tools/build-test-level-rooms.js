@@ -140,8 +140,9 @@ export function buildTestLevel() {
     return out;
   });
 
-  const pickups = (old.pickups ?? []).filter((p) => p.id !== 'loft-energy');
-  pickups.push({ id: 'loft-energy', kind: 'weapon', x: RX(r5, 22), feetY: RY(r5, 176), respawnSeconds: 5 });
+  const pickups = (old.pickups ?? [])
+    .filter((p) => p.kind !== 'weapon' && p.kind !== 'health')
+    .map(({ respawnSeconds, ...p }) => p);
 
   return {
     id: old.id,

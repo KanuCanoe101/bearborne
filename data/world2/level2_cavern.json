@@ -194,47 +194,17 @@
   ],
   "pickups": [
     {
-      "id": "energy-1",
-      "kind": "weapon",
-      "x": 163,
-      "feetY": 224,
-      "respawnSeconds": 5
-    },
-    {
-      "id": "health-1",
-      "kind": "health",
-      "x": 2611,
-      "feetY": 224,
-      "respawnSeconds": 5
-    },
-    {
       "id": "life-1",
       "kind": "life",
       "x": 1568,
-      "feetY": 160,
-      "respawnSeconds": 0
-    },
-    {
-      "id": "energy-2",
-      "kind": "weapon",
-      "x": 2483,
-      "feetY": -112,
-      "respawnSeconds": 5
-    },
-    {
-      "id": "health-dark-cavern",
-      "kind": "health",
-      "x": 3912,
-      "feetY": 224,
-      "respawnSeconds": 5
+      "feetY": 160
     },
     {
       "id": "gem-8",
       "kind": "gem",
       "gemId": "w2",
       "x": 2148,
-      "feetY": -64,
-      "respawnSeconds": 0
+      "feetY": -64
     }
   ],
   "checkpoints": [
