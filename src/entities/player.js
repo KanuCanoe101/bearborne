@@ -58,6 +58,7 @@ export class Player {
     this.ladderCol = 0;
     this.ladderX = 0;
     this.wallSliding = false;
+    this.wallSlideDir = 0;
     this.wallCoyoteTimer = 0;
     this.wallCoyoteDir = 0;
     this.wallJumpLock = 0;
@@ -166,6 +167,7 @@ export class Player {
       this.supportType = null;
       this.coyote = 0;
       this.wallSliding = false;
+      this.wallSlideDir = 0;
       this.wallCoyoteTimer = 0;
       this.wallCoyoteDir = 0;
       this.wallJumpLock = 0;
@@ -200,6 +202,7 @@ export class Player {
     this.dropTimer = 0;
     this.dropIgnoreId = null;
     this.wallSliding = false;
+    this.wallSlideDir = 0;
     this.wallJumpLock = 0;
     this.wallCoyoteTimer = 0;
     this.wallCoyoteDir = 0;
@@ -368,6 +371,7 @@ export class Player {
     this.support = null;
     this.supportType = null;
     this.wallSliding = false;
+    this.wallSlideDir = 0;
     this.wallCoyoteTimer = 0;
     this.wallJumpLock = 0;
     this.jumpBuffer = 0;
@@ -465,28 +469,40 @@ export class Player {
 
     const axis = axisControl(rawAxis, this.hurtStunTimer);
 
+    // A wall slide, once started, stays latched to its wall: horizontal input
+    // can turn the bear to aim shots, but it does not pull the bear off the
+    // wall. Landing or jumping clears the latch.
+    const onWall = this.wallSlideDir !== 0 && !this.onGround && this.probeWall(this.wallSlideDir);
+    if (!onWall) this.wallSlideDir = 0;
+
     // Horizontal speed: fast acceleration gives a snappy start and stop.
     // During a wall-jump kick, keep the facing and speed away from the wall.
     if (this.wallJumpLock <= 0) {
       if (axis !== 0) this.facing = axis;
-      const env = this.env ?? {};
-      // Step 8B: ice floors are slippery (low accel and decel), deep snow and
-      // cold slow the step speed.
-      const icy = this.onGround && Boolean(env.ice);
-      const speedScale = (this.slowTimer > 0 ? this.slowFactor : 1) * (env.slow ?? 1);
-      const accel = this.onGround
-        ? (axis !== 0
-          ? (icy ? (c.iceAccel ?? 520) : c.groundAccel)
-          : (icy ? (c.iceDecel ?? 150) : c.groundDecel))
-        : (axis !== 0 ? c.airAccel : c.airDecel);
-      this.vx = moveToward(this.vx, axis * c.runSpeed * speedScale, accel * dt);
+      if (onWall) {
+        this.vx = 0;
+      } else {
+        const env = this.env ?? {};
+        // Step 8B: ice floors are slippery (low accel and decel), deep snow and
+        // cold slow the step speed.
+        const icy = this.onGround && Boolean(env.ice);
+        const speedScale = (this.slowTimer > 0 ? this.slowFactor : 1) * (env.slow ?? 1);
+        const accel = this.onGround
+          ? (axis !== 0
+            ? (icy ? (c.iceAccel ?? 520) : c.groundAccel)
+            : (icy ? (c.iceDecel ?? 150) : c.groundDecel))
+          : (axis !== 0 ? c.airAccel : c.airDecel);
+        this.vx = moveToward(this.vx, axis * c.runSpeed * speedScale, accel * dt);
+      }
     }
 
     this.moveX(dt);
 
-    // Touching a wall while airborne starts the wall-slide window.
+    // Touching a wall while airborne starts the wall-slide window. A latched
+    // slide keeps touching its wall even when the direction key is released.
     let touchDir = 0;
     if (!this.onGround && axis !== 0 && this.probeWall(axis)) touchDir = axis;
+    if (onWall) touchDir = this.wallSlideDir;
     if (touchDir !== 0) {
       this.wallCoyoteTimer = c.wallCoyoteTime;
       this.wallCoyoteDir = touchDir;
@@ -514,6 +530,8 @@ export class Player {
       this.wallJumpLock = c.wallJumpLock;
       this.wallCoyoteTimer = 0;
       this.wallCoyoteDir = 0;
+      this.wallSlideDir = 0;
+      this.wallSliding = false;
       this.jumpBuffer = 0;
       this.jumpCutAvailable = true;
       this.coyote = 0;
@@ -537,15 +555,26 @@ export class Player {
     let wallSliding = false;
     if (!this.onGround) {
       this.vy = Math.min(this.vy + c.gravity * dt, c.maxFallSpeed);
-      if (touchDir !== 0 && this.vy > 0) {
-        this.vy = Math.min(this.vy, c.wallSlideSpeed);
-        wallSliding = true;
-        this.facing = touchDir;
+      // Falling while pressing toward a wall starts the slide. After that the
+      // slide stays latched until landing, a jump, or the wall ends.
+      if (this.wallSlideDir === 0 && touchDir !== 0 && this.vy > 0) this.wallSlideDir = touchDir;
+      if (this.wallSlideDir !== 0) {
+        if (this.vy > 0 && this.probeWall(this.wallSlideDir)) {
+          this.vy = Math.min(this.vy, c.wallSlideSpeed);
+          wallSliding = true;
+          // Pressing into the wall keeps the old facing rule; pressing away
+          // only turns the bear so shots can go behind it.
+          if (axis === this.wallSlideDir) this.facing = axis;
+        } else if (!this.probeWall(this.wallSlideDir)) {
+          this.wallSlideDir = 0;
+        }
       }
       this.moveY(dt, platforms);
     } else {
       this.vy = 0;
+      this.wallSlideDir = 0;
     }
+    if (this.onGround) this.wallSlideDir = 0;
     this.wallSliding = wallSliding && !this.onGround;
 
     // Falling off the stage puts the player back at the start.
@@ -692,6 +721,7 @@ export class Player {
         this.wallJumpLock = 0;
         this.wallCoyoteTimer = 0;
         this.wallSliding = false;
+        this.wallSlideDir = 0;
         this.coyote = 0;
         return;
       }
@@ -806,7 +836,16 @@ export class Player {
     let next;
     if (this.hurtTimer > 0) next = 'hurt';
     else if (this.rolling) next = this.rollTimer > 0 ? 'roll' : 'duck';
-    else if (this.wallSliding) next = 'wall-slide';
+    else if (this.wallSliding) {
+      if (this.shootPoseTimer > 0 && this.shootPoseSuffix) {
+        // The wall-slide shoot sheets show the bear firing away from the wall.
+        if (this.shootPoseSuffix === 'up' || this.shootPoseSuffix === '45') next = 'wall-slide-shoot-up-45';
+        else if (this.shootPoseSuffix === 'down-45') next = 'wall-slide-shoot-down-45';
+        else next = 'wall-slide-shoot-straight';
+      } else {
+        next = 'wall-slide';
+      }
+    }
     else if (this.onLadder) next = 'climb';
     else if (this.shielded) next = 'shield';
     else if (this.shootPoseTimer > 0 && this.shootPoseSuffix) {
@@ -854,7 +893,7 @@ export class Player {
       onGround: this.onGround,
       onLadder: this.onLadder,
       wallSliding: this.wallSliding,
-      wallDir: this.wallSliding ? this.facing : 0,
+      wallDir: this.wallSliding ? this.wallSlideDir : 0,
       supportType: this.supportType,
       dropTimer: +this.dropTimer.toFixed(3),
       anim: this.anim,

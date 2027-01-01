@@ -1423,7 +1423,10 @@ export class TestRenderer {
 
   drawPlayer(player) {
     const ctx = this.ctx;
-    const east = player.facing > 0;
+    // A latched wall slide keeps the wall side's sheet even when the bear
+    // turns to aim, so the sprite stays lined up with the wall.
+    const dir = player.wallSliding && player.wallSlideDir ? player.wallSlideDir : player.facing;
+    const east = dir > 0;
     const image = this.assets.get(player.characterId ?? 'kanu', east ? 'east' : 'west', player.anim);
     if (!image) return;
     const meta = this.animations.actions[player.anim];
