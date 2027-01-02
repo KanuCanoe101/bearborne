@@ -51,6 +51,14 @@ jobs:
       - name: Check out the repo
         uses: actions/checkout@v4
 
+      - name: Cache Unity Library
+        uses: actions/cache@v4
+        with:
+          path: unity/Bearborne/Library
+          key: Library-StandaloneWindows64-${{ hashFiles('unity/Bearborne/Assets/**', 'unity/Bearborne/Packages/**', 'unity/Bearborne/ProjectSettings/**') }}
+          restore-keys: |
+            Library-StandaloneWindows64-
+
       - name: Set up Bun
         uses: oven-sh/setup-bun@v2
         with:
