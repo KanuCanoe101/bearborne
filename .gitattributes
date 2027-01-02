@@ -1,0 +1,2 @@
+# Keep JSON files LF on every platform so the Unity data export check is byte-stable.
+*.json text eol=lf
