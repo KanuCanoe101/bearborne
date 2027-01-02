@@ -1,0 +1,81 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (for example v1.0.0)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release-windows:
+    runs-on: ubuntu-latest
+    env:
+      RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.tag || github.ref_name }}
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Cache Unity Library
+        uses: actions/cache@v4
+        with:
+          path: unity/Bearborne/Library
+          key: Library-StandaloneWindows64-${{ hashFiles('unity/Bearborne/Assets/**', 'unity/Bearborne/Packages/**', 'unity/Bearborne/ProjectSettings/**') }}
+          restore-keys: |
+            Library-StandaloneWindows64-
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+
+      - name: Check Unity StreamingAssets are current
+        run: bun unity/tools/export-slice-data.js --check
+
+      - name: Build Windows standalone
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        with:
+          projectPath: unity/Bearborne
+          targetPlatform: StandaloneWindows64
+          buildMethod: Bearborne.EditorTools.BearborneBuild.BuildWindows
+          allowDirtyBuild: true
+          containerRegistryImageVersion: '4'
+
+      - name: Zip Windows standalone build
+        run: |
+          set -euo pipefail
+          case "$RELEASE_TAG" in
+            v*) ;;
+            *) echo "Release tag must start with v (for example v1.0.0)." >&2; exit 1 ;;
+          esac
+          cd unity/Bearborne/Build/Windows
+          test -f BearborneSlice.exe
+          zip -r "$RUNNER_TEMP/Bearborne-${RELEASE_TAG}-Windows-x64.zip" .
+          ls -lh "$RUNNER_TEMP/Bearborne-${RELEASE_TAG}-Windows-x64.zip"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ZIP="$RUNNER_TEMP/Bearborne-${RELEASE_TAG}-Windows-x64.zip"
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" "$ZIP" --clobber
+          else
+            gh release create "$RELEASE_TAG" "$ZIP" \
+              --title "Bearborne ${RELEASE_TAG}" \
+              --target "$GITHUB_SHA" \
+              --generate-notes
+          fi
