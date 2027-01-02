@@ -184,7 +184,8 @@ function overlapRect(a, b) {
 // the real movement limits:
 //   jump up to 3 tiles high (2 across at 3 high, 3 at 2 high, 4 at 1)
 //   same-level jumps up to 4 tiles across, drops up to 4 tiles across
-//   drop through a one-way platform (S + Space), ladders
+//   drop through a one-way platform (S + Space), ladders, rolling or ducking
+//   through a one-tile-high (16 px) passage
 // Kanu gadget objects are optional: charged metal platforms count as
 // standable, power barriers are opened for the main reach check and closed for
 // the secret-room check.
@@ -326,6 +327,9 @@ export function validateRoomLevel(lv, { groundTypes = [] } = {}) {
       if (t === '#' || t === '=') {
         ok = true;
         for (let k = 1; k <= 3; k++) if (tile(c, r - k) === '#') { ok = false; break; }
+        // Kanu can roll (12 px tall) and duck under a 16 px ceiling (one open
+        // tile under a solid tile), so low crawlspaces are passable ground.
+        if (!ok && tile(c, r - 1) !== '#' && tile(c, r - 2) === '#') ok = true;
       }
       nodeMemo.set(key, ok);
       return ok;

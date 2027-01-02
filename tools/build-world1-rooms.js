@@ -88,7 +88,9 @@ const VOLCANO_PALETTE = {
 
 const L1_ROOMS = [
   room('r0', 'Dune Gate', 0, 0, { right: 'r1' }),
-  room('r1', 'Crawler Sands', 1, 0, { left: 'r0', right: 'r2' }),
+  room('r1', 'Crawler Sands', 1, 0, { left: 'r0', right: 'r2' }, [
+    rect(0, 8, 12, 17)
+  ]),
   room('r2', 'Step Ridge', 2, 0, { left: 'r1', right: 'r3', up: 'u2' }, [
     rect(13, 1, 13, 2), rect(12, 3, 13, 6), ladderUp(26)
   ]),

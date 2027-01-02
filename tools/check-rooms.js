@@ -4,7 +4,7 @@
 // Each level runs three checks:
 //   data    validateRoomLevel(): room size, links, doorways, entity seats,
 //           maze rules (main path, second path, secret gem rooms, dead ends),
-//           and reachability with the real jump, drop, and ladder limits
+//           and reachability with the real jump, drop, ladder, and roll limits
 //   doors   doorway walk test: a standing player (16 x 36, feet on the floor)
 //           fits through every linked side doorway in both directions
 //   camera  fade sampling: SectionCamera fades to black, cuts to the new room,
