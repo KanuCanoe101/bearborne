@@ -71,6 +71,7 @@ jobs:
           targetPlatform: StandaloneWindows64
           buildMethod: Bearborne.EditorTools.BearborneBuild.BuildWindows
           allowDirtyBuild: true
+          containerRegistryImageVersion: '4'
 
       - name: Run Unity selftest and playtest phases
         shell: bash
