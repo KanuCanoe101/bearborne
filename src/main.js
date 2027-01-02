@@ -70,6 +70,7 @@ async function boot() {
     await assets.preloadBears(animations.bears, STEP_ACTIONS);
 
     const canvas = document.getElementById('game');
+    const titleDownload = document.getElementById('title-download');
     canvas.width = settings.screen.width;
     canvas.height = settings.screen.height;
 
@@ -105,6 +106,7 @@ async function boot() {
     // Fixed-step updates; rendering follows the display refresh.
     let last = performance.now();
     let accumulator = 0;
+    let titleDownloadShown = false;
 
     function frame(now) {
       const elapsed = Math.min((now - last) / 1000, 0.1);
@@ -119,6 +121,11 @@ async function boot() {
       }
       if (steps === 12) accumulator = 0;
       game.render();
+      const showTitleDownload = game.flow?.screen === 'title' && !game.flow.transition?.active;
+      if (showTitleDownload !== titleDownloadShown) {
+        titleDownloadShown = showTitleDownload;
+        titleDownload.classList.toggle('hidden', !showTitleDownload);
+      }
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);

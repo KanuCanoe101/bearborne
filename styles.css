@@ -51,6 +51,29 @@ body {
   min-width: 0;
 }
 
+.download-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  color: #2a1e0a;
+  font: 700 11px/1.1 "Lucida Console", "Courier New", monospace;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  background: linear-gradient(180deg, #ffe89a 0%, #ffc63d 55%, #d98f1e 100%);
+  border: 2px solid #fff2bf;
+  border-radius: 3px;
+  box-shadow: 0 0 0 3px #4a3715, 3px 3px 0 rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+.download-button:hover { filter: brightness(1.07); }
+.download-button:active { transform: translateY(1px); }
+.download-button:focus-visible { outline: 2px solid #39e6ff; outline-offset: 3px; }
+
 .brand-icon {
   display: grid;
   place-items: center;
@@ -125,6 +148,21 @@ h1 span {
   line-height: 0;
   background: #11101f;
 }
+
+/* Real HTML link laid over the canvas only while the title screen is active. */
+.title-download {
+  position: absolute;
+  right: 10px;
+  bottom: 9px;
+  z-index: 1;
+  padding: 5px 9px;
+  font-size: clamp(9px, 1.15vw, 12px);
+  letter-spacing: 0.05em;
+  border-width: 1px;
+  box-shadow: 0 0 0 2px #4a3715, 2px 2px 0 rgba(0, 0, 0, 0.4);
+}
+
+.title-download.hidden { display: none; }
 
 canvas {
   display: block;
@@ -434,6 +472,12 @@ kbd {
     flex-direction: column;
     align-items: flex-start;
     gap: 9px;
+  }
+
+  .title-download {
+    right: 6px;
+    bottom: 6px;
+    padding: 4px 6px;
   }
 
   .side-panel { grid-template-columns: 1fr; }
