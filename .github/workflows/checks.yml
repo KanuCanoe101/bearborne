@@ -45,8 +45,8 @@ jobs:
       - name: Test-build the game for the browser
         run: bun build src/main.js --target browser --outfile /tmp/bearborne-check.js
 
-  unity-windows:
-    runs-on: windows-latest
+  unity-build:
+    runs-on: ubuntu-latest
     steps:
       - name: Check out the repo
         uses: actions/checkout@v4
@@ -72,6 +72,34 @@ jobs:
           buildMethod: Bearborne.EditorTools.BearborneBuild.BuildWindows
           allowDirtyBuild: true
           containerRegistryImageVersion: '4'
+
+      - name: Upload Windows standalone build
+        uses: actions/upload-artifact@v4
+        with:
+          name: bearborne-unity-build
+          path: unity/Bearborne/Build
+          if-no-files-found: error
+
+  unity-windows:
+    runs-on: windows-latest
+    needs: unity-build
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+
+      - name: Download Windows standalone build
+        uses: actions/download-artifact@v4
+        with:
+          name: bearborne-unity-build
+          path: unity/Bearborne/Build
+
+      - name: Check Unity StreamingAssets are current
+        run: bun unity/tools/export-slice-data.js --check
 
       - name: Run Unity selftest and playtest phases
         shell: bash
