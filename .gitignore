@@ -14,3 +14,13 @@ Thumbs.db
 /Reference Maps/
 /PASTE_GUIDE.txt
 /game_prompt_master.txt
+
+# Unity generated folders and local builds
+/unity/Bearborne/Library/
+/unity/Bearborne/Temp/
+/unity/Bearborne/Obj/
+/unity/Bearborne/Logs/
+/unity/Bearborne/UserSettings/
+/unity/Bearborne/Build/
+/unity/Bearborne/*.csproj
+/unity/Bearborne/*.sln

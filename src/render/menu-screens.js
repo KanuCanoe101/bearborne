@@ -1050,10 +1050,14 @@ function drawCredits(ctx, game, W, H) {
   ctx.fillRect(0, H - 16, W, 1);
   font.draw(ctx, data.hint ?? 'J: FAST FORWARD   K: FINISH', W / 2, 5, { align: 'center', color: '#b9afd2' });
 
+  // Keep the scrolling credit lines between the two yellow border lines.
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 16, W, H - 32);
+  ctx.clip();
   const startY = 40;
   lines.forEach((line, i) => {
     const y = startY + i * 14 - flow.creditsScroll;
-    if (y < -16 || y > H + 4) return;
     if (line.style === 'gap') return;
     if (line.style === 'title') {
       font.draw(ctx, line.text, W / 2, y, {
@@ -1065,6 +1069,7 @@ function drawCredits(ctx, game, W, H) {
       font.draw(ctx, line.text, W / 2, y, { align: 'center', color: '#f4efe4', outline: '#120a2a' });
     }
   });
+  ctx.restore();
 
   font.draw(ctx, data.heading ?? 'CREDITS', 8, H - 12, { color: '#756c94' });
 }

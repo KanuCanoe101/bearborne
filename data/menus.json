@@ -175,8 +175,8 @@
         "art": "gems",
         "lines": [
           "EVERY WORLD IS AT PEACE.",
-          "KANU AND HIS SISTERS WATCH THE DAWN.",
-          "THANK YOU FOR PLAYING."
+          "KANU AND HIS SISTERS WATCH THE DAWN AND GO OFF TO",
+          "FIND THE REST OF THE FAMILY TOGETHER. THANK YOU FOR PLAYING."
         ]
       }
     ]
@@ -187,6 +187,8 @@
     "lines": [
       { "style": "title", "text": "BEARBORNE" },
       { "style": "line", "text": "LIGHTNING QUEST" },
+      { "style": "line", "text": "CREATED BY KANU CANOE" },
+      { "style": "line", "text": "DIRECTED BY KANU CANOE" },
       { "style": "gap", "text": "" },
       { "style": "head", "text": "GAME DESIGN AND CODE" },
       { "style": "line", "text": "THE BEARBORNE PROJECT" },

@@ -39,5 +39,69 @@ jobs:
             exit 1
           fi
 
+      - name: Check Unity StreamingAssets are current
+        run: bun unity/tools/export-slice-data.js --check
+
       - name: Test-build the game for the browser
         run: bun build src/main.js --target browser --outfile /tmp/bearborne-check.js
+
+  unity-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+
+      - name: Check Unity StreamingAssets are current
+        run: bun unity/tools/export-slice-data.js --check
+
+      - name: Build Windows standalone
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        with:
+          projectPath: unity/Bearborne
+          targetPlatform: StandaloneWindows64
+          buildMethod: Bearborne.EditorTools.BearborneBuild.BuildWindows
+          allowDirtyBuild: true
+
+      - name: Run Unity selftest and playtest phases
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT="$RUNNER_TEMP/bearborne-playtest"
+          TEST="$RUNNER_TEMP/bearborne-test"
+          rm -rf "$ROOT" "$TEST"
+          mkdir -p "$ROOT" "$TEST/shots"
+          EXE="unity/Bearborne/Build/Windows/BearborneSlice.exe"
+          ROOT_WIN="$(cygpath -m "$ROOT")"
+          TEST_WIN="$(cygpath -m "$TEST")"
+          "$EXE" -batchmode -nographics -selfTest "$TEST_WIN/result.json" -screenshotDir "$TEST_WIN/shots" -logFile "$TEST_WIN/selftest.log"
+          grep -q '"failedCount": 0' "$TEST/result.json"
+          "$EXE" -batchmode -nographics -playtest "$ROOT_WIN" -logFile "$ROOT_WIN/phase1.log"
+          "$EXE" -batchmode -nographics -playtest "$ROOT_WIN" -continue -logFile "$ROOT_WIN/phase2.log"
+          grep -q '"failed": 0' "$ROOT/phase1-report.json"
+          grep -q '"failed": 0' "$ROOT/phase2-report.json"
+
+      - name: Compare Unity screenshots against web references
+        shell: bash
+        run: |
+          SHOTS="$(cygpath -m "$RUNNER_TEMP/bearborne-playtest/shots")"
+          bun tools/unity-shot-compare.js --unity "$SHOTS"
+
+      - name: Upload Unity test reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bearborne-unity-reports
+          path: |
+            ${{ runner.temp }}/bearborne-test
+            ${{ runner.temp }}/bearborne-playtest
+          if-no-files-found: ignore

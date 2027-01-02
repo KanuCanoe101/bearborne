@@ -1,0 +1,2915 @@
+{
+  "levelId": "w4-final",
+  "levelName": "Heart of the Rift",
+  "backdrop": "rift",
+  "music": "stage-w4-final",
+  "rooms": [
+    {
+      "id": "r0",
+      "name": "Rift Entry",
+      "col": 0,
+      "row": 0,
+      "links": {
+        "left": null,
+        "right": "r1",
+        "up": null,
+        "down": null
+      },
+      "tileSize": 16,
+      "cols": 30,
+      "rows": 17,
+      "tiles": [
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#.............................",
+        "#.............................",
+        "#.............................",
+        "#.............................",
+        "##############################",
+        "##############################",
+        "##############################"
+      ],
+      "bottomY": 272
+    },
+    {
+      "id": "r1",
+      "name": "Rift Ascent",
+      "col": 1,
+      "row": 0,
+      "links": {
+        "left": "r0",
+        "right": "r2",
+        "up": "u1",
+        "down": null
+      },
+      "tileSize": 16,
+      "cols": 30,
+      "rows": 17,
+      "tiles": [
+        "#...........L................#",
+        "#...........L................#",
+        "#...........L................#",
+        "#...........L................#",
+        "#...........L................#",
+        "#...........L................#",
+        "#...........L................#",
+        "#...........L................#",
+        "#...........L................#",
+        "#...........L................#",
+        "............L.................",
+        ".....====...L.................",
+        "............L.................",
+        ".##.........L.................",
+        "##############################",
+        "##############################",
+        "##############################"
+      ],
+      "bottomY": 272
+    },
+    {
+      "id": "r2",
+      "name": "Rift Hollow",
+      "col": 2,
+      "row": 0,
+      "links": {
+        "left": "r1",
+        "right": "r3",
+        "up": null,
+        "down": null
+      },
+      "tileSize": 16,
+      "cols": 30,
+      "rows": 17,
+      "tiles": [
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "..............................",
+        "...====.......................",
+        ".........====.................",
+        "..............................",
+        "##############################",
+        "##############################",
+        "##############################"
+      ],
+      "bottomY": 272
+    },
+    {
+      "id": "r3",
+      "name": "Rift Foot",
+      "col": 3,
+      "row": 0,
+      "links": {
+        "left": "r2",
+        "right": "r4",
+        "up": null,
+        "down": null
+      },
+      "tileSize": 16,
+      "cols": 30,
+      "rows": 17,
+      "tiles": [
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "..............................",
+        ".....=====....................",
+        "..............................",
+        "..............................",
+        "##############################",
+        "##############################",
+        "##############################"
+      ],
+      "bottomY": 272
+    },
+    {
+      "id": "r4",
+      "name": "Rift Gate",
+      "col": 4,
+      "row": 0,
+      "links": {
+        "left": "r3",
+        "right": "r5",
+        "up": null,
+        "down": null
+      },
+      "tileSize": 16,
+      "cols": 30,
+      "rows": 17,
+      "tiles": [
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "..............................",
+        "..=====.......................",
+        "........====..................",
+        "..............................",
+        "##############################",
+        "##############################",
+        "##############################"
+      ],
+      "bottomY": 272
+    },
+    {
+      "id": "r5",
+      "name": "Rift Threshold",
+      "col": 5,
+      "row": 0,
+      "links": {
+        "left": "r4",
+        "right": "r6",
+        "up": null,
+        "down": null
+      },
+      "tileSize": 16,
+      "cols": 30,
+      "rows": 17,
+      "tiles": [
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        ".............................#",
+        ".............................#",
+        ".............................#",
+        ".............................#",
+        "##############################",
+        "##############################",
+        "##############################"
+      ],
+      "bottomY": 272
+    },
+    {
+      "id": "r6",
+      "name": "Rift Chamber",
+      "col": 6,
+      "row": 0,
+      "links": {
+        "left": "r5",
+        "right": null,
+        "up": null,
+        "down": null
+      },
+      "tileSize": 16,
+      "cols": 30,
+      "rows": 17,
+      "tiles": [
+        "##############################",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "##############################",
+        "##############################",
+        "##############################"
+      ],
+      "bottomY": 272
+    },
+    {
+      "id": "u1",
+      "name": "Rift Ledge",
+      "col": 1,
+      "row": 1,
+      "links": {
+        "left": null,
+        "right": "u2",
+        "up": null,
+        "down": "r1"
+      },
+      "tileSize": 16,
+      "cols": 30,
+      "rows": 17,
+      "tiles": [
+        "##############################",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#..........===................",
+        "#.====......L.................",
+        "#...........L.................",
+        "#...........L.................",
+        "############L#################",
+        "############L#################",
+        "############L#################"
+      ],
+      "bottomY": 272
+    },
+    {
+      "id": "u2",
+      "name": "Rift Walk",
+      "col": 2,
+      "row": 1,
+      "links": {
+        "left": "u1",
+        "right": "u3",
+        "up": null,
+        "down": null
+      },
+      "tileSize": 16,
+      "cols": 30,
+      "rows": 17,
+      "tiles": [
+        "##############################",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#..........====..............#",
+        "..............................",
+        ".....====.....................",
+        "..............................",
+        "..............................",
+        "##############################",
+        "##############################",
+        "##############################"
+      ],
+      "bottomY": 272
+    },
+    {
+      "id": "u3",
+      "name": "Rift Overhang",
+      "col": 3,
+      "row": 1,
+      "links": {
+        "left": "u2",
+        "right": null,
+        "up": null,
+        "down": "r3"
+      },
+      "tileSize": 16,
+      "cols": 30,
+      "rows": 17,
+      "tiles": [
+        "##############################",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        "#............................#",
+        ".............................#",
+        ".............................#",
+        "..===........................#",
+        ".............................#",
+        "########...###################",
+        "########...###################",
+        "########...###################"
+      ],
+      "bottomY": 272
+    }
+  ],
+  "startRoom": "r0",
+  "spawn": {
+    "x": 44,
+    "y": 188,
+    "facing": 1
+  },
+  "palette": {
+    "skyTop": "#120a24",
+    "skyMid": "#241040",
+    "skyLow": "#3c1a5e",
+    "skyGlow": "#5a2a80",
+    "sun": "#fff6cf",
+    "sunRing": "#ffe39a",
+    "cloud": "#f7fbf4",
+    "cloudShade": "#cfe9ee",
+    "duneFar": "#e6bd73",
+    "duneFarShade": "#d3a45c",
+    "duneNear": "#f3d184",
+    "duneNearShade": "#e1b565",
+    "ruin": "#c9975a",
+    "ruinShade": "#a87643",
+    "ruinLight": "#e9c07d",
+    "cactus": "#4f9163",
+    "cactusShade": "#34704e",
+    "tile": "#4a2a66",
+    "tileTop": "#d8c0f0",
+    "tileLight": "#6a4488",
+    "tileDark": "#2a1640",
+    "tileDeep": "#1a0e2c",
+    "chasm": "#140a22",
+    "chasmLight": "#221238",
+    "chasmDark": "#080410",
+    "speck": "#9a7ab8",
+    "platformTop": "#ffd0f4",
+    "platformBody": "#8a5ca8",
+    "platformDark": "#4c2c66",
+    "ladderRail": "#6a4488",
+    "ladderLight": "#ffd0f4",
+    "liftTop": "#ffe8ad",
+    "liftBody": "#b9753d",
+    "liftDark": "#6f4428",
+    "liftGlow": "#fff1c4",
+    "track": "#9b7448",
+    "targetBody": "#a36a3c",
+    "targetLight": "#f2c987",
+    "targetDark": "#5e3b26",
+    "targetCore": "#ffd45e",
+    "targetStun": "#39e6ff",
+    "testShot": "#ff7a59",
+    "testShotCore": "#ffe1a8",
+    "pickupBody": "#2f9fd0",
+    "pickupLight": "#9be9ff",
+    "pickupCore": "#fff6cf",
+    "spark": "#39e6ff",
+    "sparkGold": "#ffd45e",
+    "sparkCore": "#fff6cf",
+    "spike": "#d7d3df",
+    "spikeLight": "#fff6e0",
+    "spikeDark": "#5d5268",
+    "enemyShot": "#ff5bd1",
+    "enemyShotCore": "#ffe0f7",
+    "patrolBody": "#4f9f6a",
+    "patrolLight": "#bdeeb0",
+    "patrolDark": "#24523f",
+    "turretBody": "#b56a4a",
+    "turretLight": "#ffd0a0",
+    "turretDark": "#5a2f2a",
+    "flyerBody": "#8b6ad6",
+    "flyerLight": "#e0d2ff",
+    "flyerDark": "#3b2a66",
+    "gateBody": "#8c7a9e",
+    "gateLight": "#f0d7ff",
+    "gateDark": "#3c2f4d",
+    "gateLock": "#ff7a6b",
+    "checkpointOff": "#7c7494",
+    "checkpointOn": "#39e6ff",
+    "checkpointLight": "#fff6cf",
+    "exitGold": "#ffd45e",
+    "exitDark": "#6b3e12",
+    "exitLight": "#fff6cf",
+    "healthBody": "#3fbf74",
+    "healthLight": "#c7f7d4",
+    "healthCore": "#fff6cf",
+    "lifeBody": "#e8b93a",
+    "lifeLight": "#fff0b3",
+    "lifeCore": "#6b3e12",
+    "largeBody": "#ffd45e",
+    "largeLight": "#fff6cf",
+    "largeCore": "#2a1c2e",
+    "bossOutline": "#100a1e",
+    "bossWall": "#3a1c52",
+    "bossWallDark": "#1d0f30",
+    "bossWallLight": "#6a3a8a",
+    "bossStone": "#7a5ca0",
+    "bossStoneLight": "#c8b4e8",
+    "bossStoneDark": "#3c2a5c",
+    "bossGold": "#ffcf4a",
+    "bossGoldLight": "#fff2b5",
+    "bossCoreDark": "#7a1f66",
+    "bossCore": "#ff5bd1",
+    "bossCoreLight": "#ffd0f4",
+    "bossEye": "#39e6ff",
+    "bossDoor": "#5a3a7a",
+    "bossDoorLight": "#a888c8",
+    "bossDoorDark": "#26163a",
+    "bossShot": "#ff5bd1",
+    "bossShotCore": "#ffe0f7",
+    "bossShotDark": "#7a1f66",
+    "bossHazard": "#ff6a35",
+    "bossHazardCore": "#ffe37a",
+    "bossHazardWarn": "#ffd45e",
+    "bossTorch": "#39e6ff",
+    "bossTorchCore": "#eafcff",
+    "bossBanner": "#5a2470",
+    "bossBannerDark": "#34143f",
+    "bossRiftOrange": "#ff8a3d",
+    "bossRiftGreen": "#8fe05a",
+    "bossRiftIce": "#7fd8ff"
+  },
+  "targets": [],
+  "pickups": [],
+  "checkpoints": [
+    {
+      "id": "cp-final",
+      "room": "r0",
+      "x": 100,
+      "feetY": 224,
+      "respawnX": 100
+    }
+  ],
+  "barriers": [],
+  "exit": {
+    "id": "exit-final",
+    "room": "r5",
+    "x": 456,
+    "y": 176,
+    "w": 24,
+    "h": 48
+  },
+  "boss": {
+    "bossId": "final-boss",
+    "name": "RIFT WARDEN",
+    "subtitle": "HEART OF THE RIFT",
+    "theme": "rift",
+    "arenaRoom": "r6",
+    "arenaLeft": 32,
+    "arenaRight": 464,
+    "arenaFloorY": 224,
+    "arenaEntryX": 48,
+    "bossHomeX": 248,
+    "width": 64,
+    "height": 56,
+    "segments": 12,
+    "hitsPerSegment": 5,
+    "contactDamage": 10,
+    "entryRoom": "r5",
+    "entryDoorX": 368,
+    "entryDoorY": 176,
+    "entryDoorW": 16,
+    "entryDoorH": 48,
+    "entryPadX": 8,
+    "entryPadY": 4,
+    "doorX": 0,
+    "doorY": 16,
+    "doorW": 16,
+    "doorH": 208,
+    "returnX": 352,
+    "returnY": 188,
+    "introNameSeconds": 1.8,
+    "introReadySeconds": 1,
+    "firstAttackDelaySeconds": 0.5,
+    "patternGapSeconds": 0.45,
+    "defeatSeconds": 2.2,
+    "phaseShiftSeconds": 1.1,
+    "unlockSister": "",
+    "weakness": {
+      "weaponId": "spark-shot",
+      "weaponName": "Spark Shot",
+      "bonusHits": 1
+    },
+    "attackOrder": [],
+    "phases": [
+      {
+        "name": "PHASE 1",
+        "segments": 12,
+        "hitsPerSegment": 5,
+        "tempo": 1,
+        "attackOrder": [
+          "sand-gust",
+          "lava-spread",
+          "icicle-rain",
+          "ice-beam",
+          "sludge-wave",
+          "spinning-saw"
+        ]
+      },
+      {
+        "name": "PHASE 2",
+        "segments": 10,
+        "hitsPerSegment": 5,
+        "tempo": 1.4,
+        "attackOrder": [
+          "lava-spread",
+          "spinning-saw",
+          "ice-beam",
+          "sludge-wave",
+          "icicle-rain",
+          "sand-gust"
+        ]
+      }
+    ],
+    "gemEaseRequired": 3,
+    "gemEaseSegments": 9,
+    "gemEaseSecondTempo": 0.85,
+    "patterns": [
+      {
+        "name": "sand-gust",
+        "type": "sand-gust",
+        "tellSeconds": 0.55,
+        "count": 2,
+        "width": 34,
+        "height": 56,
+        "speed": 150,
+        "push": 95,
+        "damage": 9,
+        "lifeSeconds": 3.6,
+        "recoverSeconds": 0.6
+      },
+      {
+        "name": "lava-spread",
+        "type": "spread",
+        "style": "lava",
+        "tellSeconds": 0.55,
+        "projectileCount": 5,
+        "spreadDegrees": 80,
+        "speed": 112,
+        "damage": 10,
+        "width": 8,
+        "height": 8,
+        "lifetimeSeconds": 3.2,
+        "recoverSeconds": 0.55
+      },
+      {
+        "name": "icicle-rain",
+        "type": "icicles",
+        "tellSeconds": 0.55,
+        "count": 5,
+        "spacing": 48,
+        "width": 10,
+        "height": 22,
+        "topY": 28,
+        "warnSeconds": 0.4,
+        "fallSpeed": 250,
+        "damage": 10,
+        "recoverSeconds": 0.6
+      },
+      {
+        "name": "ice-beam",
+        "type": "freeze-breath",
+        "tellSeconds": 0.6,
+        "breathSeconds": 0.95,
+        "rangeX": 320,
+        "height": 44,
+        "damage": 8,
+        "slowSeconds": 2,
+        "slowFactor": 0.55,
+        "wallCount": 0,
+        "recoverSeconds": 0.65
+      },
+      {
+        "name": "sludge-wave",
+        "type": "sludge-wave",
+        "tellSeconds": 0.55,
+        "count": 2,
+        "speed": 140,
+        "width": 28,
+        "height": 22,
+        "damage": 10,
+        "lifeSeconds": 4.5,
+        "recoverSeconds": 0.6
+      },
+      {
+        "name": "spinning-saw",
+        "type": "saw",
+        "tellSeconds": 0.55,
+        "count": 2,
+        "size": 20,
+        "speed": 130,
+        "spreadDegrees": 28,
+        "damage": 10,
+        "lifetimeSeconds": 3.2,
+        "bounces": 1,
+        "recoverSeconds": 0.55
+      }
+    ],
+    "art": {
+      "scale": 2,
+      "offsetX": 0,
+      "offsetY": 0,
+      "paletteChars": [
+        "K",
+        "S",
+        "L",
+        "D",
+        "G",
+        "Y",
+        "C",
+        "W",
+        "E",
+        "R",
+        "N"
+      ],
+      "paletteColors": [
+        "#100a1e",
+        "#7a5ca0",
+        "#c8b4e8",
+        "#3c2a5c",
+        "#ffcf4a",
+        "#fff2b5",
+        "#ff5bd1",
+        "#ffd0f4",
+        "#39e6ff",
+        "#ff8a3d",
+        "#8fe05a"
+      ],
+      "frames": [
+        {
+          "name": "idle",
+          "rows": [
+            ".....KY..................YK.....",
+            ".....KG.......KKKK.......GK.....",
+            "...KGYG.......KWCK.......GYGK...",
+            "...KGYG.......KCCK.......GYGK...",
+            "...KGGG..KGKKKKKKKKKKGK..GGGK...",
+            "...KGGG..KKSSSSSSSSSSKK..GGGK...",
+            "...KKKK..KLLLLSSSSLLLLK..KKKK...",
+            "........KSKEEEKSSKEEEKSK........",
+            "........KSKEEEKSSKEEEKSK........",
+            "........KSKKKKKSSKKKKKSK........",
+            ".........KSSSKGKGKGKSSK.........",
+            "..........KSSKGKGKGKSK..........",
+            "...........KKKKKKKKKK...........",
+            "...KKKKKKKKSSSSSSSSSSKKKKKKKK...",
+            "...KGYGKSSSSSSSSSSSSSSSSKGYGK...",
+            "KKKKGGGKSKSSDKKKKKKDSSKSKGGGKKKK",
+            "KSSKKKKKKRKKDKCCCCKDKKNKKKKKKSSK",
+            "KSSKKSLKYRRKKCCWWCCKKYNNKSSKKSSK",
+            "KSSKKSKRRRRRKCCWWCCKNNNNNKSKKSSK",
+            "KSSKKSSKRRRKKCCCCCCKKNNNKSSKKSSK",
+            "KSSK.KSKKRKKDKCCCCKDKKNKKSK.KSSK",
+            "KSSK.KKSDKDDDKKKKKKDDDKDSKK.KSSK",
+            "KSSK...KDDDDDDDDDDDDDDDDK...KSSK",
+            "KKKK....KKKSSSSSSSSSSKKK....KKKK",
+            "YY........KKKKKKKKKKKK........YY",
+            "YY.GG.....KDDSCWWCSDDK.....GG.YY",
+            "...GG......KDDCCCCDDK......GG...",
+            "............KKKKKKKK............"
+          ]
+        },
+        {
+          "name": "tell",
+          "rows": [
+            ".....KW..................WK.....",
+            ".....KY.......KKKK.......YK.....",
+            "...KYWY.......KWCK.......YWYK...",
+            "...KYWY.......KCCK.......YWYK...",
+            "...KYYY..KYKKKKKKKKKKYK..YYYK...",
+            "...KYYY..KKCCCCCCCCCCKK..YYYK...",
+            "...KKKK..KWWWWCCCCWWWWK..KKKK...",
+            "........KCKWWWKCCKWWWKCK........",
+            "........KCKWWWKCCKWWWKCK........",
+            "........KCKKKKKCCKKKKKCK........",
+            ".........KCCCKYKYKYKCCK.........",
+            "..........KCCKYKYKYKCK..........",
+            "...........KKKKKKKKKK...........",
+            "...KKKKKKKKSSSSSSSSSSKKKKKKKK...",
+            "...KYWYKSSSSSSSSSSSSSSSSKYWYK...",
+            "KKKKYYYKSKSSDKKKKKKDSSKSKYYYKKKK",
+            "KSSKKKKKKRKKDKCCCCKDKKNKKKKKKSSK",
+            "KSSKKSWKYRRKKCCWWCCKKYNNKSSKKSSK",
+            "KSSKKSKRRRRRKCCWWCCKNNNNNKSKKSSK",
+            "KSSKKSSKRRRKKCCCCCCKKNNNKSSKKSSK",
+            "KSSK.KSKKRKKDKCCCCKDKKNKKSK.KSSK",
+            "KSSK.KKSDKDDDKKKKKKDDDKDSKK.KSSK",
+            "KSSK...KDDDDDDDDDDDDDDDDK...KSSK",
+            "KKKK....KKKSSSSSSSSSSKKK....KKKK",
+            "WW........KKKKKKKKKKKK........WW",
+            "WW.YY.....KDDSCWWCSDDK.....YY.WW",
+            "...YY......KDDCCCCDDK......YY...",
+            "............KKKKKKKK............"
+          ]
+        }
+      ]
+    }
+  },
+  "enemies": [],
+  "hazards": [],
+  "gadgets": [],
+  "enemyConfig": {
+    "hitFlashSeconds": 0.1,
+    "defeatFlashSeconds": 0.2,
+    "tellFlashSeconds": 0.08,
+    "sandHopper": {
+      "width": 16,
+      "height": 14,
+      "maxHealth": 20,
+      "contactDamage": 8,
+      "restSeconds": 1.7,
+      "tellSeconds": 0.35,
+      "hopSpeed": 84,
+      "hopVy": -150,
+      "gravity": 420
+    },
+    "sandHopperHard": {
+      "width": 16,
+      "height": 14,
+      "maxHealth": 30,
+      "contactDamage": 10,
+      "restSeconds": 0.9,
+      "tellSeconds": 0.28,
+      "hopSpeed": 104,
+      "hopVy": -170,
+      "gravity": 420,
+      "patch": {
+        "width": 18,
+        "height": 6,
+        "damage": 8,
+        "seconds": 1.6
+      }
+    },
+    "duneCrawler": {
+      "width": 14,
+      "height": 26,
+      "maxHealth": 30,
+      "contactDamage": 10,
+      "hideSeconds": 1.9,
+      "tellSeconds": 0.5,
+      "riseSpeed": 70,
+      "upSeconds": 1.1,
+      "rangeX": 96
+    },
+    "duneCrawlerHard": {
+      "width": 14,
+      "height": 26,
+      "maxHealth": 42,
+      "contactDamage": 12,
+      "hideSeconds": 1.2,
+      "tellSeconds": 0.38,
+      "riseSpeed": 70,
+      "upSeconds": 1.1,
+      "rangeX": 130,
+      "pops": 2,
+      "lava": {
+        "width": 22,
+        "height": 6,
+        "damage": 10,
+        "seconds": 2
+      }
+    },
+    "sunBeetle": {
+      "width": 18,
+      "height": 14,
+      "maxHealth": 28,
+      "contactDamage": 9,
+      "speed": 30,
+      "chargeSpeed": 150,
+      "chargeRangeX": 120,
+      "lineY": 18,
+      "tellSeconds": 0.4,
+      "restSeconds": 1.3,
+      "chargeSeconds": 0.75
+    },
+    "sunBeetleHard": {
+      "width": 18,
+      "height": 14,
+      "maxHealth": 40,
+      "contactDamage": 11,
+      "speed": 30,
+      "chargeSpeed": 175,
+      "chargeRangeX": 120,
+      "lineY": 18,
+      "tellSeconds": 0.3,
+      "restSeconds": 0.9,
+      "chargeSeconds": 0.75,
+      "trail": {
+        "width": 14,
+        "height": 5,
+        "damage": 8,
+        "seconds": 1.3,
+        "gap": 14
+      }
+    },
+    "cactoidTurret": {
+      "width": 16,
+      "height": 24,
+      "maxHealth": 40,
+      "contactDamage": 9,
+      "firstDelaySeconds": 0.7,
+      "tellSeconds": 0.45,
+      "restSeconds": 1.8,
+      "rangeX": 250,
+      "rangeY": 200,
+      "needles": 3,
+      "spreadDegrees": 34,
+      "shot": {
+        "speed": 100,
+        "damage": 8,
+        "width": 6,
+        "height": 4,
+        "lifetimeSeconds": 3.5
+      }
+    },
+    "cactoidTurretHard": {
+      "width": 16,
+      "height": 24,
+      "maxHealth": 52,
+      "contactDamage": 10,
+      "firstDelaySeconds": 0.7,
+      "tellSeconds": 0.35,
+      "restSeconds": 1.2,
+      "rangeX": 250,
+      "rangeY": 200,
+      "needles": 5,
+      "spreadDegrees": 52,
+      "shot": {
+        "speed": 118,
+        "damage": 10,
+        "width": 6,
+        "height": 4,
+        "lifetimeSeconds": 3.5
+      }
+    },
+    "sandstoneSentry": {
+      "width": 20,
+      "height": 24,
+      "maxHealth": 60,
+      "contactDamage": 10,
+      "firstDelaySeconds": 0.8,
+      "closedSeconds": 1.6,
+      "tellSeconds": 0.45,
+      "openSeconds": 1.1,
+      "rangeX": 260,
+      "rangeY": 200,
+      "rocks": 1,
+      "rockGap": 0.3,
+      "shot": {
+        "speed": 82,
+        "damage": 12,
+        "width": 8,
+        "height": 8,
+        "lifetimeSeconds": 4
+      }
+    },
+    "sandstoneSentryHard": {
+      "width": 20,
+      "height": 24,
+      "maxHealth": 76,
+      "contactDamage": 10,
+      "firstDelaySeconds": 0.8,
+      "closedSeconds": 1,
+      "tellSeconds": 0.35,
+      "openSeconds": 1.3,
+      "rangeX": 260,
+      "rangeY": 200,
+      "rocks": 2,
+      "rockGap": 0.28,
+      "shot": {
+        "speed": 94,
+        "damage": 12,
+        "width": 8,
+        "height": 8,
+        "lifetimeSeconds": 4
+      }
+    },
+    "tarPot": {
+      "width": 16,
+      "height": 18,
+      "maxHealth": 34,
+      "contactDamage": 9,
+      "firstDelaySeconds": 0.8,
+      "tellSeconds": 0.45,
+      "restSeconds": 1.9,
+      "rangeX": 150,
+      "rangeY": 170,
+      "lobs": 1,
+      "lobGap": 0.25,
+      "lobVy": -170,
+      "lobVx": 70,
+      "gravity": 320,
+      "shot": {
+        "speed": 0,
+        "damage": 10,
+        "width": 8,
+        "height": 8,
+        "lifetimeSeconds": 3
+      }
+    },
+    "tarPotHard": {
+      "width": 16,
+      "height": 18,
+      "maxHealth": 46,
+      "contactDamage": 9,
+      "firstDelaySeconds": 0.8,
+      "tellSeconds": 0.35,
+      "restSeconds": 1.2,
+      "rangeX": 150,
+      "rangeY": 170,
+      "lobs": 2,
+      "lobGap": 0.25,
+      "lobVy": -170,
+      "lobVx": 70,
+      "gravity": 320,
+      "shot": {
+        "speed": 0,
+        "damage": 12,
+        "width": 9,
+        "height": 9,
+        "lifetimeSeconds": 3
+      }
+    },
+    "vultureDrone": {
+      "width": 20,
+      "height": 14,
+      "maxHealth": 22,
+      "contactDamage": 9,
+      "patrolSpeed": 36,
+      "patrolWidth": 72,
+      "swoopRangeX": 92,
+      "swoopRangeY": 130,
+      "tellSeconds": 0.4,
+      "swoopSpeed": 170,
+      "climbSpeed": 70,
+      "restSeconds": 1.6
+    },
+    "vultureDroneHard": {
+      "width": 20,
+      "height": 14,
+      "maxHealth": 32,
+      "contactDamage": 11,
+      "patrolSpeed": 36,
+      "patrolWidth": 72,
+      "swoopRangeX": 92,
+      "swoopRangeY": 130,
+      "tellSeconds": 0.3,
+      "swoopSpeed": 195,
+      "climbSpeed": 84,
+      "restSeconds": 1,
+      "fireball": {
+        "damage": 10,
+        "width": 10,
+        "height": 10,
+        "lifetimeSeconds": 3,
+        "gravity": 180
+      }
+    },
+    "mirageWisp": {
+      "width": 14,
+      "height": 14,
+      "maxHealth": 24,
+      "contactDamage": 8,
+      "pathSpeed": 1.3,
+      "pathW": 64,
+      "pathH": 28,
+      "firstDelaySeconds": 0.9,
+      "tellSeconds": 0.45,
+      "restSeconds": 2,
+      "rangeX": 210,
+      "rangeY": 170,
+      "shots": 1,
+      "spreadDegrees": 0,
+      "shot": {
+        "speed": 74,
+        "damage": 10,
+        "width": 8,
+        "height": 8,
+        "lifetimeSeconds": 3.5
+      }
+    },
+    "mirageWispHard": {
+      "width": 14,
+      "height": 14,
+      "maxHealth": 34,
+      "contactDamage": 8,
+      "pathSpeed": 1.8,
+      "pathW": 64,
+      "pathH": 28,
+      "firstDelaySeconds": 0.9,
+      "tellSeconds": 0.35,
+      "restSeconds": 1.3,
+      "rangeX": 210,
+      "rangeY": 170,
+      "shots": 3,
+      "spreadDegrees": 36,
+      "shot": {
+        "speed": 88,
+        "damage": 10,
+        "width": 8,
+        "height": 8,
+        "lifetimeSeconds": 3.5
+      }
+    },
+    "dustDevil": {
+      "width": 20,
+      "height": 22,
+      "maxHealth": 46,
+      "contactDamage": 10,
+      "firstDelaySeconds": 0.9,
+      "tellSeconds": 0.45,
+      "restSeconds": 2.2,
+      "rangeX": 190,
+      "rangeY": 160,
+      "pullRange": 90,
+      "pullSpeed": 26,
+      "shot": {
+        "speed": 86,
+        "damage": 9,
+        "width": 8,
+        "height": 8,
+        "lifetimeSeconds": 3.2
+      }
+    },
+    "dustDevilHard": {
+      "width": 20,
+      "height": 22,
+      "maxHealth": 60,
+      "contactDamage": 10,
+      "firstDelaySeconds": 0.9,
+      "tellSeconds": 0.35,
+      "restSeconds": 1.5,
+      "rangeX": 190,
+      "rangeY": 160,
+      "pullRange": 110,
+      "pullSpeed": 42,
+      "shot": {
+        "speed": 86,
+        "damage": 9,
+        "width": 8,
+        "height": 8,
+        "lifetimeSeconds": 3.2
+      },
+      "ember": {
+        "gap": 1.2,
+        "vx": 36,
+        "damage": 8,
+        "width": 6,
+        "height": 6,
+        "lifetimeSeconds": 2.4,
+        "gravity": 220
+      }
+    },
+    "cinderMoth": {
+      "width": 16,
+      "height": 12,
+      "maxHealth": 26,
+      "contactDamage": 9,
+      "orbitRadius": 26,
+      "orbitSpeed": 1.6,
+      "firstDelaySeconds": 0.9,
+      "tellSeconds": 0.45,
+      "restSeconds": 2.1,
+      "rangeX": 200,
+      "rangeY": 160,
+      "dust": {
+        "count": 4,
+        "spread": 50,
+        "speed": 70,
+        "damage": 8,
+        "width": 6,
+        "height": 6,
+        "lifetimeSeconds": 2.4,
+        "gravity": 70
+      }
+    },
+    "cinderMothHard": {
+      "width": 16,
+      "height": 12,
+      "maxHealth": 36,
+      "contactDamage": 9,
+      "orbitRadius": 26,
+      "orbitSpeed": 1.6,
+      "firstDelaySeconds": 0.9,
+      "tellSeconds": 0.35,
+      "restSeconds": 1.4,
+      "rangeX": 200,
+      "rangeY": 160,
+      "dust": {
+        "count": 6,
+        "spread": 70,
+        "speed": 82,
+        "damage": 9,
+        "width": 7,
+        "height": 7,
+        "lifetimeSeconds": 2.6,
+        "gravity": 80,
+        "onLand": {
+          "width": 12,
+          "height": 5,
+          "damage": 6,
+          "seconds": 1.2,
+          "kind": "fire"
+        }
+      }
+    },
+    "snowRoller": {
+      "width": 18,
+      "height": 22,
+      "maxHealth": 34,
+      "contactDamage": 9,
+      "firstDelaySeconds": 0.8,
+      "tellSeconds": 0.45,
+      "restSeconds": 1.9,
+      "rangeX": 220,
+      "lineY": 20,
+      "snowball": {
+        "speed": 88,
+        "damage": 10,
+        "width": 12,
+        "height": 12,
+        "lifetimeSeconds": 2.6
+      }
+    },
+    "snowRollerHard": {
+      "width": 18,
+      "height": 22,
+      "maxHealth": 46,
+      "contactDamage": 10,
+      "firstDelaySeconds": 0.8,
+      "tellSeconds": 0.35,
+      "restSeconds": 1.3,
+      "rangeX": 220,
+      "lineY": 20,
+      "snowball": {
+        "speed": 108,
+        "damage": 11,
+        "width": 12,
+        "height": 12,
+        "lifetimeSeconds": 2.8
+      },
+      "split": {
+        "count": 2,
+        "vx": 62,
+        "vy": -125,
+        "gravity": 260,
+        "damage": 8,
+        "width": 9,
+        "height": 9,
+        "lifetimeSeconds": 1.3
+      }
+    },
+    "penguinSledder": {
+      "width": 18,
+      "height": 22,
+      "maxHealth": 36,
+      "contactDamage": 10,
+      "speed": 34,
+      "slideSpeed": 150,
+      "slideRangeX": 150,
+      "lineY": 20,
+      "tellSeconds": 0.4,
+      "slideSeconds": 0.55,
+      "downSeconds": 1.3,
+      "restSeconds": 0.9
+    },
+    "penguinSledderHard": {
+      "width": 18,
+      "height": 22,
+      "maxHealth": 48,
+      "contactDamage": 12,
+      "speed": 34,
+      "slideSpeed": 185,
+      "slideRangeX": 190,
+      "lineY": 20,
+      "tellSeconds": 0.3,
+      "slideSeconds": 0.82,
+      "downSeconds": 0.55,
+      "restSeconds": 0.55
+    },
+    "iceCrab": {
+      "width": 22,
+      "height": 18,
+      "maxHealth": 34,
+      "contactDamage": 9,
+      "stepSpeed": 26,
+      "stepPause": 0.5,
+      "firstDelaySeconds": 0.9,
+      "tellSeconds": 0.45,
+      "restSeconds": 1.9,
+      "rangeX": 220,
+      "rangeY": 160,
+      "shards": 2,
+      "spreadDegrees": 26,
+      "shot": {
+        "speed": 92,
+        "damage": 9,
+        "width": 8,
+        "height": 8,
+        "lifetimeSeconds": 3.2
+      }
+    },
+    "iceCrabHard": {
+      "width": 22,
+      "height": 18,
+      "maxHealth": 46,
+      "contactDamage": 11,
+      "stepSpeed": 26,
+      "stepPause": 0.5,
+      "firstDelaySeconds": 0.9,
+      "tellSeconds": 0.35,
+      "restSeconds": 1.3,
+      "rangeX": 220,
+      "rangeY": 160,
+      "shards": 3,
+      "spreadDegrees": 36,
+      "shot": {
+        "speed": 106,
+        "damage": 10,
+        "width": 8,
+        "height": 8,
+        "lifetimeSeconds": 3.2
+      }
+    },
+    "icicleDropper": {
+      "width": 14,
+      "height": 22,
+      "maxHealth": 28,
+      "contactDamage": 9,
+      "firstDelaySeconds": 0.5,
+      "tellSeconds": 0.45,
+      "restSeconds": 2.2,
+      "rangeX": 110,
+      "drops": 1,
+      "dropGap": 0.24,
+      "shot": {
+        "speed": 40,
+        "gravity": 330,
+        "damage": 10,
+        "width": 8,
+        "height": 16,
+        "lifetimeSeconds": 3
+      }
+    },
+    "icicleDropperHard": {
+      "width": 14,
+      "height": 22,
+      "maxHealth": 40,
+      "contactDamage": 10,
+      "firstDelaySeconds": 0.5,
+      "tellSeconds": 0.35,
+      "restSeconds": 1.6,
+      "rangeX": 110,
+      "drops": 3,
+      "dropGap": 0.24,
+      "shot": {
+        "speed": 50,
+        "gravity": 360,
+        "damage": 11,
+        "width": 8,
+        "height": 16,
+        "lifetimeSeconds": 3
+      }
+    },
+    "snowmanTurret": {
+      "width": 22,
+      "height": 30,
+      "maxHealth": 46,
+      "contactDamage": 10,
+      "firstDelaySeconds": 0.8,
+      "tellSeconds": 0.5,
+      "restSeconds": 2,
+      "rangeX": 230,
+      "rangeY": 160,
+      "arcs": 3,
+      "arcGap": 0.26,
+      "spreadVx": 54,
+      "lobVy": -190,
+      "gravity": 300,
+      "shot": {
+        "damage": 9,
+        "width": 10,
+        "height": 10,
+        "lifetimeSeconds": 3
+      }
+    },
+    "snowmanTurretHard": {
+      "width": 22,
+      "height": 30,
+      "maxHealth": 62,
+      "contactDamage": 11,
+      "firstDelaySeconds": 0.8,
+      "tellSeconds": 0.38,
+      "restSeconds": 1.4,
+      "rangeX": 230,
+      "rangeY": 160,
+      "arcs": 5,
+      "arcGap": 0.26,
+      "spreadVx": 68,
+      "lobVy": -190,
+      "gravity": 300,
+      "shot": {
+        "damage": 10,
+        "width": 10,
+        "height": 10,
+        "lifetimeSeconds": 3
+      }
+    },
+    "frozenSentinel": {
+      "width": 22,
+      "height": 28,
+      "maxHealth": 52,
+      "contactDamage": 10,
+      "firstDelaySeconds": 0.9,
+      "tellSeconds": 0.55,
+      "beamSeconds": 0.45,
+      "restSeconds": 2.1,
+      "rangeX": 250,
+      "rangeY": 24,
+      "beamRange": 118,
+      "beamHeight": 14,
+      "damage": 11
+    },
+    "frozenSentinelHard": {
+      "width": 22,
+      "height": 28,
+      "maxHealth": 68,
+      "contactDamage": 11,
+      "firstDelaySeconds": 0.9,
+      "tellSeconds": 0.4,
+      "beamSeconds": 0.5,
+      "restSeconds": 1.5,
+      "rangeX": 250,
+      "rangeY": 24,
+      "beamRange": 138,
+      "beamHeight": 14,
+      "damage": 12,
+      "ceiling": true,
+      "ceilOffset": 34,
+      "ceilHeight": 12
+    },
+    "snowOwl": {
+      "width": 20,
+      "height": 16,
+      "maxHealth": 24,
+      "contactDamage": 9,
+      "pathSpeed": 1.25,
+      "pathW": 72,
+      "pathH": 26,
+      "firstDelaySeconds": 0.9,
+      "tellSeconds": 0.42,
+      "restSeconds": 1.9,
+      "rangeX": 190,
+      "rangeY": 170,
+      "feathers": 1,
+      "spreadDegrees": 0,
+      "shot": {
+        "speed": 88,
+        "damage": 9,
+        "width": 6,
+        "height": 10,
+        "lifetimeSeconds": 3,
+        "gravity": 30
+      }
+    },
+    "snowOwlHard": {
+      "width": 20,
+      "height": 16,
+      "maxHealth": 34,
+      "contactDamage": 10,
+      "pathSpeed": 1.7,
+      "pathW": 72,
+      "pathH": 26,
+      "firstDelaySeconds": 0.9,
+      "tellSeconds": 0.32,
+      "restSeconds": 1.3,
+      "rangeX": 190,
+      "rangeY": 170,
+      "feathers": 3,
+      "spreadDegrees": 30,
+      "shot": {
+        "speed": 98,
+        "damage": 10,
+        "width": 6,
+        "height": 10,
+        "lifetimeSeconds": 3,
+        "gravity": 30
+      }
+    },
+    "frozenBat": {
+      "width": 18,
+      "height": 14,
+      "maxHealth": 26,
+      "contactDamage": 10,
+      "swoopRangeX": 120,
+      "swoopRangeY": 120,
+      "tellSeconds": 0.4,
+      "swoopSpeed": 165,
+      "climbSpeed": 78,
+      "restSeconds": 1.5
+    },
+    "frozenBatHard": {
+      "width": 18,
+      "height": 14,
+      "maxHealth": 36,
+      "contactDamage": 11,
+      "swoopRangeX": 120,
+      "swoopRangeY": 120,
+      "tellSeconds": 0.3,
+      "swoopSpeed": 195,
+      "climbSpeed": 90,
+      "restSeconds": 0.9,
+      "swoops": 2
+    },
+    "chillWisp": {
+      "width": 16,
+      "height": 16,
+      "maxHealth": 34,
+      "contactDamage": 9,
+      "pathSpeed": 0.9,
+      "pathW": 40,
+      "pathH": 20,
+      "firstDelaySeconds": 0.9,
+      "tellSeconds": 0.45,
+      "gustSeconds": 0.9,
+      "restSeconds": 2.2,
+      "rangeX": 170,
+      "rangeY": 150,
+      "gustRange": 120,
+      "gustSpeed": 46
+    },
+    "chillWispHard": {
+      "width": 16,
+      "height": 16,
+      "maxHealth": 46,
+      "contactDamage": 10,
+      "pathSpeed": 0.9,
+      "pathW": 40,
+      "pathH": 20,
+      "firstDelaySeconds": 0.9,
+      "tellSeconds": 0.35,
+      "gustSeconds": 1.1,
+      "restSeconds": 1.5,
+      "rangeX": 170,
+      "rangeY": 150,
+      "gustRange": 145,
+      "gustSpeed": 64,
+      "slowSeconds": 1.1,
+      "slowFactor": 0.55
+    },
+    "hailCloud": {
+      "width": 28,
+      "height": 14,
+      "maxHealth": 44,
+      "contactDamage": 9,
+      "driftSpeed": 26,
+      "driftRange": 64,
+      "firstDelaySeconds": 0.9,
+      "tellSeconds": 0.5,
+      "restSeconds": 2,
+      "rangeX": 210,
+      "rangeY": 190,
+      "lines": 1,
+      "lineGap": 46,
+      "hailCount": 6,
+      "hailGapY": 26,
+      "hailSpeed": 150,
+      "shot": {
+        "damage": 8,
+        "width": 6,
+        "height": 8,
+        "gravity": 120,
+        "lifetimeSeconds": 2.5
+      }
+    },
+    "hailCloudHard": {
+      "width": 28,
+      "height": 14,
+      "maxHealth": 58,
+      "contactDamage": 10,
+      "driftSpeed": 38,
+      "driftRange": 84,
+      "firstDelaySeconds": 0.9,
+      "tellSeconds": 0.4,
+      "restSeconds": 1.5,
+      "rangeX": 210,
+      "rangeY": 190,
+      "lines": 2,
+      "lineGap": 46,
+      "hailCount": 7,
+      "hailGapY": 26,
+      "hailSpeed": 150,
+      "shot": {
+        "damage": 9,
+        "width": 6,
+        "height": 8,
+        "gravity": 120,
+        "lifetimeSeconds": 2.5
+      }
+    },
+    "trashCanBot": {
+      "width": 16,
+      "height": 20,
+      "maxHealth": 30,
+      "contactDamage": 8,
+      "firstDelaySeconds": 0.5,
+      "tellSeconds": 0.4,
+      "restSeconds": 1.6,
+      "rangeX": 170,
+      "lineY": 48,
+      "trashCount": 1,
+      "trashGap": 0.24,
+      "lobVy": -170,
+      "gravity": 300,
+      "shot": {
+        "damage": 7,
+        "width": 8,
+        "height": 8,
+        "lifetimeSeconds": 2.2
+      }
+    },
+    "trashCanBotHard": {
+      "width": 16,
+      "height": 20,
+      "maxHealth": 44,
+      "contactDamage": 9,
+      "firstDelaySeconds": 0.5,
+      "tellSeconds": 0.32,
+      "restSeconds": 1.3,
+      "rangeX": 170,
+      "lineY": 48,
+      "trashCount": 3,
+      "trashGap": 0.24,
+      "lobVy": -170,
+      "gravity": 300,
+      "shot": {
+        "damage": 8,
+        "width": 8,
+        "height": 8,
+        "lifetimeSeconds": 2.2
+      }
+    },
+    "pipeSnake": {
+      "width": 16,
+      "height": 14,
+      "maxHealth": 32,
+      "contactDamage": 9,
+      "firstDelaySeconds": 0.6,
+      "tellSeconds": 0.45,
+      "lungeSpeed": 150,
+      "lungeRange": 76,
+      "returnSpeed": 95,
+      "restSeconds": 1.5,
+      "rangeX": 130,
+      "lineY": 44
+    },
+    "pipeSnakeHard": {
+      "width": 16,
+      "height": 14,
+      "maxHealth": 46,
+      "contactDamage": 10,
+      "firstDelaySeconds": 0.6,
+      "tellSeconds": 0.38,
+      "lungeSpeed": 175,
+      "lungeRange": 88,
+      "returnSpeed": 95,
+      "restSeconds": 1.2,
+      "rangeX": 130,
+      "lineY": 44,
+      "steam": {
+        "count": 3,
+        "speed": 150,
+        "damage": 7,
+        "width": 8,
+        "height": 8,
+        "lifetimeSeconds": 0.7
+      },
+      "fire": {
+        "width": 16,
+        "height": 6,
+        "damage": 6,
+        "seconds": 1,
+        "kind": "fire"
+      }
+    },
+    "sewerRat": {
+      "width": 16,
+      "height": 12,
+      "maxHealth": 26,
+      "contactDamage": 8,
+      "speed": 78,
+      "fleeSpeed": 110,
+      "fleeRangeX": 70,
+      "lineY": 40
+    },
+    "sewerRatHard": {
+      "width": 16,
+      "height": 12,
+      "maxHealth": 36,
+      "contactDamage": 9,
+      "speed": 92,
+      "fleeSpeed": 128,
+      "fleeRangeX": 70,
+      "lineY": 40,
+      "trail": {
+        "width": 14,
+        "height": 5,
+        "damage": 6,
+        "seconds": 1.4,
+        "gap": 24
+      }
+    },
+    "rollerDrum": {
+      "width": 20,
+      "height": 20,
+      "maxHealth": 40,
+      "contactDamage": 10,
+      "rollSpeed": 86,
+      "firstDelaySeconds": 0.6,
+      "bouncePauseSeconds": 0.3
+    },
+    "rollerDrumHard": {
+      "width": 20,
+      "height": 20,
+      "maxHealth": 54,
+      "contactDamage": 11,
+      "rollSpeed": 122,
+      "firstDelaySeconds": 0.6,
+      "bouncePauseSeconds": 0.22,
+      "trail": {
+        "width": 16,
+        "height": 5,
+        "damage": 6,
+        "seconds": 1.5,
+        "gap": 26
+      }
+    },
+    "trafficLightTurret": {
+      "width": 16,
+      "height": 32,
+      "maxHealth": 38,
+      "contactDamage": 9,
+      "firstDelaySeconds": 0.7,
+      "yellowSeconds": 0.55,
+      "restSeconds": 1.8,
+      "rangeX": 190,
+      "rangeY": 150,
+      "burstCount": 3,
+      "burstGap": 0.18,
+      "shot": {
+        "speed": 100,
+        "damage": 8,
+        "width": 7,
+        "height": 7,
+        "lifetimeSeconds": 2.6
+      }
+    },
+    "trafficLightTurretHard": {
+      "width": 16,
+      "height": 32,
+      "maxHealth": 50,
+      "contactDamage": 10,
+      "firstDelaySeconds": 0.7,
+      "yellowSeconds": 0.42,
+      "restSeconds": 1.3,
+      "rangeX": 190,
+      "rangeY": 150,
+      "burstCount": 5,
+      "burstGap": 0.14,
+      "shot": {
+        "speed": 112,
+        "damage": 9,
+        "width": 7,
+        "height": 7,
+        "lifetimeSeconds": 2.6
+      },
+      "bothSides": true
+    },
+    "neonSign": {
+      "width": 24,
+      "height": 26,
+      "maxHealth": 42,
+      "contactDamage": 10,
+      "firstDelaySeconds": 0.8,
+      "tellSeconds": 0.5,
+      "restSeconds": 1.9,
+      "rangeX": 200,
+      "rangeY": 160,
+      "volleys": 4,
+      "boltGap": 0.16,
+      "turnDegrees": 28,
+      "shot": {
+        "speed": 96,
+        "damage": 8,
+        "width": 8,
+        "height": 8,
+        "lifetimeSeconds": 2.8
+      }
+    },
+    "neonSignHard": {
+      "width": 24,
+      "height": 26,
+      "maxHealth": 56,
+      "contactDamage": 11,
+      "firstDelaySeconds": 0.8,
+      "tellSeconds": 0.4,
+      "restSeconds": 1.4,
+      "rangeX": 200,
+      "rangeY": 160,
+      "volleys": 4,
+      "boltGap": 0.13,
+      "turnDegrees": 40,
+      "shot": {
+        "speed": 108,
+        "damage": 9,
+        "width": 8,
+        "height": 8,
+        "lifetimeSeconds": 2.8
+      },
+      "pairs": 2
+    },
+    "steamValve": {
+      "width": 16,
+      "height": 22,
+      "maxHealth": 36,
+      "contactDamage": 9,
+      "firstDelaySeconds": 0.7,
+      "tellSeconds": 0.45,
+      "restSeconds": 1.9,
+      "rangeX": 150,
+      "rangeY": 150,
+      "count": 3,
+      "gap": 0.14,
+      "spreadDegrees": 30,
+      "shot": {
+        "speed": 110,
+        "gravity": 60,
+        "damage": 8,
+        "width": 8,
+        "height": 8,
+        "lifetimeSeconds": 1.5
+      }
+    },
+    "steamValveHard": {
+      "width": 16,
+      "height": 22,
+      "maxHealth": 48,
+      "contactDamage": 10,
+      "firstDelaySeconds": 0.7,
+      "tellSeconds": 0.36,
+      "restSeconds": 1.2,
+      "rangeX": 150,
+      "rangeY": 150,
+      "count": 5,
+      "gap": 0.11,
+      "spreadDegrees": 56,
+      "shot": {
+        "speed": 105,
+        "gravity": 50,
+        "damage": 9,
+        "width": 10,
+        "height": 10,
+        "lifetimeSeconds": 1.7
+      }
+    },
+    "scrapPigeon": {
+      "width": 20,
+      "height": 14,
+      "maxHealth": 30,
+      "contactDamage": 8,
+      "patrolSpeed": 44,
+      "patrolW": 56,
+      "firstDelaySeconds": 0.7,
+      "tellSeconds": 0.45,
+      "restSeconds": 2.2,
+      "bombs": 1,
+      "dropGap": 0.22,
+      "rangeX": 120,
+      "rangeY": 150,
+      "shot": {
+        "vy": 20,
+        "gravity": 230,
+        "damage": 8,
+        "width": 8,
+        "height": 8,
+        "lifetimeSeconds": 3
+      }
+    },
+    "scrapPigeonHard": {
+      "width": 20,
+      "height": 14,
+      "maxHealth": 42,
+      "contactDamage": 9,
+      "patrolSpeed": 44,
+      "patrolW": 56,
+      "firstDelaySeconds": 0.7,
+      "tellSeconds": 0.36,
+      "restSeconds": 1.7,
+      "bombs": 2,
+      "dropGap": 0.18,
+      "rangeX": 120,
+      "rangeY": 150,
+      "shot": {
+        "vy": 20,
+        "gravity": 240,
+        "damage": 9,
+        "width": 8,
+        "height": 8,
+        "lifetimeSeconds": 3
+      },
+      "dive": true,
+      "diveSpeed": 170,
+      "climbSpeed": 100,
+      "aimVx": 44
+    },
+    "patrolDrone": {
+      "width": 22,
+      "height": 14,
+      "maxHealth": 34,
+      "contactDamage": 9,
+      "patrolSpeed": 46,
+      "patrolW": 72,
+      "firstDelaySeconds": 0.8,
+      "tellSeconds": 0.45,
+      "restSeconds": 1.9,
+      "rangeX": 190,
+      "rangeY": 140,
+      "shots": 1,
+      "shotGap": 0.22,
+      "shot": {
+        "speed": 104,
+        "damage": 8,
+        "width": 7,
+        "height": 7,
+        "lifetimeSeconds": 2.4
+      }
+    },
+    "patrolDroneHard": {
+      "width": 22,
+      "height": 14,
+      "maxHealth": 46,
+      "contactDamage": 10,
+      "patrolSpeed": 56,
+      "patrolW": 72,
+      "firstDelaySeconds": 0.8,
+      "tellSeconds": 0.36,
+      "restSeconds": 1.4,
+      "rangeX": 190,
+      "rangeY": 140,
+      "shots": 2,
+      "shotGap": 0.22,
+      "shot": {
+        "speed": 116,
+        "damage": 9,
+        "width": 7,
+        "height": 7,
+        "lifetimeSeconds": 2.4
+      },
+      "trackY": true,
+      "trackRangeY": 44,
+      "trackSpeed": 52
+    },
+    "sludgeBlob": {
+      "width": 22,
+      "height": 18,
+      "maxHealth": 46,
+      "contactDamage": 10,
+      "floatSpeed": 22,
+      "leashX": 72,
+      "leashY": 44,
+      "firstDelaySeconds": 0.6,
+      "halfWidth": 16,
+      "halfHeight": 13,
+      "halfHealth": 18,
+      "halfFloatSpeed": 32,
+      "hopVx": 42,
+      "hopVy": -85,
+      "hopGravity": 260,
+      "hopSeconds": 0.55,
+      "halfContactDamage": 8,
+      "rangeX": 210,
+      "rangeY": 170,
+      "halfRestSeconds": 1.3,
+      "halfTellSeconds": 0.32,
+      "halfSpits": 2,
+      "halfSpitGap": 0.24,
+      "shot": {
+        "speed": 92,
+        "gravity": 35,
+        "damage": 8,
+        "width": 8,
+        "height": 8,
+        "lifetimeSeconds": 2.2
+      },
+      "canSplit": true
+    },
+    "sludgeBlobHard": {
+      "width": 22,
+      "height": 18,
+      "maxHealth": 62,
+      "contactDamage": 11,
+      "floatSpeed": 28,
+      "leashX": 72,
+      "leashY": 44,
+      "firstDelaySeconds": 0.6,
+      "halfWidth": 16,
+      "halfHeight": 13,
+      "halfHealth": 24,
+      "halfFloatSpeed": 40,
+      "hopVx": 42,
+      "hopVy": -85,
+      "hopGravity": 260,
+      "hopSeconds": 0.55,
+      "halfContactDamage": 9,
+      "rangeX": 210,
+      "rangeY": 170,
+      "halfRestSeconds": 1,
+      "halfTellSeconds": 0.26,
+      "halfSpits": 3,
+      "halfSpitGap": 0.2,
+      "shot": {
+        "speed": 102,
+        "gravity": 30,
+        "damage": 9,
+        "width": 9,
+        "height": 9,
+        "lifetimeSeconds": 2.2
+      },
+      "canSplit": true
+    }
+  },
+  "animations": [
+    {
+      "name": "idle-front",
+      "frames": 5,
+      "fps": 6,
+      "loop": true,
+      "anchorX": 32,
+      "anchorXWest": 32
+    },
+    {
+      "name": "walk",
+      "frames": 6,
+      "fps": 8,
+      "loop": true,
+      "anchorX": 32,
+      "anchorXWest": 32
+    },
+    {
+      "name": "run",
+      "frames": 6,
+      "fps": 12,
+      "loop": true,
+      "anchorX": 32,
+      "anchorXWest": 32
+    },
+    {
+      "name": "roll",
+      "frames": 6,
+      "fps": 12,
+      "loop": true,
+      "anchorX": 32,
+      "anchorXWest": 32
+    },
+    {
+      "name": "jump",
+      "frames": 5,
+      "fps": 10,
+      "loop": false,
+      "anchorX": 32,
+      "anchorXWest": 32
+    },
+    {
+      "name": "land",
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "anchorX": 32,
+      "anchorXWest": 32
+    },
+    {
+      "name": "climb",
+      "frames": 6,
+      "fps": 8,
+      "loop": true,
+      "anchorX": 32,
+      "anchorXWest": 32
+    },
+    {
+      "name": "hurt",
+      "frames": 5,
+      "fps": 10,
+      "loop": false,
+      "anchorX": 32,
+      "anchorXWest": 32
+    },
+    {
+      "name": "shoot-forward",
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "anchorX": 32,
+      "anchorXWest": 32
+    },
+    {
+      "name": "shoot-up",
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "anchorX": 32,
+      "anchorXWest": 32
+    },
+    {
+      "name": "shoot-45",
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "anchorX": 32,
+      "anchorXWest": 32
+    },
+    {
+      "name": "walk-shoot-forward",
+      "frames": 6,
+      "fps": 8,
+      "loop": true,
+      "anchorX": 32,
+      "anchorXWest": 32
+    },
+    {
+      "name": "walk-shoot-up",
+      "frames": 6,
+      "fps": 8,
+      "loop": true,
+      "anchorX": 32,
+      "anchorXWest": 32
+    },
+    {
+      "name": "walk-shoot-45",
+      "frames": 6,
+      "fps": 8,
+      "loop": true,
+      "anchorX": 32,
+      "anchorXWest": 32
+    },
+    {
+      "name": "run-shoot-forward",
+      "frames": 6,
+      "fps": 12,
+      "loop": true,
+      "anchorX": 32,
+      "anchorXWest": 32
+    },
+    {
+      "name": "run-shoot-up",
+      "frames": 6,
+      "fps": 12,
+      "loop": true,
+      "anchorX": 32,
+      "anchorXWest": 32
+    },
+    {
+      "name": "run-shoot-45",
+      "frames": 6,
+      "fps": 12,
+      "loop": true,
+      "anchorX": 32,
+      "anchorXWest": 32
+    },
+    {
+      "name": "jump-shoot-forward",
+      "frames": 5,
+      "fps": 10,
+      "loop": false,
+      "anchorX": 32,
+      "anchorXWest": 32
+    },
+    {
+      "name": "jump-shoot-up",
+      "frames": 5,
+      "fps": 10,
+      "loop": false,
+      "anchorX": 32,
+      "anchorXWest": 32
+    },
+    {
+      "name": "jump-shoot-45",
+      "frames": 5,
+      "fps": 10,
+      "loop": false,
+      "anchorX": 32,
+      "anchorXWest": 32
+    },
+    {
+      "name": "duck",
+      "frames": 2,
+      "fps": 8,
+      "loop": false,
+      "anchorX": 32,
+      "anchorXWest": 32
+    },
+    {
+      "name": "wall-slide",
+      "frames": 4,
+      "fps": 8,
+      "loop": true,
+      "anchorX": 55,
+      "anchorXWest": 8
+    },
+    {
+      "name": "wall-slide-shoot-up-45",
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "anchorX": 55,
+      "anchorXWest": 8
+    },
+    {
+      "name": "wall-slide-shoot-straight",
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "anchorX": 55,
+      "anchorXWest": 8
+    },
+    {
+      "name": "shield",
+      "frames": 6,
+      "fps": 10,
+      "loop": false,
+      "anchorX": 32,
+      "anchorXWest": 32
+    }
+  ],
+  "walkToRunSpeed": 78,
+  "font": {
+    "glyphWidth": 5,
+    "glyphHeight": 7,
+    "glyphs": [
+      {
+        "ch": "0",
+        "rows": [
+          "01110",
+          "10001",
+          "10011",
+          "10101",
+          "11001",
+          "10001",
+          "01110"
+        ]
+      },
+      {
+        "ch": "1",
+        "rows": [
+          "00100",
+          "01100",
+          "00100",
+          "00100",
+          "00100",
+          "00100",
+          "01110"
+        ]
+      },
+      {
+        "ch": "2",
+        "rows": [
+          "01110",
+          "10001",
+          "00001",
+          "00010",
+          "00100",
+          "01000",
+          "11111"
+        ]
+      },
+      {
+        "ch": "3",
+        "rows": [
+          "11110",
+          "00001",
+          "00001",
+          "01110",
+          "00001",
+          "00001",
+          "11110"
+        ]
+      },
+      {
+        "ch": "4",
+        "rows": [
+          "00010",
+          "00110",
+          "01010",
+          "10010",
+          "11111",
+          "00010",
+          "00010"
+        ]
+      },
+      {
+        "ch": "5",
+        "rows": [
+          "11111",
+          "10000",
+          "11110",
+          "00001",
+          "00001",
+          "10001",
+          "01110"
+        ]
+      },
+      {
+        "ch": "6",
+        "rows": [
+          "00110",
+          "01000",
+          "10000",
+          "11110",
+          "10001",
+          "10001",
+          "01110"
+        ]
+      },
+      {
+        "ch": "7",
+        "rows": [
+          "11111",
+          "00001",
+          "00010",
+          "00100",
+          "01000",
+          "01000",
+          "01000"
+        ]
+      },
+      {
+        "ch": "8",
+        "rows": [
+          "01110",
+          "10001",
+          "10001",
+          "01110",
+          "10001",
+          "10001",
+          "01110"
+        ]
+      },
+      {
+        "ch": "9",
+        "rows": [
+          "01110",
+          "10001",
+          "10001",
+          "01111",
+          "00001",
+          "00010",
+          "01100"
+        ]
+      },
+      {
+        "ch": "A",
+        "rows": [
+          "01110",
+          "10001",
+          "10001",
+          "11111",
+          "10001",
+          "10001",
+          "10001"
+        ]
+      },
+      {
+        "ch": "B",
+        "rows": [
+          "11110",
+          "10001",
+          "10001",
+          "11110",
+          "10001",
+          "10001",
+          "11110"
+        ]
+      },
+      {
+        "ch": "C",
+        "rows": [
+          "01111",
+          "10000",
+          "10000",
+          "10000",
+          "10000",
+          "10000",
+          "01111"
+        ]
+      },
+      {
+        "ch": "D",
+        "rows": [
+          "11110",
+          "10001",
+          "10001",
+          "10001",
+          "10001",
+          "10001",
+          "11110"
+        ]
+      },
+      {
+        "ch": "E",
+        "rows": [
+          "11111",
+          "10000",
+          "10000",
+          "11110",
+          "10000",
+          "10000",
+          "11111"
+        ]
+      },
+      {
+        "ch": "F",
+        "rows": [
+          "11111",
+          "10000",
+          "10000",
+          "11110",
+          "10000",
+          "10000",
+          "10000"
+        ]
+      },
+      {
+        "ch": "G",
+        "rows": [
+          "01111",
+          "10000",
+          "10000",
+          "10111",
+          "10001",
+          "10001",
+          "01111"
+        ]
+      },
+      {
+        "ch": "H",
+        "rows": [
+          "10001",
+          "10001",
+          "10001",
+          "11111",
+          "10001",
+          "10001",
+          "10001"
+        ]
+      },
+      {
+        "ch": "I",
+        "rows": [
+          "11111",
+          "00100",
+          "00100",
+          "00100",
+          "00100",
+          "00100",
+          "11111"
+        ]
+      },
+      {
+        "ch": "J",
+        "rows": [
+          "00111",
+          "00010",
+          "00010",
+          "00010",
+          "00010",
+          "10010",
+          "01100"
+        ]
+      },
+      {
+        "ch": "K",
+        "rows": [
+          "10001",
+          "10010",
+          "10100",
+          "11000",
+          "10100",
+          "10010",
+          "10001"
+        ]
+      },
+      {
+        "ch": "L",
+        "rows": [
+          "10000",
+          "10000",
+          "10000",
+          "10000",
+          "10000",
+          "10000",
+          "11111"
+        ]
+      },
+      {
+        "ch": "M",
+        "rows": [
+          "10001",
+          "11011",
+          "10101",
+          "10101",
+          "10001",
+          "10001",
+          "10001"
+        ]
+      },
+      {
+        "ch": "N",
+        "rows": [
+          "10001",
+          "11001",
+          "10101",
+          "10011",
+          "10001",
+          "10001",
+          "10001"
+        ]
+      },
+      {
+        "ch": "O",
+        "rows": [
+          "01110",
+          "10001",
+          "10001",
+          "10001",
+          "10001",
+          "10001",
+          "01110"
+        ]
+      },
+      {
+        "ch": "P",
+        "rows": [
+          "11110",
+          "10001",
+          "10001",
+          "11110",
+          "10000",
+          "10000",
+          "10000"
+        ]
+      },
+      {
+        "ch": "Q",
+        "rows": [
+          "01110",
+          "10001",
+          "10001",
+          "10001",
+          "10101",
+          "10010",
+          "01101"
+        ]
+      },
+      {
+        "ch": "R",
+        "rows": [
+          "11110",
+          "10001",
+          "10001",
+          "11110",
+          "10100",
+          "10010",
+          "10001"
+        ]
+      },
+      {
+        "ch": "S",
+        "rows": [
+          "01111",
+          "10000",
+          "10000",
+          "01110",
+          "00001",
+          "00001",
+          "11110"
+        ]
+      },
+      {
+        "ch": "T",
+        "rows": [
+          "11111",
+          "00100",
+          "00100",
+          "00100",
+          "00100",
+          "00100",
+          "00100"
+        ]
+      },
+      {
+        "ch": "U",
+        "rows": [
+          "10001",
+          "10001",
+          "10001",
+          "10001",
+          "10001",
+          "10001",
+          "01110"
+        ]
+      },
+      {
+        "ch": "V",
+        "rows": [
+          "10001",
+          "10001",
+          "10001",
+          "10001",
+          "10001",
+          "01010",
+          "00100"
+        ]
+      },
+      {
+        "ch": "W",
+        "rows": [
+          "10001",
+          "10001",
+          "10001",
+          "10101",
+          "10101",
+          "10101",
+          "01010"
+        ]
+      },
+      {
+        "ch": "X",
+        "rows": [
+          "10001",
+          "10001",
+          "01010",
+          "00100",
+          "01010",
+          "10001",
+          "10001"
+        ]
+      },
+      {
+        "ch": "Y",
+        "rows": [
+          "10001",
+          "10001",
+          "01010",
+          "00100",
+          "00100",
+          "00100",
+          "00100"
+        ]
+      },
+      {
+        "ch": "Z",
+        "rows": [
+          "11111",
+          "00001",
+          "00010",
+          "00100",
+          "01000",
+          "10000",
+          "11111"
+        ]
+      },
+      {
+        "ch": ".",
+        "rows": [
+          "00000",
+          "00000",
+          "00000",
+          "00000",
+          "00000",
+          "01100",
+          "01100"
+        ]
+      },
+      {
+        "ch": ",",
+        "rows": [
+          "00000",
+          "00000",
+          "00000",
+          "00000",
+          "01100",
+          "00100",
+          "01000"
+        ]
+      },
+      {
+        "ch": "!",
+        "rows": [
+          "00100",
+          "00100",
+          "00100",
+          "00100",
+          "00100",
+          "00000",
+          "00100"
+        ]
+      },
+      {
+        "ch": "?",
+        "rows": [
+          "01110",
+          "10001",
+          "00001",
+          "00010",
+          "00100",
+          "00000",
+          "00100"
+        ]
+      },
+      {
+        "ch": ":",
+        "rows": [
+          "00000",
+          "01100",
+          "01100",
+          "00000",
+          "01100",
+          "01100",
+          "00000"
+        ]
+      },
+      {
+        "ch": ";",
+        "rows": [
+          "00000",
+          "01100",
+          "01100",
+          "00000",
+          "01100",
+          "00100",
+          "01000"
+        ]
+      },
+      {
+        "ch": "-",
+        "rows": [
+          "00000",
+          "00000",
+          "00000",
+          "11111",
+          "00000",
+          "00000",
+          "00000"
+        ]
+      },
+      {
+        "ch": "+",
+        "rows": [
+          "00000",
+          "00100",
+          "00100",
+          "11111",
+          "00100",
+          "00100",
+          "00000"
+        ]
+      },
+      {
+        "ch": "/",
+        "rows": [
+          "00001",
+          "00001",
+          "00010",
+          "00100",
+          "01000",
+          "10000",
+          "10000"
+        ]
+      },
+      {
+        "ch": "'",
+        "rows": [
+          "00100",
+          "00100",
+          "01000",
+          "00000",
+          "00000",
+          "00000",
+          "00000"
+        ]
+      },
+      {
+        "ch": "\"",
+        "rows": [
+          "01010",
+          "01010",
+          "01010",
+          "00000",
+          "00000",
+          "00000",
+          "00000"
+        ]
+      },
+      {
+        "ch": "(",
+        "rows": [
+          "00010",
+          "00100",
+          "01000",
+          "01000",
+          "01000",
+          "00100",
+          "00010"
+        ]
+      },
+      {
+        "ch": ")",
+        "rows": [
+          "01000",
+          "00100",
+          "00010",
+          "00010",
+          "00010",
+          "00100",
+          "01000"
+        ]
+      },
+      {
+        "ch": "&",
+        "rows": [
+          "01100",
+          "10010",
+          "10100",
+          "01000",
+          "10101",
+          "10010",
+          "01101"
+        ]
+      },
+      {
+        "ch": "%",
+        "rows": [
+          "11001",
+          "11010",
+          "00010",
+          "00100",
+          "01000",
+          "01011",
+          "10011"
+        ]
+      },
+      {
+        "ch": "*",
+        "rows": [
+          "00000",
+          "00100",
+          "10101",
+          "01110",
+          "10101",
+          "00100",
+          "00000"
+        ]
+      },
+      {
+        "ch": "=",
+        "rows": [
+          "00000",
+          "00000",
+          "11111",
+          "00000",
+          "11111",
+          "00000",
+          "00000"
+        ]
+      },
+      {
+        "ch": "<",
+        "rows": [
+          "00010",
+          "00100",
+          "01000",
+          "10000",
+          "01000",
+          "00100",
+          "00010"
+        ]
+      },
+      {
+        "ch": ">",
+        "rows": [
+          "01000",
+          "00100",
+          "00010",
+          "00001",
+          "00010",
+          "00100",
+          "01000"
+        ]
+      },
+      {
+        "ch": "[",
+        "rows": [
+          "01110",
+          "01000",
+          "01000",
+          "01000",
+          "01000",
+          "01000",
+          "01110"
+        ]
+      },
+      {
+        "ch": "]",
+        "rows": [
+          "01110",
+          "00010",
+          "00010",
+          "00010",
+          "00010",
+          "00010",
+          "01110"
+        ]
+      },
+      {
+        "ch": "#",
+        "rows": [
+          "01010",
+          "01010",
+          "11111",
+          "01010",
+          "11111",
+          "01010",
+          "01010"
+        ]
+      },
+      {
+        "ch": "_",
+        "rows": [
+          "00000",
+          "00000",
+          "00000",
+          "00000",
+          "00000",
+          "00000",
+          "11111"
+        ]
+      },
+      {
+        "ch": "×",
+        "rows": [
+          "00000",
+          "10001",
+          "01010",
+          "00100",
+          "01010",
+          "10001",
+          "00000"
+        ]
+      }
+    ]
+  }
+}

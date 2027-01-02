@@ -1,0 +1,536 @@
+{
+  "screen": {
+    "width": 480,
+    "height": 272
+  },
+  "room": {
+    "description": "One room is exactly one screen: 480 x 272 px = 30 x 17 tiles of 16 px. The camera shows one whole room at a time and never scrolls or follows the player. Linked rooms fade to black and cut to the new room (fadeSeconds) and the player appears at the matching edge of the new room.",
+    "width": 480,
+    "height": 272,
+    "tileSize": 16,
+    "tilesWide": 30,
+    "tilesHigh": 17,
+    "fadeSeconds": 0.18
+  },
+  "camera": {
+    "description": "Section camera for older levels stored as half-screen sections (kept for legacy section data; every stage now uses rooms). trigger is the 50% crossing point and transitionSeconds is the slide time. Room levels use room.fadeSeconds instead.",
+    "trigger": 0.5,
+    "transitionSeconds": 0.2
+  },
+  "controls": {
+    "left": ["KeyA", "ArrowLeft"],
+    "right": ["KeyD", "ArrowRight"],
+    "up": ["KeyW", "ArrowUp"],
+    "down": ["KeyS", "ArrowDown"],
+    "jump": ["Space"],
+    "shoot": ["KeyJ"],
+    "roll": ["KeyK"],
+    "shield": ["KeyL"],
+    "switch": ["KeyI"],
+    "confirm": ["KeyJ", "Space", "Enter"],
+    "cancel": ["KeyK", "Escape"],
+    "options": ["KeyO"],
+    "reset": ["KeyR"],
+    "hitboxes": ["KeyH"]
+  },
+  "audio": {
+    "description": "Step 9A music plays the WAV files listed in data/music.json; Step 9B sound effects play the WAV files listed in data/sfx.json. musicMaster and sfxMaster set the base levels; Step 7 options change musicVolume and sfxVolume (0 to 1).",
+    "enabled": true,
+    "musicMaster": 0.4,
+    "sfxMaster": 0.5,
+    "musicVolume": 0.6,
+    "sfxVolume": 0.8
+  },
+  "video": {
+    "pixelScale": "auto"
+  },
+  "flow": {
+    "transitionOutSeconds": 0.22,
+    "transitionInSeconds": 0.22,
+    "creditsSpeed": 14,
+    "creditsFastMultiplier": 4
+  },
+  "saving": {
+    "storagePrefix": "bearborne.step7",
+    "slotCount": 3,
+    "version": 1,
+    "optionSteps": { "volume": 5, "scales": ["auto", 1, 2, 3, 4, 5, 6] }
+  },
+  "characters": {
+    "testUnlockAll": false,
+    "startingCharacter": "kanu"
+  },
+  "gems": {
+    "total": 3
+  },
+  "health": {
+    "max": 100
+  },
+  "player": {
+    "runSpeed": 120,
+    "groundAccel": 3600,
+    "groundDecel": 4200,
+    "iceAccel": 520,
+    "iceDecel": 150,
+    "airAccel": 2400,
+    "airDecel": 650,
+    "gravity": 820,
+    "maxFallSpeed": 420,
+    "jumpVelocity": -315,
+    "jumpCutMultiplier": 0.42,
+    "coyoteTime": 0.09,
+    "jumpBufferTime": 0.11,
+    "wallSlideSpeed": 55,
+    "wallJumpVelocityX": 158,
+    "wallJumpVelocityY": -298,
+    "wallJumpLock": 0.13,
+    "wallCoyoteTime": 0.1,
+    "ladderSpeed": 84,
+    "ladderTopHop": 70,
+    "dropThroughTime": 0.2,
+    "landHoldTime": 0.15,
+    "body": { "width": 16, "height": 36 },
+    "feet": { "width": 12, "height": 4 },
+    "attack": { "width": 18, "height": 10, "offsetY": 9, "reach": 2 },
+    "roll": { "speed": 150, "durationSeconds": 0.5, "height": 12 },
+    "hurt": {
+      "knockbackX": 130,
+      "knockbackY": -180,
+      "invincibleSeconds": 1.2,
+      "stunSeconds": 0.18,
+      "poseSeconds": 0.4,
+      "flashSeconds": 0.08
+    }
+  },
+  "weapon": {
+    "id": "spark-shot",
+    "energyMax": 20,
+    "energySegments": 3,
+    "maxShots": 3,
+    "costs": { "normal": 1, "charge1": 2, "charge2": 3 },
+    "damage": { "normal": 10, "charge1": 25, "charge2": 40 },
+    "chargeSeconds": { "level1": 0.35, "level2": 0.8 },
+    "speeds": { "normal": 300, "charge1": 320, "charge2": 340 },
+    "lifetimes": { "normal": 1.0, "charge1": 1.0, "charge2": 1.1 },
+    "hitboxes": {
+      "normal": { "width": 14, "height": 6 },
+      "charge1": { "width": 22, "height": 10 },
+      "charge2": { "width": 34, "height": 14 }
+    },
+    "poseSeconds": 0.3
+  },
+  "shield": {
+    "description": "Shared by every character's own shield state. Shield time, hits, and meter refill are editable here.",
+    "durationSeconds": 6,
+    "rechargeSeconds": 4,
+    "maxHits": 3,
+    "breakLockoutSeconds": 2.5,
+    "minActivateMeter": 0.25,
+    "radius": 18,
+    "blockFlashSeconds": 0.15,
+    "breakFlashSeconds": 0.3
+  },
+  "testTarget": {
+    "maxHealth": 120,
+    "width": 24,
+    "height": 32,
+    "hitFlashSeconds": 0.12,
+    "stunSeconds": 2.2,
+    "contactDamage": 12,
+    "shot": {
+      "firstDelaySeconds": 1,
+      "intervalSeconds": 1.3,
+      "speed": 95,
+      "damage": 12,
+      "width": 8,
+      "height": 8,
+      "lifetimeSeconds": 4.5
+    }
+  },
+  "lives": {
+    "start": 3,
+    "max": 9,
+    "respawnInvincibleSeconds": 1.2
+  },
+  "stage": {
+    "readySeconds": 1.4,
+    "spikeInsetX": 2,
+    "spikeHeight": 12,
+    "spikeDamageFraction": 0.25,
+    "checkpointWidth": 12,
+    "checkpointHeight": 28,
+    "checkpointTriggerPad": 8,
+    "checkpointFlashSeconds": 0.35,
+    "gateOpenFlashSeconds": 0.25,
+    "exitHintSeconds": 2.2
+  },
+  "boss": {
+    "hitFlashSeconds": 0.12,
+    "tellFlashSeconds": 0.08,
+    "defeatFlashSeconds": 0.35,
+    "doorCloseFlashSeconds": 0.3,
+    "doorOpenFlashSeconds": 0.45,
+    "doorHintLingerSeconds": 0.3,
+    "bar": {
+      "x": 164,
+      "y": 18,
+      "width": 212,
+      "height": 12,
+      "segmentGap": 3,
+      "frame": 2,
+      "labelY": 7
+    }
+  },
+  "enemies": {
+    "stunSeconds": 2.2,
+    "stunRecoverSeconds": 0.6,
+    "hitFlashSeconds": 0.1,
+    "defeatFlashSeconds": 0.2,
+    "tellFlashSeconds": 0.08,
+    "patrol": {
+      "width": 16,
+      "height": 24,
+      "maxHealth": 30,
+      "contactDamage": 10,
+      "speed": 32,
+      "lungeSpeed": 150,
+      "lungeDistance": 20,
+      "attackRange": 30,
+      "verticalRange": 36,
+      "tellSeconds": 0.4,
+      "cooldownSeconds": 1.2
+    },
+    "turret": {
+      "width": 20,
+      "height": 24,
+      "maxHealth": 40,
+      "contactDamage": 10,
+      "firstDelaySeconds": 0.8,
+      "tellSeconds": 0.45,
+      "cooldownSeconds": 1.6,
+      "rangeX": 300,
+      "rangeY": 220,
+      "shot": { "speed": 95, "damage": 12, "width": 8, "height": 8, "lifetimeSeconds": 4 }
+    },
+    "flyer": {
+      "width": 18,
+      "height": 16,
+      "maxHealth": 20,
+      "contactDamage": 10,
+      "pathSpeed": 1.9,
+      "firstDelaySeconds": 0.9,
+      "tellSeconds": 0.45,
+      "cooldownSeconds": 1.8,
+      "rangeX": 150,
+      "rangeY": 160,
+      "shot": { "speed": 85, "damage": 10, "width": 6, "height": 6, "lifetimeSeconds": 4 }
+    },
+    "sand-hopper": {
+      "width": 16, "height": 14, "maxHealth": 20, "contactDamage": 8,
+      "restSeconds": 1.7, "tellSeconds": 0.35, "hopSpeed": 84, "hopVy": -150, "gravity": 420,
+      "hard": {
+        "maxHealth": 30, "contactDamage": 10, "restSeconds": 0.9, "tellSeconds": 0.28, "hopSpeed": 104, "hopVy": -170,
+        "patch": { "width": 18, "height": 6, "damage": 8, "seconds": 1.6 }
+      }
+    },
+    "dune-crawler": {
+      "width": 14, "height": 26, "maxHealth": 30, "contactDamage": 10,
+      "hideSeconds": 1.9, "tellSeconds": 0.5, "riseSpeed": 70, "upSeconds": 1.1, "rangeX": 96,
+      "hard": {
+        "maxHealth": 42, "contactDamage": 12, "hideSeconds": 1.2, "tellSeconds": 0.38, "rangeX": 130, "pops": 2,
+        "lava": { "width": 22, "height": 6, "damage": 10, "seconds": 2.0 }
+      }
+    },
+    "sun-beetle": {
+      "width": 18, "height": 14, "maxHealth": 28, "contactDamage": 9,
+      "speed": 30, "chargeSpeed": 150, "chargeRangeX": 120, "lineY": 18, "tellSeconds": 0.4, "restSeconds": 1.3, "chargeSeconds": 0.75,
+      "hard": {
+        "maxHealth": 40, "contactDamage": 11, "chargeSpeed": 175, "restSeconds": 0.9, "tellSeconds": 0.3,
+        "trail": { "width": 14, "height": 5, "damage": 8, "seconds": 1.3, "gap": 14 }
+      }
+    },
+    "cactoid-turret": {
+      "width": 16, "height": 24, "maxHealth": 40, "contactDamage": 9,
+      "firstDelaySeconds": 0.7, "tellSeconds": 0.45, "restSeconds": 1.8, "rangeX": 250, "rangeY": 200, "needles": 3, "spreadDegrees": 34,
+      "shot": { "speed": 100, "damage": 8, "width": 6, "height": 4, "lifetimeSeconds": 3.5 },
+      "hard": {
+        "maxHealth": 52, "contactDamage": 10, "needles": 5, "spreadDegrees": 52, "restSeconds": 1.2, "tellSeconds": 0.35,
+        "shot": { "speed": 118, "damage": 10, "width": 6, "height": 4, "lifetimeSeconds": 3.5 }
+      }
+    },
+    "sandstone-sentry": {
+      "width": 20, "height": 24, "maxHealth": 60, "contactDamage": 10,
+      "firstDelaySeconds": 0.8, "closedSeconds": 1.6, "tellSeconds": 0.45, "openSeconds": 1.1, "rangeX": 260, "rangeY": 200, "rocks": 1, "rockGap": 0.3,
+      "shot": { "speed": 82, "damage": 12, "width": 8, "height": 8, "lifetimeSeconds": 4 },
+      "hard": {
+        "maxHealth": 76, "rocks": 2, "rockGap": 0.28, "closedSeconds": 1.0, "openSeconds": 1.3, "tellSeconds": 0.35,
+        "shot": { "speed": 94, "damage": 12, "width": 8, "height": 8, "lifetimeSeconds": 4 }
+      }
+    },
+    "tar-pot": {
+      "width": 16, "height": 18, "maxHealth": 34, "contactDamage": 9,
+      "firstDelaySeconds": 0.8, "tellSeconds": 0.45, "restSeconds": 1.9, "rangeX": 150, "rangeY": 170, "lobs": 1, "lobGap": 0.25, "lobVy": -170, "lobVx": 70, "gravity": 320,
+      "shot": { "speed": 0, "damage": 10, "width": 8, "height": 8, "lifetimeSeconds": 3 },
+      "hard": {
+        "maxHealth": 46, "lobs": 2, "restSeconds": 1.2, "tellSeconds": 0.35,
+        "shot": { "speed": 0, "damage": 12, "width": 9, "height": 9, "lifetimeSeconds": 3 }
+      }
+    },
+    "vulture-drone": {
+      "width": 20, "height": 14, "maxHealth": 22, "contactDamage": 9,
+      "patrolSpeed": 36, "patrolWidth": 72, "swoopRangeX": 92, "swoopRangeY": 130, "tellSeconds": 0.4, "swoopSpeed": 170, "climbSpeed": 70, "restSeconds": 1.6,
+      "hard": {
+        "maxHealth": 32, "contactDamage": 11, "swoopSpeed": 195, "climbSpeed": 84, "restSeconds": 1.0, "tellSeconds": 0.3,
+        "fireball": { "damage": 10, "width": 10, "height": 10, "lifetimeSeconds": 3, "gravity": 180 }
+      }
+    },
+    "mirage-wisp": {
+      "width": 14, "height": 14, "maxHealth": 24, "contactDamage": 8,
+      "pathSpeed": 1.3, "pathW": 64, "pathH": 28, "firstDelaySeconds": 0.9, "tellSeconds": 0.45, "restSeconds": 2.0, "rangeX": 210, "rangeY": 170, "shots": 1, "spreadDegrees": 0,
+      "shot": { "speed": 74, "damage": 10, "width": 8, "height": 8, "lifetimeSeconds": 3.5 },
+      "hard": {
+        "maxHealth": 34, "pathSpeed": 1.8, "shots": 3, "spreadDegrees": 36, "restSeconds": 1.3, "tellSeconds": 0.35,
+        "shot": { "speed": 88, "damage": 10, "width": 8, "height": 8, "lifetimeSeconds": 3.5 }
+      }
+    },
+    "dust-devil": {
+      "width": 20, "height": 22, "maxHealth": 46, "contactDamage": 10,
+      "firstDelaySeconds": 0.9, "tellSeconds": 0.45, "restSeconds": 2.2, "rangeX": 190, "rangeY": 160, "pullRange": 90, "pullSpeed": 26,
+      "shot": { "speed": 86, "damage": 9, "width": 8, "height": 8, "lifetimeSeconds": 3.2 },
+      "hard": {
+        "maxHealth": 60, "pullRange": 110, "pullSpeed": 42, "restSeconds": 1.5, "tellSeconds": 0.35,
+        "ember": { "gap": 1.2, "vx": 36, "damage": 8, "width": 6, "height": 6, "lifetimeSeconds": 2.4, "gravity": 220 }
+      }
+    },
+    "cinder-moth": {
+      "width": 16, "height": 12, "maxHealth": 26, "contactDamage": 9,
+      "orbitRadius": 26, "orbitSpeed": 1.6, "firstDelaySeconds": 0.9, "tellSeconds": 0.45, "restSeconds": 2.1, "rangeX": 200, "rangeY": 160,
+      "dust": { "count": 4, "spread": 50, "speed": 70, "damage": 8, "width": 6, "height": 6, "lifetimeSeconds": 2.4, "gravity": 70 },
+      "hard": {
+        "maxHealth": 36, "restSeconds": 1.4, "tellSeconds": 0.35,
+        "dust": { "count": 6, "spread": 70, "speed": 82, "damage": 9, "width": 7, "height": 7, "lifetimeSeconds": 2.6, "gravity": 80, "onLand": { "width": 12, "height": 5, "damage": 6, "seconds": 1.2, "kind": "fire" } }
+      }
+    },
+    "snow-roller": {
+      "width": 18, "height": 22, "maxHealth": 34, "contactDamage": 9,
+      "firstDelaySeconds": 0.8, "tellSeconds": 0.45, "restSeconds": 1.9, "rangeX": 220, "lineY": 20,
+      "snowball": { "speed": 88, "damage": 10, "width": 12, "height": 12, "lifetimeSeconds": 2.6 },
+      "hard": {
+        "maxHealth": 46, "contactDamage": 10, "restSeconds": 1.3, "tellSeconds": 0.35,
+        "snowball": { "speed": 108, "damage": 11, "width": 12, "height": 12, "lifetimeSeconds": 2.8 },
+        "split": { "count": 2, "vx": 62, "vy": -125, "gravity": 260, "damage": 8, "width": 9, "height": 9, "lifetimeSeconds": 1.3 }
+      }
+    },
+    "penguin-sledder": {
+      "width": 18, "height": 22, "maxHealth": 36, "contactDamage": 10,
+      "speed": 34, "slideSpeed": 150, "slideRangeX": 150, "lineY": 20, "tellSeconds": 0.4, "slideSeconds": 0.55, "downSeconds": 1.3, "restSeconds": 0.9,
+      "hard": {
+        "maxHealth": 48, "contactDamage": 12, "slideSpeed": 185, "slideRangeX": 190, "tellSeconds": 0.3, "slideSeconds": 0.82, "downSeconds": 0.55, "restSeconds": 0.55
+      }
+    },
+    "ice-crab": {
+      "width": 22, "height": 18, "maxHealth": 34, "contactDamage": 9,
+      "stepSpeed": 26, "stepPause": 0.5, "firstDelaySeconds": 0.9, "tellSeconds": 0.45, "restSeconds": 1.9, "rangeX": 220, "rangeY": 160, "shards": 2, "spreadDegrees": 26,
+      "shot": { "speed": 92, "damage": 9, "width": 8, "height": 8, "lifetimeSeconds": 3.2 },
+      "hard": {
+        "maxHealth": 46, "contactDamage": 11, "restSeconds": 1.3, "tellSeconds": 0.35, "shards": 3, "spreadDegrees": 36,
+        "shot": { "speed": 106, "damage": 10, "width": 8, "height": 8, "lifetimeSeconds": 3.2 }
+      }
+    },
+    "icicle-dropper": {
+      "width": 14, "height": 22, "maxHealth": 28, "contactDamage": 9,
+      "firstDelaySeconds": 0.5, "tellSeconds": 0.45, "restSeconds": 2.2, "rangeX": 110, "drops": 1, "dropGap": 0.24,
+      "shot": { "speed": 40, "gravity": 330, "damage": 10, "width": 8, "height": 16, "lifetimeSeconds": 3 },
+      "hard": {
+        "maxHealth": 40, "contactDamage": 10, "drops": 3, "restSeconds": 1.6, "tellSeconds": 0.35,
+        "shot": { "speed": 50, "gravity": 360, "damage": 11, "width": 8, "height": 16, "lifetimeSeconds": 3 }
+      }
+    },
+    "snowman-turret": {
+      "width": 22, "height": 30, "maxHealth": 46, "contactDamage": 10,
+      "firstDelaySeconds": 0.8, "tellSeconds": 0.5, "restSeconds": 2.0, "rangeX": 230, "rangeY": 160, "arcs": 3, "arcGap": 0.26, "spreadVx": 54, "lobVy": -190, "gravity": 300,
+      "shot": { "damage": 9, "width": 10, "height": 10, "lifetimeSeconds": 3 },
+      "hard": {
+        "maxHealth": 62, "contactDamage": 11, "restSeconds": 1.4, "tellSeconds": 0.38, "arcs": 5, "spreadVx": 68,
+        "shot": { "damage": 10, "width": 10, "height": 10, "lifetimeSeconds": 3 }
+      }
+    },
+    "frozen-sentinel": {
+      "width": 22, "height": 28, "maxHealth": 52, "contactDamage": 10,
+      "firstDelaySeconds": 0.9, "tellSeconds": 0.55, "beamSeconds": 0.45, "restSeconds": 2.1, "rangeX": 250, "rangeY": 24, "beamRange": 118, "beamHeight": 14, "damage": 11,
+      "hard": {
+        "maxHealth": 68, "contactDamage": 11, "tellSeconds": 0.4, "beamSeconds": 0.5, "restSeconds": 1.5, "beamRange": 138, "damage": 12, "ceiling": true, "ceilOffset": 34, "ceilHeight": 12
+      }
+    },
+    "snow-owl": {
+      "width": 20, "height": 16, "maxHealth": 24, "contactDamage": 9,
+      "pathSpeed": 1.25, "pathW": 72, "pathH": 26, "firstDelaySeconds": 0.9, "tellSeconds": 0.42, "restSeconds": 1.9, "rangeX": 190, "rangeY": 170, "feathers": 1, "spreadDegrees": 0,
+      "shot": { "speed": 88, "damage": 9, "width": 6, "height": 10, "lifetimeSeconds": 3, "gravity": 30 },
+      "hard": {
+        "maxHealth": 34, "contactDamage": 10, "pathSpeed": 1.7, "feathers": 3, "spreadDegrees": 30, "restSeconds": 1.3, "tellSeconds": 0.32,
+        "shot": { "speed": 98, "damage": 10, "width": 6, "height": 10, "lifetimeSeconds": 3, "gravity": 30 }
+      }
+    },
+    "frozen-bat": {
+      "width": 18, "height": 14, "maxHealth": 26, "contactDamage": 10,
+      "swoopRangeX": 120, "swoopRangeY": 120, "tellSeconds": 0.4, "swoopSpeed": 165, "climbSpeed": 78, "restSeconds": 1.5,
+      "hard": {
+        "maxHealth": 36, "contactDamage": 11, "swoops": 2, "swoopSpeed": 195, "climbSpeed": 90, "restSeconds": 0.9, "tellSeconds": 0.3
+      }
+    },
+    "chill-wisp": {
+      "width": 16, "height": 16, "maxHealth": 34, "contactDamage": 9,
+      "pathSpeed": 0.9, "pathW": 40, "pathH": 20, "firstDelaySeconds": 0.9, "tellSeconds": 0.45, "gustSeconds": 0.9, "restSeconds": 2.2, "rangeX": 170, "rangeY": 150, "gustRange": 120, "gustSpeed": 46,
+      "hard": {
+        "maxHealth": 46, "contactDamage": 10, "gustSeconds": 1.1, "restSeconds": 1.5, "tellSeconds": 0.35, "gustRange": 145, "gustSpeed": 64, "slowSeconds": 1.1, "slowFactor": 0.55
+      }
+    },
+    "hail-cloud": {
+      "width": 28, "height": 14, "maxHealth": 44, "contactDamage": 9,
+      "driftSpeed": 26, "driftRange": 64, "firstDelaySeconds": 0.9, "tellSeconds": 0.5, "restSeconds": 2.0, "rangeX": 210, "rangeY": 190, "lines": 1, "lineGap": 46, "hailCount": 6, "hailGapY": 26, "hailSpeed": 150,
+      "shot": { "damage": 8, "width": 6, "height": 8, "gravity": 120, "lifetimeSeconds": 2.5 },
+      "hard": {
+        "maxHealth": 58, "contactDamage": 10, "driftSpeed": 38, "driftRange": 84, "restSeconds": 1.5, "tellSeconds": 0.4, "lines": 2, "hailCount": 7,
+        "shot": { "damage": 9, "width": 6, "height": 8, "gravity": 120, "lifetimeSeconds": 2.5 }
+      }
+    },
+    "trash-can-bot": {
+      "width": 16, "height": 20, "maxHealth": 30, "contactDamage": 8,
+      "firstDelaySeconds": 0.5, "tellSeconds": 0.4, "restSeconds": 1.6, "rangeX": 170, "lineY": 48,
+      "trashCount": 1, "trashGap": 0.24, "lobVy": -170, "gravity": 300,
+      "shot": { "damage": 7, "width": 8, "height": 8, "lifetimeSeconds": 2.2 },
+      "hard": {
+        "maxHealth": 44, "contactDamage": 9, "trashCount": 3, "restSeconds": 1.3, "tellSeconds": 0.32,
+        "shot": { "damage": 8, "width": 8, "height": 8, "lifetimeSeconds": 2.2 }
+      }
+    },
+    "pipe-snake": {
+      "width": 16, "height": 14, "maxHealth": 32, "contactDamage": 9,
+      "firstDelaySeconds": 0.6, "tellSeconds": 0.45, "lungeSpeed": 150, "lungeRange": 76, "returnSpeed": 95, "restSeconds": 1.5, "rangeX": 130, "lineY": 44,
+      "hard": {
+        "maxHealth": 46, "contactDamage": 10, "lungeSpeed": 175, "lungeRange": 88, "restSeconds": 1.2, "tellSeconds": 0.38,
+        "steam": { "count": 3, "speed": 150, "damage": 7, "width": 8, "height": 8, "lifetimeSeconds": 0.7 },
+        "fire": { "width": 16, "height": 6, "damage": 6, "seconds": 1.0, "kind": "fire" }
+      }
+    },
+    "sewer-rat": {
+      "width": 16, "height": 12, "maxHealth": 26, "contactDamage": 8,
+      "speed": 78, "fleeSpeed": 110, "fleeRangeX": 70, "lineY": 40,
+      "hard": {
+        "maxHealth": 36, "contactDamage": 9, "speed": 92, "fleeSpeed": 128,
+        "trail": { "width": 14, "height": 5, "damage": 6, "seconds": 1.4, "gap": 24 }
+      }
+    },
+    "roller-drum": {
+      "width": 20, "height": 20, "maxHealth": 40, "contactDamage": 10,
+      "rollSpeed": 86, "firstDelaySeconds": 0.6, "bouncePauseSeconds": 0.3,
+      "hard": {
+        "maxHealth": 54, "contactDamage": 11, "rollSpeed": 122, "bouncePauseSeconds": 0.22,
+        "trail": { "width": 16, "height": 5, "damage": 6, "seconds": 1.5, "gap": 26 }
+      }
+    },
+    "traffic-light-turret": {
+      "width": 16, "height": 32, "maxHealth": 38, "contactDamage": 9,
+      "firstDelaySeconds": 0.7, "yellowSeconds": 0.55, "restSeconds": 1.8, "rangeX": 190, "rangeY": 150,
+      "burstCount": 3, "burstGap": 0.18,
+      "shot": { "speed": 100, "damage": 8, "width": 7, "height": 7, "lifetimeSeconds": 2.6 },
+      "hard": {
+        "maxHealth": 50, "contactDamage": 10, "yellowSeconds": 0.42, "restSeconds": 1.3, "burstCount": 5, "burstGap": 0.14, "bothSides": true,
+        "shot": { "speed": 112, "damage": 9, "width": 7, "height": 7, "lifetimeSeconds": 2.6 }
+      }
+    },
+    "neon-sign": {
+      "width": 24, "height": 26, "maxHealth": 42, "contactDamage": 10,
+      "firstDelaySeconds": 0.8, "tellSeconds": 0.5, "restSeconds": 1.9, "rangeX": 200, "rangeY": 160,
+      "volleys": 4, "boltGap": 0.16, "turnDegrees": 28,
+      "shot": { "speed": 96, "damage": 8, "width": 8, "height": 8, "lifetimeSeconds": 2.8 },
+      "hard": {
+        "maxHealth": 56, "contactDamage": 11, "tellSeconds": 0.4, "restSeconds": 1.4, "volleys": 4, "boltGap": 0.13, "turnDegrees": 40, "pairs": 2,
+        "shot": { "speed": 108, "damage": 9, "width": 8, "height": 8, "lifetimeSeconds": 2.8 }
+      }
+    },
+    "steam-valve": {
+      "width": 16, "height": 22, "maxHealth": 36, "contactDamage": 9,
+      "firstDelaySeconds": 0.7, "tellSeconds": 0.45, "restSeconds": 1.9, "rangeX": 150, "rangeY": 150,
+      "count": 3, "gap": 0.14, "spreadDegrees": 30,
+      "shot": { "speed": 110, "gravity": 60, "damage": 8, "width": 8, "height": 8, "lifetimeSeconds": 1.5 },
+      "hard": {
+        "maxHealth": 48, "contactDamage": 10, "tellSeconds": 0.36, "restSeconds": 1.2, "count": 5, "gap": 0.11, "spreadDegrees": 56,
+        "shot": { "speed": 105, "gravity": 50, "damage": 9, "width": 10, "height": 10, "lifetimeSeconds": 1.7 }
+      }
+    },
+    "scrap-pigeon": {
+      "width": 20, "height": 14, "maxHealth": 30, "contactDamage": 8,
+      "patrolSpeed": 44, "patrolW": 56, "firstDelaySeconds": 0.7, "tellSeconds": 0.45, "restSeconds": 2.2, "bombs": 1, "dropGap": 0.22, "rangeX": 120, "rangeY": 150,
+      "shot": { "vy": 20, "gravity": 230, "damage": 8, "width": 8, "height": 8, "lifetimeSeconds": 3.0 },
+      "hard": {
+        "maxHealth": 42, "contactDamage": 9, "tellSeconds": 0.36, "restSeconds": 1.7, "bombs": 2, "dropGap": 0.18, "dive": true, "diveSpeed": 170, "climbSpeed": 100, "aimVx": 44,
+        "shot": { "vy": 20, "gravity": 240, "damage": 9, "width": 8, "height": 8, "lifetimeSeconds": 3.0 }
+      }
+    },
+    "patrol-drone": {
+      "width": 22, "height": 14, "maxHealth": 34, "contactDamage": 9,
+      "patrolSpeed": 46, "patrolW": 72, "firstDelaySeconds": 0.8, "tellSeconds": 0.45, "restSeconds": 1.9, "rangeX": 190, "rangeY": 140,
+      "shots": 1, "shotGap": 0.22,
+      "shot": { "speed": 104, "damage": 8, "width": 7, "height": 7, "lifetimeSeconds": 2.4 },
+      "hard": {
+        "maxHealth": 46, "contactDamage": 10, "patrolSpeed": 56, "tellSeconds": 0.36, "restSeconds": 1.4, "shots": 2, "shotGap": 0.22, "trackY": true, "trackRangeY": 44, "trackSpeed": 52,
+        "shot": { "speed": 116, "damage": 9, "width": 7, "height": 7, "lifetimeSeconds": 2.4 }
+      }
+    },
+    "sludge-blob": {
+      "width": 22, "height": 18, "maxHealth": 46, "contactDamage": 10,
+      "floatSpeed": 22, "leashX": 72, "leashY": 44, "firstDelaySeconds": 0.6, "split": true,
+      "halfWidth": 16, "halfHeight": 13, "halfHealth": 18, "halfFloatSpeed": 32, "hopVx": 42, "hopVy": -85, "hopGravity": 260, "hopSeconds": 0.55, "halfContactDamage": 8,
+      "rangeX": 210, "rangeY": 170, "halfRestSeconds": 1.3, "halfTellSeconds": 0.32, "halfSpits": 2, "halfSpitGap": 0.24,
+      "shot": { "speed": 92, "gravity": 35, "damage": 8, "width": 8, "height": 8, "lifetimeSeconds": 2.2 },
+      "hard": {
+        "maxHealth": 62, "contactDamage": 11, "floatSpeed": 28, "halfHealth": 24, "halfContactDamage": 9, "halfFloatSpeed": 40, "halfRestSeconds": 1.0, "halfTellSeconds": 0.26, "halfSpits": 3, "halfSpitGap": 0.2,
+        "shot": { "speed": 102, "gravity": 30, "damage": 9, "width": 9, "height": 9, "lifetimeSeconds": 2.2 }
+      }
+    }
+  },
+  "hazards": {
+    "steam-vent": { "width": 16, "height": 64, "periodSeconds": 3.4, "activeSeconds": 1.0, "warnSeconds": 0.55, "damage": 10 },
+    "sinking-ash": { "tickSeconds": 0.55, "damage": 6 },
+    "lava": { "tickSeconds": 0.45, "damage": 8 },
+    "falling-rock": { "width": 14, "height": 14, "periodSeconds": 3.6, "warnSeconds": 0.65, "fallSpeed": 230, "damage": 12, "triggerRangeX": 120, "impactSeconds": 0.35, "restSeconds": 0.6 },
+    "ice-floor": { "y": 216, "height": 8 },
+    "deep-snow": { "y": 216, "height": 8, "slowFactor": 0.55 },
+    "wind-gust": { "periodSeconds": 4.4, "activeSeconds": 1.5, "warnSeconds": 0.7, "strength": 46, "y": 96, "height": 128 },
+    "falling-icicle": { "width": 10, "height": 18, "periodSeconds": 4.0, "warnSeconds": 0.6, "fallSpeed": 250, "damage": 10, "triggerRangeX": 100, "impactSeconds": 0.3, "restSeconds": 0.6 },
+    "conveyor-belt": { "y": 216, "height": 8, "speed": 44 },
+    "steam-burst": { "width": 16, "height": 56, "periodSeconds": 3.2, "activeSeconds": 0.9, "warnSeconds": 0.5, "damage": 10 },
+    "pipe-leak": { "length": 44, "thickness": 10, "periodSeconds": 3.4, "activeSeconds": 0.9, "warnSeconds": 0.55, "damage": 9 },
+    "sludge-pool": { "tickSeconds": 0.5, "damage": 7 }
+  },
+  "gadgets": {
+    "generator": { "w": 16, "h": 26 },
+    "terminal": { "w": 16, "h": 28 },
+    "gate": { "w": 16, "h": 64 },
+    "chargedPlatform": { "w": 48, "h": 8 }
+  },
+  "pickups": {
+    "description": "Level drops are limited to extra lives and rainbow gems. Defeated regular enemies have a dropChance to drop a small health or weapon refill, and a largeDropChance to make that drop a large refill that restores both. Boss hits use bossDropChance, start each fight phase with a large supply, and guarantee a weapon refill after bossPityHits hits without a weapon or large drop.",
+    "weaponEnergyAmount": 4,
+    "healthAmount": 10,
+    "largeHealthAmount": 40,
+    "largeWeaponEnergyAmount": 10,
+    "dropChance": 0.4,
+    "bossDropChance": 0.1,
+    "largeDropChance": 0.15,
+    "bossPityHits": 3,
+    "lifeAmount": 1,
+    "width": 10,
+    "height": 14,
+    "largeWidth": 16,
+    "largeHeight": 20,
+    "gemWidth": 16,
+    "gemHeight": 22
+  },
+  "sprite": {
+    "cell": 64,
+    "footLine": 62,
+    "defaultAnchorX": 32
+  }
+}

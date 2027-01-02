@@ -1,0 +1,48 @@
+{
+  "description": "Web reference screenshots and Unity screenshot comparison pairs.",
+  "referenceDir": "unity/reference-shots",
+  "capture": {
+    "width": 480,
+    "height": 272,
+    "virtualTimeBudgetMs": 6000
+  },
+  "screens": [
+    { "name": "title", "query": "screen=title&t=1.0" },
+    { "name": "title-with-save", "query": "screen=title-with-save&t=1.0" },
+    { "name": "files-new", "query": "screen=files-new&t=1.0" },
+    { "name": "files-load", "query": "screen=files-load&t=1.0" },
+    { "name": "files-save", "query": "screen=files-save&t=1.0" },
+    { "name": "select-fresh", "query": "screen=select-fresh&t=1.0" },
+    { "name": "select-loaded", "query": "screen=select-loaded&t=1.0" },
+    { "name": "options-before", "query": "screen=options-before&row=0&t=0.0" },
+    { "name": "options-scale", "query": "screen=options-before&row=2&t=0.0" },
+    { "name": "options-changed", "query": "screen=options-changed&row=3&t=0.0" },
+    { "name": "howto-page1", "query": "screen=howto&page=0&t=0.0" },
+    { "name": "howto-page2", "query": "screen=howto&page=1&t=0.0" },
+    { "name": "howto-page3", "query": "screen=howto&page=2&t=0.0" },
+    { "name": "intro-1", "query": "screen=intro&slide=0&t=1.0" },
+    { "name": "intro-3", "query": "screen=intro&slide=2&t=1.0" },
+    { "name": "ending-1", "query": "screen=ending&slide=0&t=1.0" },
+    { "name": "ending-2", "query": "screen=ending&slide=1&t=1.0" },
+    { "name": "ending-3", "query": "screen=ending&slide=2&t=1.0" },
+    { "name": "credits", "query": "screen=credits&scroll=91&t=1.0" }
+  ],
+  "pairs": [
+    { "unity": "01-title", "ref": "title", "threshold": 40, "maxDiffPercent": 10 },
+    { "unity": "35-continue-title", "ref": "title-with-save", "threshold": 40, "maxDiffPercent": 10 },
+    { "unity": "04-new-game-files", "ref": "files-new", "threshold": 40, "maxDiffPercent": 8 },
+    { "unity": "07-world-select", "ref": "select-fresh", "threshold": 40, "maxDiffPercent": 8 },
+    { "unity": "02-options-before", "ref": "options-before", "threshold": 40, "maxDiffPercent": 5 },
+    { "unity": "02a-options-scale", "ref": "options-scale", "threshold": 40, "maxDiffPercent": 5 },
+    { "unity": "03-options-changed", "ref": "options-changed", "threshold": 40, "maxDiffPercent": 5 },
+    { "unity": "03a-howto-page1", "ref": "howto-page1", "threshold": 40, "maxDiffPercent": 5 },
+    { "unity": "03b-howto-page2", "ref": "howto-page2", "threshold": 40, "maxDiffPercent": 5 },
+    { "unity": "03c-howto-page3", "ref": "howto-page3", "threshold": 40, "maxDiffPercent": 5 },
+    { "unity": "05-intro-1", "ref": "intro-1", "threshold": 40, "maxDiffPercent": 10 },
+    { "unity": "06-intro-3", "ref": "intro-3", "threshold": 40, "maxDiffPercent": 10 },
+    { "unity": "31-ending-1", "ref": "ending-1", "threshold": 40, "maxDiffPercent": 10 },
+    { "unity": "32-ending-2", "ref": "ending-2", "threshold": 40, "maxDiffPercent": 10 },
+    { "unity": "32a-ending-3", "ref": "ending-3", "threshold": 40, "maxDiffPercent": 10 },
+    { "unity": "33-credits", "ref": "credits", "threshold": 40, "maxDiffPercent": 8 }
+  ]
+}

@@ -219,6 +219,7 @@ export class SunBeetle extends WorldEnemy {
     const c = this.p;
     const p = ctx.player;
     const alive = Boolean(p && p.health > 0);
+    this.cooldown = Math.max(0, this.cooldown - dt);
     if (this.mode === 'patrol') {
       this.x += this.facing * c.speed * dt;
       if (this.x <= this.pathMinX) { this.x = this.pathMinX; this.facing = 1; }

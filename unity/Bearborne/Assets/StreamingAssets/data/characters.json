@@ -1,0 +1,191 @@
+{
+  "order": [
+    "kanu",
+    "cinder",
+    "lumi",
+    "posey"
+  ],
+  "startUnlocked": [
+    "kanu"
+  ],
+  "testFlag": "test-unlock-all-sisters",
+  "characters": {
+    "kanu": {
+      "id": "kanu",
+      "name": "KANU",
+      "role": "Balanced all-rounder",
+      "power": "Lightning",
+      "powerKey": "lightning",
+      "weaponId": "spark-shot",
+      "weaponName": "Spark Shot",
+      "shieldName": "Lightning Shield",
+      "shieldType": "lightning",
+      "unlockSister": null,
+      "colors": {
+        "primary": "#39e6ff",
+        "light": "#d6fbff",
+        "dark": "#1b7f9e",
+        "core": "#ffffff",
+        "gold": "#ffe14a"
+      },
+      "shieldEffect": {
+        "type": "stun",
+        "shieldSeconds": 2.2
+      },
+      "sounds": {
+        "shoot": "shootLightning",
+        "charged": "chargeLightning",
+        "shieldOn": "shieldOnLightning",
+        "shieldBlock": "shieldBlockLightning",
+        "shieldTouch": "shieldTouchLightning",
+        "shieldBreak": "shieldBreakLightning",
+        "shieldOff": "shieldOff",
+        "shieldReady": "shieldReady",
+        "switch": "switchKanu",
+        "locked": "locked",
+        "switchSound": "switchKanu"
+      },
+      "abilities": [
+        "Stuns enemies for a short time",
+        "Powers generators, spark terminals, and metal gates",
+        "Lights dark areas for a short time",
+        "Can stand on charged metal platforms"
+      ]
+    },
+    "cinder": {
+      "id": "cinder",
+      "name": "CINDER",
+      "role": "Fire and heat",
+      "power": "Fire and heat",
+      "powerKey": "fire",
+      "weaponId": "ember-burst",
+      "weaponName": "Ember Burst",
+      "shieldName": "Fire Shield",
+      "shieldType": "fire",
+      "unlockSister": "cinder",
+      "colors": {
+        "primary": "#ff7a2e",
+        "light": "#ffe2a0",
+        "dark": "#9c2a1a",
+        "core": "#fff5c8",
+        "gold": "#ffd45e"
+      },
+      "shieldEffect": {
+        "type": "burn",
+        "shieldSeconds": 3,
+        "tickSeconds": 0.6,
+        "tickDamage": 2,
+        "canKill": false
+      },
+      "sounds": {
+        "shoot": "shootFire",
+        "charged": "chargeFire",
+        "shieldOn": "shieldOnFire",
+        "shieldBlock": "shieldBlockFire",
+        "shieldTouch": "shieldTouchFire",
+        "shieldBreak": "shieldBreakFire",
+        "shieldOff": "shieldOff",
+        "shieldReady": "shieldReady",
+        "switch": "switchCinder",
+        "locked": "locked",
+        "switchSound": "switchCinder"
+      },
+      "abilities": [
+        "Burns thorny vines and wooden barriers",
+        "Melts cracked rock and glass",
+        "Lights braziers and furnaces that open doors",
+        "Heats frozen switches",
+        "Burns toxic sludge away"
+      ]
+    },
+    "lumi": {
+      "id": "lumi",
+      "name": "LUMI",
+      "role": "Ice and cold",
+      "power": "Ice and cold",
+      "powerKey": "ice",
+      "weaponId": "frost-crystal",
+      "weaponName": "Frost Crystal",
+      "shieldName": "Ice Shield",
+      "shieldType": "ice",
+      "unlockSister": "lumi",
+      "colors": {
+        "primary": "#7fd8ff",
+        "light": "#eafcff",
+        "dark": "#2a73ad",
+        "core": "#ffffff",
+        "gold": "#dff8ff"
+      },
+      "shieldEffect": {
+        "type": "freeze",
+        "size": "small",
+        "shieldSeconds": 2,
+        "slowSeconds": 2.6,
+        "slowFactor": 0.4
+      },
+      "sounds": {
+        "shoot": "shootIce",
+        "charged": "chargeIce",
+        "shieldOn": "shieldOnIce",
+        "shieldBlock": "shieldBlockIce",
+        "shieldTouch": "shieldTouchIce",
+        "shieldBreak": "shieldBreakIce",
+        "shieldOff": "shieldOff",
+        "shieldReady": "shieldReady",
+        "switch": "switchLumi",
+        "locked": "locked",
+        "switchSound": "switchLumi"
+      },
+      "abilities": [
+        "Freezes water and other liquids into solid bridges or pillars",
+        "Cools hot vents and pipes so they can be crossed",
+        "Puts out fires",
+        "Freezes toxic sludge so it can be walked on",
+        "Lowers the heat in hot rooms"
+      ]
+    },
+    "posey": {
+      "id": "posey",
+      "name": "POSEY",
+      "role": "Plants and nature",
+      "power": "Plants and nature",
+      "powerKey": "plant",
+      "weaponId": "seed-burst",
+      "weaponName": "Seed Burst",
+      "shieldName": "Plant Shield",
+      "shieldType": "plant",
+      "unlockSister": "posey",
+      "colors": {
+        "primary": "#6fd85a",
+        "light": "#e4ffb8",
+        "dark": "#2c6e3d",
+        "core": "#f6ffe0",
+        "gold": "#ffe66b"
+      },
+      "shieldEffect": {
+        "type": "hold",
+        "size": "all",
+        "shieldSeconds": 2.4
+      },
+      "sounds": {
+        "shoot": "shootPlant",
+        "charged": "chargePlant",
+        "shieldOn": "shieldOnPlant",
+        "shieldBlock": "shieldBlockPlant",
+        "shieldTouch": "shieldTouchPlant",
+        "shieldBreak": "shieldBreakPlant",
+        "shieldOff": "shieldOff",
+        "shieldReady": "shieldReady",
+        "switch": "switchPosey",
+        "locked": "locked",
+        "switchSound": "switchPosey"
+      },
+      "abilities": [
+        "Grows vines and climbing plants up walls",
+        "Sprouts leaf platforms across gaps",
+        "Cracks weak walls with a large root",
+        "Cleans toxic sludge by growing purifying flowers in it"
+      ]
+    }
+  }
+}
