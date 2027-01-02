@@ -62,15 +62,15 @@ jobs:
           esac
           cd unity/Bearborne/Build/Windows
           test -f BearborneSlice.exe
-          zip -r "$RUNNER_TEMP/Bearborne-${RELEASE_TAG}-Windows-x64.zip" .
-          ls -lh "$RUNNER_TEMP/Bearborne-${RELEASE_TAG}-Windows-x64.zip"
+          zip -r "$RUNNER_TEMP/Bearborne-Windows-x64.zip" .
+          ls -lh "$RUNNER_TEMP/Bearborne-Windows-x64.zip"
 
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          ZIP="$RUNNER_TEMP/Bearborne-${RELEASE_TAG}-Windows-x64.zip"
+          ZIP="$RUNNER_TEMP/Bearborne-Windows-x64.zip"
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
             gh release upload "$RELEASE_TAG" "$ZIP" --clobber
           else

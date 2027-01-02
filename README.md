@@ -4,6 +4,10 @@ A 16-bit bear action platformer that runs in your browser.
 
 **Play now: https://kanucanoe101.github.io/bearborne/**
 
+## Downloads
+
+Download the latest Windows zip from GitHub Releases: [Bearborne-Windows-x64.zip](https://github.com/KanuCanoe101/bearborne/releases/latest/download/Bearborne-Windows-x64.zip). Unzip it and run `BearborneSlice.exe`.
+
 This repository holds the game itself: `index.html`, `styles.css`, `src/`, `data/` and `assets/`. GitHub Pages serves these files directly, so there is no build step for the site. To update the game, change the files and push to `main`; GitHub Pages rebuilds the site by itself in about a minute.
 
 - Four bears with their own shot and shield: Kanu (lightning), Cinder (fire), Lumi (ice) and Posey (plants)
